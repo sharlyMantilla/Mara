@@ -14,6 +14,7 @@ window.PRODUCTS = [
   {
     id: 'set-gym-mode-licra-negra',
     piezas: ['camiseta blanca con estampado «Gym Mode»', 'licra larga negra'],
+    incluye: ['medias', 'balaca'],
     name: 'Set Gym Mode + licra negra',
     price: 95000,
     cats: ['sets'],
@@ -26,6 +27,7 @@ window.PRODUCTS = [
   {
     id: 'set-new-york-falda-short-roja',
     piezas: ['camiseta blanca con estampado «New York»', 'falda short roja'],
+    incluye: ['medias', 'balaca'],
     name: 'Set New York + falda short roja',
     price: 85000,
     cats: ['sets'],
@@ -37,6 +39,7 @@ window.PRODUCTS = [
   {
     id: 'set-gym-rat-licra-tie-dye-morada',
     piezas: ['camiseta negra con estampado «Gym Rat»', 'licra larga tie-dye blanca y morada'],
+    incluye: ['medias', 'balaca'],
     name: 'Set Gym Rat + licra tie-dye morada',
     price: 95000,
     cats: ['sets'],
@@ -53,6 +56,7 @@ window.PRODUCTS = [
   {
     id: 'set-camiseta-blanca-falda-short-negra',
     piezas: ['camiseta blanca con estampado pequeño al frente', 'falda short negra'],
+    incluye: ['medias', 'balaca'],
     name: 'Set camiseta blanca + falda short negra',
     price: 85000,
     cats: ['sets'],
@@ -75,6 +79,7 @@ window.PRODUCTS = [
   {
     id: 'set-camiseta-blanca-falda-short-gris-gorra',
     piezas: ['camiseta blanca con letras negras', 'falda short gris', 'gorra negra'],
+    incluye: ['medias'],
     name: 'Set camiseta blanca + falda short gris + gorra',
     price: 95000,
     cats: ['sets'],
@@ -98,6 +103,7 @@ window.PRODUCTS = [
   {
     id: 'set-camiseta-gris-licra-verde-oliva',
     piezas: ['camiseta gris con estampado de caricatura', 'licra larga verde oliva'],
+    incluye: ['medias', 'balaca'],
     name: 'Set camiseta gris + licra verde oliva',
     price: 95000,
     cats: ['sets'],
@@ -110,6 +116,7 @@ window.PRODUCTS = [
   {
     id: 'set-camiseta-gris-short-tie-dye-rojo',
     piezas: ['camiseta gris con estampado de muñeca', 'short tie-dye rojo'],
+    incluye: ['medias', 'balaca'],
     name: 'Set camiseta gris + short tie-dye rojo',
     price: 85000,
     cats: ['sets'],
@@ -123,6 +130,7 @@ window.PRODUCTS = [
   {
     id: 'set-camiseta-negra-falda-short-fucsia',
     piezas: ['camiseta negra con estampado pequeño', 'falda short fucsia'],
+    incluye: ['medias', 'balaca'],
     name: 'Set camiseta negra + falda short fucsia',
     price: 85000,
     cats: ['sets'],
@@ -147,6 +155,7 @@ window.PRODUCTS = [
   {
     id: 'set-camiseta-amarilla-licra-tie-dye-blanca',
     piezas: ['camiseta amarilla con estampado de muñeca', 'licra larga tie-dye blanca y negra'],
+    incluye: ['medias', 'balaca'],
     name: 'Set camiseta amarilla + licra tie-dye blanca',
     price: 95000,
     cats: ['sets'],
@@ -159,6 +168,7 @@ window.PRODUCTS = [
   {
     id: 'set-camiseta-beige-licra-tie-dye-vinotinto',
     piezas: ['camiseta beige con estampado de princesas', 'licra larga tie-dye vinotinto'],
+    incluye: ['medias', 'balaca'],
     name: 'Set camiseta beige + licra tie-dye vinotinto',
     price: 95000,
     cats: ['sets'],
@@ -170,6 +180,7 @@ window.PRODUCTS = [
   {
     id: 'set-camiseta-blanca-ojos-falda-short-negra',
     piezas: ['camiseta blanca con estampado de miradas', 'falda short negra'],
+    incluye: ['medias', 'balaca'],
     name: 'Set camiseta blanca «ojos» + falda short negra',
     price: 85000,
     cats: ['sets'],
@@ -183,6 +194,7 @@ window.PRODUCTS = [
   {
     id: 'set-camiseta-negra-falda-short-blanca',
     piezas: ['camiseta negra con estampado rosado', 'falda short blanca'],
+    incluye: ['medias', 'balaca'],
     name: 'Set camiseta negra + falda short blanca',
     price: 85000,
     cats: ['sets'],
@@ -194,6 +206,7 @@ window.PRODUCTS = [
   {
     id: 'set-camiseta-blanca-falda-short-verde-oscuro-gorra',
     piezas: ['camiseta blanca con estampado retro rojo', 'falda short verde oscuro', 'gorra negra'],
+    incluye: ['medias'],
     name: 'Set camiseta blanca + falda short verde oscuro + gorra',
     price: 95000,
     cats: ['sets'],
@@ -219,6 +232,7 @@ window.PRODUCTS = [
   {
     id: 'set-camiseta-naranja-short-tie-dye-blanco',
     piezas: ['camiseta naranja con estampado de gato', 'short tie-dye blanco'],
+    incluye: ['medias', 'balaca'],
     name: 'Set camiseta naranja + short tie-dye blanco',
     price: 85000,
     cats: ['sets'],
@@ -241,6 +255,7 @@ window.PRODUCTS = [
   {
     id: 'set-camiseta-negra-short-celeste',
     piezas: ['camiseta negra deportiva', 'short celeste'],
+    incluye: ['medias', 'balaca'],
     name: 'Set camiseta negra + short celeste',
     price: 85000,
     cats: ['sets'],
@@ -252,6 +267,7 @@ window.PRODUCTS = [
   {
     id: 'set-camiseta-blanca-short-cafe',
     piezas: ['camiseta blanca con estampado de manos', 'short tie-dye café'],
+    incluye: ['medias', 'balaca'],
     name: 'Set camiseta blanca + short café',
     price: 85000,
     cats: ['sets'],
@@ -768,12 +784,15 @@ window.fichaDeProducto = function(p){
   if (Array.isArray(p.piezas) && p.piezas.length) {
     const z = p.piezas, una = z.length === 1;
     const lista = z.length > 1 ? z.slice(0, -1).join(', ') + ' y ' + z[z.length - 1] : z[0];
-    const descripcion = una
+    const extra = Array.isArray(p.incluye) && p.incluye.length ? p.incluye.join(' y ') : '';
+    const descripcion0 = una
       ? `${z[0].charAt(0).toUpperCase() + z[0].slice(1)}, de una sola pieza y ajustado al cuerpo. Es la prenda que ves en las fotos.`
       : `Set de ${z.length === 2 ? 'dos' : 'tres'} piezas: ${lista}. Es el mismo que ves en las fotos.`;
-    const puntos = una
+    const descripcion = descripcion0 + (extra ? ` Incluye ${extra}.` : '');
+    const puntos0 = una
       ? ['Una sola pieza, lista para ponerte', 'Se ajusta al cuerpo y acompaña el movimiento', 'Listo para enviar']
       : z.map(x => x.charAt(0).toUpperCase() + x.slice(1)).concat(z.length < 3 ? ['Listo para enviar'] : []);
+    const puntos = extra ? puntos0.filter(x => x !== 'Listo para enviar').concat([extra.charAt(0).toUpperCase() + extra.slice(1) + (p.incluye.length > 1 ? ' incluidas' : ' incluidas')]) : puntos0;
     return { descripcion, puntos, talla: una ? 'Guíate por tu medida de cadera; el busto desempata. Te confirmamos la talla por WhatsApp.' : 'Guíate por tu medida de cadera para la parte de abajo y de busto para la de arriba. Te confirmamos la talla por WhatsApp.' };
   }
   const base = F.porId[p.id] || F.porCategoria[cats.find(c => F.porCategoria[c])] || null;
