@@ -1,7 +1,7 @@
 // Botón flotante de WhatsApp con marca corta de origen "(web: flotante)".
 (() => {
   try {
-    const number = '573155964247';
+    const number = '573177653770';
     const baseText = 'Hola Mara, quiero consultar sobre un producto o pedido.';
     const rawOrigin = (typeof window.maraOrigin === 'string' && window.maraOrigin.trim())
       ? window.maraOrigin.trim()

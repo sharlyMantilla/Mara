@@ -1,6 +1,6 @@
 // Página de producto: descripción propia de cada prenda y guía de tallas con asesoría por WhatsApp.
 (function(){
-  const PHONE = '573155964247';
+  const PHONE = '573177653770';
   const $ = id => document.getElementById(id);
 
   function producto(){
@@ -43,7 +43,7 @@
     if (consejo) consejo.textContent = `Para ${p.name}: ${ficha.talla}`;
     const wa = $('guiaWhats');
     if (wa) {
-      const msg = `Hola Dariela, necesito ayuda con mi talla para ${p.name}. Mis medidas son: busto __ cm, cintura __ cm, cadera __ cm. (web: ficha)`;
+      const msg = `Hola Mara, necesito ayuda con mi talla para ${p.name}. Mis medidas son: busto __ cm, cintura __ cm, cadera __ cm. (web: ficha)`;
       wa.setAttribute('href', `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`);
     }
     return true;

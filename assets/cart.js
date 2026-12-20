@@ -3,7 +3,12 @@
 (function(){
   const KEY = 'mara_cart';
   const ENVIO_GRATIS_DESDE = 0; // Mínimo en COP para todos los destinos. Cero desactiva la promoción.
-  const PHONE = '573155964247'; // WhatsApp Mara (Dariela)
+  const PHONE = '573177653770'; // WhatsApp de Mara
+  const PAGO_NUMERO = '315 596 4247'; // Número para pagar por Nequi. No es el WhatsApp.
+  // Llave Bre-B confirmada por Sharly. Vacía = la página no muestra ninguna llave y la clienta la pide por WhatsApp.
+  const BREB_LLAVE = '';
+  const MEDIOS_PAGO = { nequi: 'Nequi', breb: 'Bre-B' };
+  let medioPago = 'nequi';
   const SIZES = ['S','M','L'];
 
   function cleanSize(size){
@@ -179,23 +184,31 @@
     lineas.push(originTag('carrito'));
     return waLink(lineas.join('\n'));
   }
-  // Pago con Nequi: abre WhatsApp con el pedido listo y pide los datos o el QR de Nequi para pagar.
+  // Pago por Nequi o Bre-B: el pedido se envía por WhatsApp al número de la tienda y el mensaje dice
+  // con qué medio va a pagar la clienta y a qué número. El pago no se hace desde la página.
+  function setMedioPago(m){ medioPago = Object.prototype.hasOwnProperty.call(MEDIOS_PAGO, m) ? m : 'nequi'; return medioPago; }
+  function getMedioPago(){ return medioPago; }
+  function lineaPago(){
+    return medioPago === 'breb'
+      ? (BREB_LLAVE ? `Pagaré por Bre-B a la llave ${BREB_LLAVE} y te envío el comprobante por aquí.` : '¿Me envías la llave Bre-B para hacer el pago? Te mando el comprobante por aquí.')
+      : `Pagaré por Nequi al ${PAGO_NUMERO} y te envío el comprobante por aquí.`;
+  }
   function nequiHref(extra){
     const lineas = [
-      'Hola, quiero pagar este pedido con Nequi:',
+      `Hola, quiero pagar este pedido por ${MEDIOS_PAGO[medioPago]}:`,
       cartToText(),
       '',
       `Total: ${totalTexto()}`
     ];
     if (envioGratis()?.alcanzado) lineas.push('Envío gratis');
     if (extra) lineas.push(extra);
-    lineas.push('', '¿Me envías el número o el QR de Nequi para hacer el pago?', originTag('nequi'));
+    lineas.push('', lineaPago(), originTag('nequi'));
     return waLink(lineas.join('\n'));
   }
   function productMessage(o){
     o = o || {};
     const talla = cleanSize(o.size);
-    const partes = [`Hola Dariela, quiero comprar ${o.name || 'este producto'}`];
+    const partes = [`Hola Mara, quiero comprar ${o.name || 'este producto'}`];
     partes.push(talla ? `Talla ${talla}` : 'Talla por confirmar');
     if (typeof o.price === 'number' && o.price > 0) partes.push(`Precio ${priceToCOP(o.price)}`);
     const msg = partes.join(' — ') + '.' + (o.url ? ` Link: ${o.url}` : '');
@@ -209,7 +222,7 @@
 
   window.MaraCart = {
     SIZES, load, save, addById, setQty, inc, setSize, remove, clear, count, total, missingSize, catalogoListo, vigente, revisar, sugeridos, aceptarPrecios, quitarFaltantes, keyOf, priceToCOP, renderCount,
-    originTag, cartToText, whatsappHref, nequiHref, productMessage, productWhatsappHref, envioGratis
+    originTag, cartToText, whatsappHref, nequiHref, productMessage, productWhatsappHref, envioGratis, PAGO_NUMERO, BREB_LLAVE, setMedioPago, getMedioPago
   };
 
   document.addEventListener('DOMContentLoaded', renderCount);
