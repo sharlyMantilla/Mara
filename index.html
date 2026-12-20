@@ -186,44 +186,50 @@
 
   <!-- espacio eliminado para que el hero ocupe toda la altura tras el header -->
 
-  <!-- Hero -->
-  <section id="hero" class="relative">
-    <div class="w-full hero-min bg-cover hero-bg" style="background-position:center;"></div>
-    <div class="absolute inset-0 flex items-start md:items-center pt-28 md:pt-0">
-      <div class="w-full max-w-7xl mx-auto px-6">
-        <div class="w-7/12 sm:w-6/12 ml-auto text-right pr-2 sm:pr-4 md:text-left md:w-5/12 md:pr-24 lg:pr-32 md:translate-x-[150px] md:translate-y-[120px]">
-          <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-zinc-900 leading-tight">
-  <!-- Escritorio: salto después de "estilo" -->
-  <span class="hidden md:inline">
-    Tu estilo<br>es tu elección
-  </span>
-  <!-- Móvil: salto después de "es" -->
-  <span class="block md:hidden">
-    Tu estilo es<br>tu elección
-  </span>
-</h1>
-          <a href="#tienda" class="mt-6 inline-flex items-center justify-center rounded-xl px-6 py-3 font-semibold btn-primary">Ver colección</a>
+  <!-- Portada -->
+  <section id="hero" class="mt-hero">
+    <div class="mt-wrap mt-hero-rejilla">
+      <div>
+        <span class="mt-ojo">Ropa deportiva femenina · Colombia</span>
+        <h1>Solo hay <em class="mt-acento">uno</em><br>de cada set.</h1>
+        <p class="mt-hero-sub">Sets deportivos completos, listos para ponerte y salir a entrenar. De cada uno tenemos <strong>una sola unidad</strong>: si te gusta, pídelo antes de que se vaya.</p>
+        <div class="mt-hero-acciones">
+          <a href="#tienda" class="mt-btn">Ver los sets disponibles</a>
+          <a href="https://wa.me/573177653770?text=Hola%20Mara%2C%20quiero%20que%20me%20ayudes%20a%20elegir%20un%20set.%20(web%3A%20portada)" target="_blank" rel="noopener noreferrer" class="mt-btn mt-btn--linea">¿Te ayudo a elegir?</a>
         </div>
+        <p class="mt-hero-nota"><span id="mtCuenta">Sets de pieza única</span> · Envío a toda Colombia · Pagas al recibir en destinos habilitados</p>
+      </div>
+      <div class="mt-collage" aria-hidden="true">
+        <img class="mt-foto mt-foto--a" src="productos/set rosado 1.jpg" alt="" width="600" height="800" fetchpriority="high" decoding="async" />
+        <img class="mt-foto mt-foto--b" src="productos/set arequipe 1.jpg" alt="" width="450" height="600" loading="lazy" decoding="async" />
+        <img class="mt-foto mt-foto--c" src="productos/set azul oscuro 1.jpg" alt="" width="450" height="600" loading="lazy" decoding="async" />
+        <span class="mt-sello"><span>pieza<b>única</b></span></span>
       </div>
     </div>
   </section>
 
-  <!-- Cinta animada -->
-  <section class="ticker">
-    <div class="track">
-      <div class="item"><span class="dot"></span><span>Mara</span><span>•</span><span>Ropa deportiva femenina</span><span>•</span><span>Sets</span><span>•</span><span>Leggings</span></div>
-      <div class="item"><span class="dot"></span><span>Entrena con confianza</span><span>•</span><span>Calidad</span><span>•</span><span>Estilo</span><span>•</span><span>Comodidad</span></div>
-      <div class="item"><span class="dot"></span><span>Mara</span><span>•</span><span>Ropa deportiva femenina</span><span>•</span><span>Sets</span><span>•</span><span>Leggings</span></div>
-      <div class="item"><span class="dot"></span><span>Entrena con confianza</span><span>•</span><span>Calidad</span><span>•</span><span>Estilo</span><span>•</span><span>Comodidad</span></div>
-      <div class="item"><span class="dot"></span><span>Mara</span><span>•</span><span>Ropa deportiva femenina</span><span>•</span><span>Sets</span><span>•</span><span>Leggings</span></div>
-      <div class="item"><span class="dot"></span><span>Entrena con confianza</span><span>•</span><span>Calidad</span><span>•</span><span>Estilo</span><span>•</span><span>Comodidad</span></div>
+  <!-- Condiciones de compra, siempre a la vista -->
+  <section class="mt-franja" aria-label="Cómo compras en Mara">
+    <div class="mt-wrap">
+      <ul>
+        <li><span class="mt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7.5" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/></svg></span><span><strong>Envío a toda Colombia</strong><small>Te confirmamos el valor antes de despachar.</small></span></li>
+        <li><span class="mt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9.5 20v-6h5v6"/></svg></span><span><strong>Pagas al recibir</strong><small>Contraentrega en destinos habilitados.</small></span></li>
+        <li><span class="mt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg></span><span><strong>Nequi o Bre-B</strong><small>Si prefieres pagar antes del envío.</small></span></li>
+        <li><span class="mt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg></span><span><strong>Cambios acompañados</strong><small>Si la talla no te queda, lo resolvemos contigo.</small></span></li>
+      </ul>
     </div>
   </section>
 
   <!-- Colección destacada -->
   <section id="tienda" class="bg-white text-zinc-900">
     <div class="max-w-7xl mx-auto px-6 py-16">
-      <h2 class="text-2xl md:text-3xl font-bold mb-8">Colección Destacada</h2>
+      <div class="mt-cabeza">
+        <div>
+          <span class="mt-ojo">En inventario</span>
+          <h2>Disponibles <em class="mt-acento">hoy</em></h2>
+        </div>
+        <p>Cada set es pieza única. Cuando alguien lo pide, sale de la tienda. Toca el que te guste para ver sus fotos y pedirlo por WhatsApp.</p>
+      </div>
       <div class="relative mb-8">
         <button id="tiPrevFloat" aria-label="Anterior" class="hidden md:flex items-center justify-center absolute left-0 top-1/2 -translate-y-1/2 z-10 rounded-full p-2 bg-white/80 shadow ring-1 ring-zinc-200 text-zinc-700 hover:bg-white">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
@@ -234,7 +240,7 @@
         <div class="ti-carousel-track flex gap-6 overflow-x-auto md:overflow-x-hidden snap-x snap-mandatory scroll-smooth" id="tiTrack" aria-label="Productos destacados"></div>
       </div>
       <nav id="atajosCat" aria-label="Comprar por categoría" class="mb-8">
-        <h3 class="font-semibold mb-3">Compra por categoría</h3>
+        <h3 class="font-semibold mb-3">Explora por categoría</h3>
         <div class="atajos-cat">
           <a class="atajo-cat" href="tienda.html?cat=sets"><span class="atajo-cat-t">Sets</span><span class="atajo-cat-s">Ver prendas</span></a>
           <a class="atajo-cat" href="tienda.html?cat=licras+largas"><span class="atajo-cat-t">Licras largas</span><span class="atajo-cat-s">Ver prendas</span></a>
@@ -250,7 +256,9 @@
             document.querySelectorAll('#atajosCat a.atajo-cat').forEach(function(a){
               const cat = new URL(a.href).searchParams.get('cat');
               const n = lista.filter(function(p){ return (p.cats || []).some(function(c){ return String(c).toLowerCase() === cat; }); }).length;
-              if (n > 0) a.querySelector('.atajo-cat-s').textContent = n + (n === 1 ? ' prenda' : ' prendas');
+              const inv = window.MaraInventario;
+              const hay = inv ? lista.filter(function(p){ return (p.cats || []).some(function(c){ return String(c).toLowerCase() === cat; }) && inv.disponible(p); }).length : n;
+              if (n > 0) a.querySelector('.atajo-cat-s').textContent = !inv ? n + (n === 1 ? ' prenda' : ' prendas') : (hay > 0 ? hay + (hay === 1 ? ' disponible' : ' disponibles') : 'Próximamente');
             });
           } catch (e) {}
         });
@@ -317,7 +325,12 @@
         const track = document.getElementById('tiTrack');
         if (!track || all.length === 0) return;
         // Tomar los 3 últimos (más recientes) y mostrar el más nuevo primero
-        const recent = all.slice(-5).reverse();
+        // Con inventario (assets/inventario.js) se muestran los sets que sí hay; sin él, las prendas más recientes.
+        const inv = window.MaraInventario;
+        const recent = inv ? inv.disponibles() : all.slice(-5).reverse();
+        const cuenta = document.getElementById('mtCuenta');
+        if (inv && cuenta) cuenta.textContent = recent.length === 1 ? 'Queda 1 set disponible' : recent.length + ' sets disponibles hoy';
+        if (inv && recent.length === 0) { track.innerHTML = '<p class="mt-vacio">Hoy no quedan sets disponibles. Escríbenos por WhatsApp y te avisamos apenas llegue mercancía.</p>'; return; }
         const fmt = window.priceToCOP || ((n)=>`$${n}`);
         track.innerHTML = '';
         recent.forEach(p => {
@@ -333,6 +346,7 @@
           art.innerHTML = [
             `<a href="${href}" class="block">`+
             `<div class="aspect-[4/3] img-ph" data-bg="${encodeURI(img)}"></div>`+
+            (inv ? `<span class="mt-etq mt-etq--unica mt-etq-flota">${inv.etiqueta(p)}</span>` : '')+
             `</a>`,
             `<div class="p-4 space-y-2">`,
             `<h3 class="font-semibold">${name}</h3>`,
@@ -363,6 +377,52 @@
       }catch{}
     });
   </script>
+
+  <!-- Palabras de marca -->
+  <div class="mt-palabras" aria-hidden="true">
+    <div class="mt-palabras-pista">
+      <span>Pieza única</span><b>✦</b><i>hecha para moverte</i><b>✦</b><span>Sets completos</span><b>✦</b><i>si te gusta, es tuyo</i><b>✦</b>
+      <span>Pieza única</span><b>✦</b><i>hecha para moverte</i><b>✦</b><span>Sets completos</span><b>✦</b><i>si te gusta, es tuyo</i><b>✦</b>
+    </div>
+  </div>
+
+  <!-- Cómo comprar -->
+  <section id="como-comprar" class="mt-seccion">
+    <div class="mt-wrap">
+      <div class="mt-cabeza">
+        <div>
+          <span class="mt-ojo">Así de fácil</span>
+          <h2>Tu pedido en <em class="mt-acento">tres pasos</em></h2>
+        </div>
+        <p>Sin registros ni contraseñas. Eliges en la página y cerramos el pedido contigo por WhatsApp.</p>
+      </div>
+      <div class="mt-pasos">
+        <div class="mt-paso"><h3>Elige tu set</h3><p>Mira las fotos, revisa la guía de tallas y agrégalo. Como solo hay uno, nadie más llegará vestida igual.</p></div>
+        <div class="mt-paso"><h3>Envíanos el pedido</h3><p>El mensaje de WhatsApp sale listo, con la prenda, la talla, el total y tus datos de entrega.</p></div>
+        <div class="mt-paso"><h3>Recibe y paga</h3><p>Pagas al recibir en destinos habilitados, o por Nequi o Bre-B si lo prefieres. Te confirmamos todo antes de despachar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lo que viene -->
+  <section id="proximamente" class="mt-seccion" style="padding-top:0">
+    <div class="mt-wrap">
+      <div class="mt-oscuro">
+        <div class="mt-cabeza">
+          <div>
+            <span class="mt-ojo">Próximamente</span>
+            <h2>Lo que viene <em class="mt-acento">en camino</em></h2>
+          </div>
+          <p>Estas prendas todavía no están en inventario. Dinos cuál te interesa y te escribimos apenas llegue.</p>
+        </div>
+        <div class="mt-pronto">
+          <div class="mt-pronto-tarjeta"><h3>Licras largas</h3><p>Pretina alta y colores para combinar con tu set.</p><a class="mt-btn mt-btn--durazno mt-btn--chico" target="_blank" rel="noopener noreferrer" href="https://wa.me/573177653770?text=Hola%20Mara%2C%20me%20interesan%20las%20licras%20largas.%20Av%C3%ADsame%20cuando%20lleguen.%20(web%3A%20avisame)">Avísame</a><a class="mt-enlace" href="tienda.html?cat=licras+largas">Ver modelos</a></div>
+          <div class="mt-pronto-tarjeta"><h3>Licras cortas</h3><p>Para entrenar con libertad en clima cálido.</p><a class="mt-btn mt-btn--durazno mt-btn--chico" target="_blank" rel="noopener noreferrer" href="https://wa.me/573177653770?text=Hola%20Mara%2C%20me%20interesan%20las%20licras%20cortas.%20Av%C3%ADsame%20cuando%20lleguen.%20(web%3A%20avisame)">Avísame</a><a class="mt-enlace" href="tienda.html?cat=licras+cortas">Ver modelos</a></div>
+          <div class="mt-pronto-tarjeta"><h3>Camisetas oversize</h3><p>Holgadas y ligeras, para el gym y para el día a día.</p><a class="mt-btn mt-btn--durazno mt-btn--chico" target="_blank" rel="noopener noreferrer" href="https://wa.me/573177653770?text=Hola%20Mara%2C%20me%20interesan%20las%20camisetas%20oversize.%20Av%C3%ADsame%20cuando%20lleguen.%20(web%3A%20avisame)">Avísame</a><a class="mt-enlace" href="tienda.html?cat=camisetas+oversize">Ver modelos</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Transición de 3 imágenes en "Sobre Mara" -->
   <script>
@@ -398,7 +458,8 @@
   <section id="sobre" class="bg-white text-zinc-900">
     <div class="max-w-7xl mx-auto px-6 py-16 grid gap-8 md:grid-cols-2 md:items-center">
       <div class="space-y-4 slide-in-left">
-        <h2 class="text-2xl md:text-3xl font-bold">Más que ropa, una forma de expresarte.</h2>
+        <span class="mt-ojo">Sobre Mara</span>
+        <h2 class="text-2xl md:text-3xl font-bold mt-h2">Más que ropa, una forma de <em class="mt-acento">expresarte</em>.</h2>
         <blockquote class="text-zinc-600">“Mara es el reflejo de mujeres que combinan fuerza y feminidad en cada paso. eligen prendas activas,  listas para superar retos dentro y fuera del gimnasio. Apostamos por la calidad, porque creemos que vestirse también es una manera de mostrar quién eres y hacia dónde vas.”</blockquote>
       </div>
       <div class="aspect-[4/3] img-ph rounded-2xl border border-zinc-200 bg-zinc-50 slide-in-right">
@@ -410,7 +471,7 @@
   <!-- Lookbook -->
   <section id="lookbook" class="bg-white text-zinc-900">
     <div class="max-w-7xl mx-auto px-6 py-16">
-      <h2 class="text-2xl md:text-3xl font-bold mb-8">Inspírate con Mara</h2>
+      <div class="mt-cabeza"><div><span class="mt-ojo">@marasporfit_</span><h2>Inspírate <em class="mt-acento">con Mara</em></h2></div><p>Ideas para combinar tu set dentro y fuera del gimnasio.</p></div>
       <div class="grid gap-4 grid-cols-2 md:grid-cols-3">
         <div class="aspect-[4/5] img-ph rounded-xl"><span class="text-zinc-600">foto</span></div>
         <div class="aspect-[4/5] img-ph rounded-xl"><span class="text-zinc-600">foto</span></div>
@@ -426,10 +487,10 @@
   </section>
 
   <!-- CTA -->
-  <section class="py-16" style="background: color-mix(in oklab, var(--brand-primary) 20%, black)">
-    <div class="max-w-7xl mx-auto px-6 text-center space-y-5">
-      <p class="text-2xl md:text-3xl font-extrabold text-white">Vístete de confianza. Entrena con Mara.</p>
-      <a href="tienda.html" class="inline-flex items-center justify-center rounded-xl px-6 py-3 font-semibold bg-black/30 text-white ring-1 ring-white/10 hover:bg-black/40">Ir a la tienda</a>
+  <section class="mt-cierre">
+    <div class="mt-wrap">
+      <p class="mt-cierre-t">Vístete de confianza. <em class="mt-acento">Entrena con Mara.</em></p>
+      <a href="tienda.html" class="mt-btn">Ir a la tienda</a>
     </div>
   </section>
 
