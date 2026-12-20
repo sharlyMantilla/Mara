@@ -152,29 +152,35 @@
     return out;
   }
 
+  // Marca corta y legible al final de cada mensaje prellenado (sin datos personales ni servicios externos).
+  function originTag(origen){
+    const o = String(origen || '').trim();
+    if (!o) return '';
+    return o.startsWith('(web:') ? o : `(web: ${o})`;
+  }
   function waLink(msg){ return `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`; }
   function whatsappHref(extra){
-    const msg = [
+    const lineas = [
       'Hola, quiero este pedido:',
       cartToText(),
       '',
-      `Total: ${totalTexto()}`,
-      extra || ''
-    ].join('\n');
-    return waLink(msg);
+      `Total: ${totalTexto()}`
+    ];
+    if (extra) lineas.push(extra);
+    lineas.push(originTag('carrito'));
+    return waLink(lineas.join('\n'));
   }
   // Pago con Nequi: abre WhatsApp con el pedido listo y pide los datos o el QR de Nequi para pagar.
   function nequiHref(extra){
-    const msg = [
+    const lineas = [
       'Hola, quiero pagar este pedido con Nequi:',
       cartToText(),
       '',
-      `Total: ${totalTexto()}`,
-      extra || '',
-      '',
-      '¿Me envías el número o el QR de Nequi para hacer el pago?'
-    ].join('\n');
-    return waLink(msg);
+      `Total: ${totalTexto()}`
+    ];
+    if (extra) lineas.push(extra);
+    lineas.push('', '¿Me envías el número o el QR de Nequi para hacer el pago?', originTag('nequi'));
+    return waLink(lineas.join('\n'));
   }
   function productMessage(o){
     o = o || {};
@@ -183,7 +189,8 @@
     partes.push(talla ? `Talla ${talla}` : 'Talla por confirmar');
     if (typeof o.price === 'number' && o.price > 0) partes.push(`Precio ${priceToCOP(o.price)}`);
     const msg = partes.join(' — ') + '.' + (o.url ? ` Link: ${o.url}` : '');
-    return o.origin ? msg + ` (${o.origin})` : msg;
+    const tag = originTag(o.origin || 'ficha');
+    return tag ? `${msg} ${tag}` : msg;
   }
   function productWhatsappHref(o, desktop){
     const msg = productMessage(o);
@@ -192,7 +199,7 @@
 
   window.MaraCart = {
     SIZES, load, save, addById, setQty, inc, setSize, remove, clear, count, total, missingSize, catalogoListo, vigente, revisar, sugeridos, aceptarPrecios, quitarFaltantes, keyOf, priceToCOP, renderCount,
-    cartToText, whatsappHref, nequiHref, productMessage, productWhatsappHref
+    originTag, cartToText, whatsappHref, nequiHref, productMessage, productWhatsappHref
   };
 
   document.addEventListener('DOMContentLoaded', renderCount);

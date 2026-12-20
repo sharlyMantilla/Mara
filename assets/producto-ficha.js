@@ -43,7 +43,7 @@
     if (consejo) consejo.textContent = `Para ${p.name}: ${ficha.talla}`;
     const wa = $('guiaWhats');
     if (wa) {
-      const msg = `Hola Dariela, necesito ayuda con mi talla para ${p.name}. Mis medidas son: busto __ cm, cintura __ cm, cadera __ cm.`;
+      const msg = `Hola Dariela, necesito ayuda con mi talla para ${p.name}. Mis medidas son: busto __ cm, cintura __ cm, cadera __ cm. (web: ficha)`;
       wa.setAttribute('href', `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`);
     }
     return true;

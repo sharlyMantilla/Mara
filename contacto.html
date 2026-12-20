@@ -91,7 +91,7 @@
         <div class="space-y-3">
           <h2 class="text-lg font-semibold">Escríbenos</h2>
           <p class="text-zinc-600">Respondemos de lunes a sábado, 9am – 6pm.</p>
-          <a href="https://wa.me/573155964247?text=Hola%20Dariela,%20quiero%20hacer%20un%20pedido" class="inline-flex items-center justify-center rounded-xl px-6 py-3 font-semibold btn-primary">WhatsApp 315 596 4247</a>
+          <a href="https://wa.me/573155964247?text=Hola%20Dariela%2C%20quiero%20hacer%20un%20pedido%20(web%3A%20contacto)" class="inline-flex items-center justify-center rounded-xl px-6 py-3 font-semibold btn-primary">WhatsApp 315 596 4247</a>
           <p class="text-zinc-600">Instagram: <a href="https://instagram.com/marasporfit_" class="underline" target="_blank" rel="noopener">@marasporfit_</a></p>
         </div>
         <form id="contactForm" novalidate class="space-y-4 bg-white rounded-2xl p-6 border border-zinc-200">
@@ -234,7 +234,7 @@
         ];
         if (correo) lineas.push('Correo: ' + correo);
         lineas.push('Mensaje: ' + mensaje);
-        lineas.push('Origen: Contacto');
+        lineas.push('Origen: Contacto (web: contacto)');
         return 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(lineas.join('\n'));
       }
 
