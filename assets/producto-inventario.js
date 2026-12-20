@@ -20,7 +20,7 @@
     var etq = document.createElement('span');
     etq.id = 'mtEstado';
     etq.className = 'mt-etq mt-etq--' + (est === 'disponible' ? 'unica' : est);
-    etq.textContent = est === 'disponible' ? 'Pieza única · queda 1' : inv.etiqueta(p);
+    etq.textContent = est === 'disponible' ? 'Disponible · listo para enviar' : inv.etiqueta(p);
     var fila = titulo.parentElement;
     fila.parentElement.insertBefore(etq, fila);
 
@@ -33,11 +33,11 @@
           if (String(b.dataset.size).toUpperCase() === unica) { hay = true; if (b.getAttribute('aria-pressed') !== 'true') b.click(); }
           else b.hidden = true;
         });
-        if (hay && hint) hint.textContent = 'Esta pieza única es talla ' + unica + '.';
+        if (hay && hint) hint.textContent = 'Este set está disponible en talla ' + unica + '.';
       } else if (hint && !/una unidad/.test(hint.textContent)) {
         var nota = document.createElement('p');
         nota.id = 'mtUnidad'; nota.className = 'mt-nota-unidad';
-        nota.textContent = 'Solo hay una unidad de este set. Te confirmamos la talla por WhatsApp antes de despachar.';
+        nota.textContent = 'Te confirmamos la talla por WhatsApp antes de despachar.';
         hint.parentElement.appendChild(nota);
       }
       return;
@@ -52,7 +52,7 @@
     caja.id = 'mtAviso'; caja.className = 'mt-aviso';
     var texto = document.createElement('p');
     texto.textContent = est === 'vendido'
-      ? 'Este set era pieza única y ya se vendió. Si quieres uno igual, dinos y te avisamos si vuelve.'
+      ? 'Este set ya se vendió. Si quieres uno igual, dinos y te avisamos si vuelve.'
       : 'Esta prenda todavía no está en inventario. Dinos que te interesa y te escribimos apenas llegue.';
     var boton = document.createElement('a');
     boton.className = 'mt-btn'; boton.target = '_blank'; boton.rel = 'noopener noreferrer';

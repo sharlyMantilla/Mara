@@ -1,5 +1,5 @@
 // Inventario real de Mara.
-// Hoy solo hay existencias de los SETS, y de cada set existe UNA sola unidad.
+// Hoy solo hay existencias de los SETS, y de cada set existe UNA sola unidad (la página no lo dice: solo impide pedir más de una).
 // Todo lo demás se muestra como «Próximamente» con un botón «Avísame» que abre WhatsApp.
 //
 // CÓMO MARCAR UN SET COMO VENDIDO: escribe su identificador en la lista «vendidos».
@@ -42,7 +42,7 @@ window.MARA_INVENTARIO = {
   function maximo(){ var n = parseInt(conf().unidadesPorPrenda, 10); return n > 0 ? n : 1; }
   function etiqueta(x){
     var e = estado(x);
-    return e === 'disponible' ? 'Pieza única' : (e === 'vendido' ? 'Vendido' : 'Próximamente');
+    return e === 'disponible' ? 'Disponible' : (e === 'vendido' ? 'Vendido' : 'Próximamente');
   }
   // Enlace «Avísame»: la clienta deja dicho qué prenda quiere y Mara sabe qué reponer primero.
   function avisoHref(x){
