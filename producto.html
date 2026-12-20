@@ -405,12 +405,12 @@
        function normalizeProduct(p){
          if (!p) return p;
          if (p.id === 'camiseta-oversize-marron'){
-           const base = 'productos/Camiseta oversize - marron ';
+           const base = 'productos/camiseta oversize - marron ';
            return { ...p, name: 'Camiseta Oversize - Marrón', images: [1,2,3,4,5,6].map(n => `${base}${n}.webp`) };
          }
          if (p.id === 'camiseta-oversize-negra'){
            const imgs = Array.isArray(p.images) ? p.images.slice() : [];
-           if (imgs.length >= 4) imgs[3] = 'productos/Camiseta oversize - negra 4.webp';
+           if (imgs.length >= 4) imgs[3] = 'productos/camiseta oversize - negra 4.webp';
            return { ...p, images: imgs };
          }
          return p;

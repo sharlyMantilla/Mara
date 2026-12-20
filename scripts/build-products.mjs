@@ -1,12 +1,18 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import vm from 'node:vm';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const root = path.resolve(__dirname, '..');
 const productosDir = path.join(root, 'productos');
 const outFile = path.join(root, 'assets', 'products.auto.js');
+
+// Leer la misma tabla de precios que usa la tienda, sin cargar el catálogo anterior.
+const catalog = { window: {} };
+vm.runInNewContext(await fs.readFile(path.join(root, 'assets', 'products.js'), 'utf8'), catalog);
+const prices = catalog.window.MARA_PRICES;
 
 function slugify(s) {
   return (s || '')
@@ -37,13 +43,12 @@ function normalizeBaseName(name) {
 
 function inferCatsPrice(base) {
   const b = base.toLowerCase();
-  if (b.startsWith('licra corta')) return { cats: ['licras cortas'], price: 60000 };
-  if (b.startsWith('licra larga')) return { cats: ['licras largas'], price: 60000 };
-  if (b.startsWith('camiseta oversize')) return { cats: ['camisetas oversize','oversize'], price: 65000 };
-  if (b.startsWith('set oversize')) return { cats: ['sets','oversize'], price: 95000 };
-  if (b.startsWith('set short')) return { cats: ['sets'], price: 60000 };
+  if (b.startsWith('licra corta')) return { cats: ['licras cortas'], price: prices.licraCorta };
+  if (b.startsWith('licra larga')) return { cats: ['licras largas'], price: prices.licraLarga };
+  if (b.startsWith('camiseta oversize')) return { cats: ['camisetas oversize','oversize'], price: prices.camisetaOversize };
+  if (b.startsWith('set oversize')) return { cats: ['sets','oversize'], price: prices.setOversize };
   // Cualquier otro set identificado por nombre
-  if (b.startsWith('set ')) return { cats: ['sets'], price: 60000 };
+  if (b.startsWith('set ')) return { cats: ['sets'], price: prices.set };
   // Default fallback
   return { cats: [], price: 0 };
 }
@@ -105,6 +110,7 @@ async function main() {
     const { cats, price } = inferCatsPrice(base);
     // Skip groups with no recognizable category
     if (!cats.length) continue;
+    if (!Number.isSafeInteger(price) || price <= 0) throw new Error('Precio inválido para ' + id);
     products.push({ id, name: niceName, price, cats, images: imgs });
   }
 

@@ -1,10 +1,19 @@
+// Precios oficiales en COP. Tras un cambio, ejecutar node scripts/build-products.mjs.
+window.MARA_PRICES = Object.freeze({
+  setOversize: 90000,
+  set: 60000,
+  licraCorta: 40000,
+  licraLarga: 60000,
+  camisetaOversize: 40000
+});
+
 // Catálogo básico (extensible) utilizado por tienda e producto
 // id: slug único; price: número en COP; images: [principal, ...thumbs]
 window.PRODUCTS = [
   {
     id: 'set-oversize',
     name: 'Set Oversize + Push Up + Medias',
-    price: 90000,
+    price: window.MARA_PRICES.setOversize,
     cats: ['sets','oversize'],
     images: [
       'productos/set oversize mas push up mas medias 1.jpg',
@@ -16,7 +25,7 @@ window.PRODUCTS = [
   {
     id: 'set-short-top',
     name: 'Set Short + Top',
-    price: 60000,
+    price: window.MARA_PRICES.set,
     cats: ['sets'],
     images: [
       'productos/set short mas top 1.jpg',
@@ -29,7 +38,7 @@ window.PRODUCTS = [
   {
     id: 'licra-corta-fucsia',
     name: 'Licra Corta - Fucsia',
-    price: 47000,
+    price: window.MARA_PRICES.licraCorta,
     cats: ['licras cortas'],
     images: [
       'productos/l.icra corta - fuccia 1.webp',
@@ -43,7 +52,7 @@ window.PRODUCTS = [
   {
     id: 'licra-corta-lila',
     name: 'Licra Corta - Lila',
-    price: 60000,
+    price: window.MARA_PRICES.licraCorta,
     cats: ['licras cortas'],
     images: [
       'productos/licra corta - lila 1.webp',
@@ -56,7 +65,7 @@ window.PRODUCTS = [
   {
     id: 'licra-corta-roja',
     name: 'Licra Corta - Roja',
-    price: 60000,
+    price: window.MARA_PRICES.licraCorta,
     cats: ['licras cortas'],
     images: [
       'productos/licra corta - roja 1.webp',
@@ -72,7 +81,7 @@ window.PRODUCTS = [
   {
     id: 'licra-larga-azul',
     name: 'Licra Larga - Azul',
-    price: 60000,
+    price: window.MARA_PRICES.licraLarga,
     cats: ['licras largas'],
     images: [
       'productos/licra larga - azul 1.webp',
@@ -85,7 +94,7 @@ window.PRODUCTS = [
   {
     id: 'licra-larga-gris',
     name: 'Licra Larga - Gris',
-    price: 60000,
+    price: window.MARA_PRICES.licraLarga,
     cats: ['licras largas'],
     images: [
       'productos/licra larga - gris 1.webp',
@@ -98,7 +107,7 @@ window.PRODUCTS = [
   {
     id: 'licra-larga-morada',
     name: 'Licra Larga - Morada',
-    price: 60000,
+    price: window.MARA_PRICES.licraLarga,
     cats: ['licras largas'],
     images: [
       'productos/licra larga - morada 1.webp',
@@ -109,7 +118,7 @@ window.PRODUCTS = [
   {
     id: 'licra-larga-negra',
     name: 'Licra Larga - Negra',
-    price: 60000,
+    price: window.MARA_PRICES.licraLarga,
     cats: ['licras largas'],
     images: [
       'productos/licra larga - negral 1.webp',
@@ -122,7 +131,7 @@ window.PRODUCTS = [
   {
     id: 'licra-larga-roja',
     name: 'Licra Larga - Roja',
-    price: 60000,
+    price: window.MARA_PRICES.licraLarga,
     cats: ['licras largas'],
     images: [
       'productos/licra larga - roja 1.webp',
@@ -136,7 +145,7 @@ window.PRODUCTS = [
   {
     id: 'licra-larga-verde',
     name: 'Licra Larga - Verde',
-    price: 60000,
+    price: window.MARA_PRICES.licraLarga,
     cats: ['licras largas'],
     images: [
       'productos/licra larga - verde 1.webp',
@@ -148,7 +157,7 @@ window.PRODUCTS = [
   {
     id: 'licra-larga-verde-claro',
     name: 'Licra Larga - Verde Claro',
-    price: 60000,
+    price: window.MARA_PRICES.licraLarga,
     cats: ['licras largas'],
     images: [
       'productos/licra larga - verde claro 1.webp',
@@ -161,7 +170,7 @@ window.PRODUCTS = [
   {
     id: 'licra-larga-azul-claro',
     name: 'Licra Larga - Azul Claro',
-    price: 60000,
+    price: window.MARA_PRICES.licraLarga,
     cats: ['licras largas'],
     images: [
       'productos/licra larga - azul claro 1.webp',
@@ -174,7 +183,7 @@ window.PRODUCTS = [
   {
     id: 'licra-larga-azul-intenso',
     name: 'Licra Larga - Azul Intenso',
-    price: 60000,
+    price: window.MARA_PRICES.licraLarga,
     cats: ['licras largas'],
     images: [
       'productos/licra larga - azul intenso 1.webp',
@@ -188,7 +197,7 @@ window.PRODUCTS = [
   {
     id: 'licra-larga-azul-pleno',
     name: 'Licra Larga - Azul Pleno',
-    price: 60000,
+    price: window.MARA_PRICES.licraLarga,
     cats: ['licras largas'],
     images: [
       'productos/licra larga - azul pleno 1.webp',
@@ -201,7 +210,7 @@ window.PRODUCTS = [
   {
     id: 'licra-larga-fuccia',
     name: 'Licra Larga - Fucsia',
-    price: 60000,
+    price: window.MARA_PRICES.licraLarga,
     cats: ['licras largas'],
     images: [
       'productos/licra larga - fuccia 1.webp',
@@ -214,7 +223,7 @@ window.PRODUCTS = [
   {
     id: 'licra-larga-gris-oscuro',
     name: 'Licra Larga - Gris Oscuro',
-    price: 60000,
+    price: window.MARA_PRICES.licraLarga,
     cats: ['licras largas'],
     images: [
       'productos/licra larga - gris oscuro 1.webp',
@@ -228,7 +237,7 @@ window.PRODUCTS = [
   {
     id: 'licra-larga-lila',
     name: 'Licra Larga - Lila',
-    price: 60000,
+    price: window.MARA_PRICES.licraLarga,
     cats: ['licras largas'],
     images: [
       'productos/licra larga - lila 1.webp',
@@ -241,7 +250,7 @@ window.PRODUCTS = [
   {
     id: 'licra-larga-rosada',
     name: 'Licra Larga - Rosada',
-    price: 60000,
+    price: window.MARA_PRICES.licraLarga,
     cats: ['licras largas'],
     images: [
       'productos/licra larga - rosada 1.webp',
@@ -255,7 +264,7 @@ window.PRODUCTS = [
   {
     id: 'licra-larga-verde-marino',
     name: 'Licra Larga - Verde Marino',
-    price: 60000,
+    price: window.MARA_PRICES.licraLarga,
     cats: ['licras largas'],
     images: [
       'productos/licra larga - verde marino 1.webp',
@@ -269,113 +278,113 @@ window.PRODUCTS = [
   {
     id: 'camiseta-oversize-azul-oscuro',
     name: 'Camiseta Oversize - Azul Oscuro',
-    price: 40000,
+    price: window.MARA_PRICES.camisetaOversize,
     cats: ['camisetas oversize','oversize'],
     images: [
-      'productos/Camiseta oversize - azul oscuro 1.webp',
-      'productos/Camiseta oversize - azul oscuro 2.webp',
-      'productos/Camiseta oversize - azul oscuro 3.webp',
-      'productos/Camiseta oversize - azul oscuro 4.webp'
+      'productos/camiseta oversize - azul oscuro 1.webp',
+      'productos/camiseta oversize - azul oscuro 2.webp',
+      'productos/camiseta oversize - azul oscuro 3.webp',
+      'productos/camiseta oversize - azul oscuro 4.webp'
     ]
   },
   {
     id: 'camiseta-oversize-beis',
     name: 'Camiseta Oversize - Beis',
-    price: 40000,
+    price: window.MARA_PRICES.camisetaOversize,
     cats: ['camisetas oversize','oversize'],
     images: [
-      'productos/Camiseta oversize - beis 1.webp',
-      'productos/Camiseta oversize - beis 2.webp'
+      'productos/camiseta oversize - beis 1.webp',
+      'productos/camiseta oversize - beis 2.webp'
     ]
   },
   {
     id: 'camiseta-oversize-blanca',
     name: 'Camiseta Oversize - Blanca',
-    price: 40000,
+    price: window.MARA_PRICES.camisetaOversize,
     cats: ['camisetas oversize','oversize'],
     images: [
-      'productos/Camiseta oversize - blanca 1.webp',
-      'productos/Camiseta oversize - blanca 2.webp',
-      'productos/Camiseta oversize - blanca 3.webp',
-      'productos/Camiseta oversize - blanca 4.webp'
+      'productos/camiseta oversize - blanca 1.webp',
+      'productos/camiseta oversize - blanca 2.webp',
+      'productos/camiseta oversize - blanca 3.webp',
+      'productos/camiseta oversize - blanca 4.webp'
     ]
   },
   {
     id: 'camiseta-oversize-fuccia',
     name: 'Camiseta Oversize - Fucsia',
-    price: 40000,
+    price: window.MARA_PRICES.camisetaOversize,
     cats: ['camisetas oversize','oversize'],
     images: [
-      'productos/Camiseta oversize - fuccia 1.webp',
-      'productos/Camiseta oversize - fuccia 2.webp',
-      'productos/Camiseta oversize - fuccia 3.webp',
-      'productos/Camiseta oversize - fuccia 4.webp',
-      'productos/Camiseta oversize - fuccia 5.webp'
+      'productos/camiseta oversize - fuccia 1.webp',
+      'productos/camiseta oversize - fuccia 2.webp',
+      'productos/camiseta oversize - fuccia 3.webp',
+      'productos/camiseta oversize - fuccia 4.webp',
+      'productos/camiseta oversize - fuccia 5.webp'
     ]
   },
   {
     id: 'camiseta-oversize-gris-claro',
     name: 'Camiseta Oversize - Gris Claro',
-    price: 40000,
+    price: window.MARA_PRICES.camisetaOversize,
     cats: ['camisetas oversize','oversize'],
     images: [
-      'productos/Camiseta oversize - gris claro 1.webp',
-      'productos/Camiseta oversize - gris claro 2.webp',
-      'productos/Camiseta oversize - gris claro 3.webp',
-      'productos/Camiseta oversize - gris claro 4.webp',
-      'productos/Camiseta oversize - gris claro 5.webp'
+      'productos/camiseta oversize - gris claro 1.webp',
+      'productos/camiseta oversize - gris claro 2.webp',
+      'productos/camiseta oversize - gris claro 3.webp',
+      'productos/camiseta oversize - gris claro 4.webp',
+      'productos/camiseta oversize - gris claro 5.webp'
     ]
   },
   {
     id: 'camiseta-oversize-marron',
     name: 'Camiseta Oversize - Marrón',
-    price: 40000,
+    price: window.MARA_PRICES.camisetaOversize,
     cats: ['camisetas oversize','oversize'],
     images: [
-      'productos/Camiseta oversize - marr�n 1.webp',
-      'productos/Camiseta oversize - marr�n 2.webp',
-      'productos/Camiseta oversize - marr�n 3.webp',
-      'productos/Camiseta oversize - marr�n 4.webp',
-      'productos/Camiseta oversize - marr�n 5.webp',
-      'productos/Camiseta oversize - marr�n 6.webp'
+      'productos/camiseta oversize - marron 1.webp',
+      'productos/camiseta oversize - marron 2.webp',
+      'productos/camiseta oversize - marron 3.webp',
+      'productos/camiseta oversize - marron 4.webp',
+      'productos/camiseta oversize - marron 5.webp',
+      'productos/camiseta oversize - marron 6.webp'
     ]
   },
   {
     id: 'camiseta-oversize-morado',
     name: 'Camiseta Oversize - Morado',
-    price: 40000,
+    price: window.MARA_PRICES.camisetaOversize,
     cats: ['camisetas oversize','oversize'],
     images: [
-      'productos/Camiseta oversize - morado 1.webp',
-      'productos/Camiseta oversize - morado 2.webp',
-      'productos/Camiseta oversize - morado 3.webp',
-      'productos/Camiseta oversize - morado 4.webp'
+      'productos/camiseta oversize - morado 1.webp',
+      'productos/camiseta oversize - morado 2.webp',
+      'productos/camiseta oversize - morado 3.webp',
+      'productos/camiseta oversize - morado 4.webp'
     ]
   },
   {
     id: 'camiseta-oversize-negra',
     name: 'Camiseta Oversize - Negra',
-    price: 40000,
+    price: window.MARA_PRICES.camisetaOversize,
     cats: ['camisetas oversize','oversize'],
     images: [
-      'productos/Camiseta oversize - negra 1.webp',
-      'productos/Camiseta oversize - negra 2.webp',
-      'productos/Camiseta oversize - negra 3.webp',
-      'productos/Camiseta oversize - negra 4.webp'
+      'productos/camiseta oversize - negra 1.webp',
+      'productos/camiseta oversize - negra 2.webp',
+      'productos/camiseta oversize - negra 3.webp',
+      'productos/camiseta oversize - negra 4.webp'
     ]
   },
   {
     id: 'camiseta-oversize-rosada',
     name: 'Camiseta Oversize - Rosada',
-    price: 40000,
+    price: window.MARA_PRICES.camisetaOversize,
     cats: ['camisetas oversize','oversize'],
     images: [
-      'productos/Camiseta oversize - rosada 1.webp',
-      'productos/Camiseta oversize - rosada 2.webp',
-      'productos/Camiseta oversize - rosada 3.webp',
-      'productos/Camiseta oversize - rosada 4.webp',
-      'productos/Camiseta oversize - rosada 5.webp',
-      'productos/Camiseta oversize - rosada 6.webp'
+      'productos/camiseta oversize - rosada 1.webp',
+      'productos/camiseta oversize - rosada 2.webp',
+      'productos/camiseta oversize - rosada 3.webp',
+      'productos/camiseta oversize - rosada 4.webp',
+      'productos/camiseta oversize - rosada 5.webp',
+      'productos/camiseta oversize - rosada 6.webp'
     ]
   }
 ];
@@ -393,14 +402,4 @@ window.priceToCOP = function(n){
     const add = window.PRODUCTS_AUTO.filter(p => p && p.id && !seen.has(p.id) && p.id !== 'camiseta-oversize-negra-4');
     window.PRODUCTS.push(...add);
   }
-  // Normaliza precios por categora
-  try {
-    const norm = (p)=>{
-      const cats = (p.cats||[]).map(c=>String(c).toLowerCase());
-      if (cats.includes('camisetas oversize')) p.price = 40000;
-      else if (cats.includes('licras cortas')) p.price = 40000;
-      else if (cats.includes('licras largas')) p.price = 60000;
-    };
-    window.PRODUCTS.forEach(p=>{ if(p) norm(p); });
-  } catch {}
 })();

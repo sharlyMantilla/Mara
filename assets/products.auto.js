@@ -3,7 +3,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "camiseta-oversize-azul-oscuro",
     "name": "Camiseta Oversize - Azul Oscuro",
-    "price": 65000,
+    "price": 40000,
     "cats": [
       "camisetas oversize",
       "oversize"
@@ -18,7 +18,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "camiseta-oversize-beis",
     "name": "Camiseta Oversize - Beis",
-    "price": 65000,
+    "price": 40000,
     "cats": [
       "camisetas oversize",
       "oversize"
@@ -31,7 +31,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "camiseta-oversize-blanca",
     "name": "Camiseta Oversize - Blanca",
-    "price": 65000,
+    "price": 40000,
     "cats": [
       "camisetas oversize",
       "oversize"
@@ -46,7 +46,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "camiseta-oversize-fuccia",
     "name": "Camiseta Oversize - Fuccia",
-    "price": 65000,
+    "price": 40000,
     "cats": [
       "camisetas oversize",
       "oversize"
@@ -62,7 +62,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "camiseta-oversize-gris-claro",
     "name": "Camiseta Oversize - Gris Claro",
-    "price": 65000,
+    "price": 40000,
     "cats": [
       "camisetas oversize",
       "oversize"
@@ -78,7 +78,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "camiseta-oversize-marron",
     "name": "Camiseta Oversize - Marrón",
-    "price": 65000,
+    "price": 40000,
     "cats": [
       "camisetas oversize",
       "oversize"
@@ -95,7 +95,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "camiseta-oversize-morado",
     "name": "Camiseta Oversize - Morado",
-    "price": 65000,
+    "price": 40000,
     "cats": [
       "camisetas oversize",
       "oversize"
@@ -110,7 +110,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "camiseta-oversize-negra",
     "name": "Camiseta Oversize - Negra",
-    "price": 65000,
+    "price": 40000,
     "cats": [
       "camisetas oversize",
       "oversize"
@@ -125,7 +125,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "camiseta-oversize-rosada",
     "name": "Camiseta Oversize - Rosada",
-    "price": 65000,
+    "price": 40000,
     "cats": [
       "camisetas oversize",
       "oversize"
@@ -142,7 +142,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "licra-corta-fuccia",
     "name": "Licra Corta - Fuccia",
-    "price": 60000,
+    "price": 40000,
     "cats": [
       "licras cortas"
     ],
@@ -158,7 +158,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "licra-corta-azul-real",
     "name": "Licra Corta - Azul Real",
-    "price": 60000,
+    "price": 40000,
     "cats": [
       "licras cortas"
     ],
@@ -173,7 +173,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "licra-corta-celeste",
     "name": "Licra Corta - Celeste",
-    "price": 60000,
+    "price": 40000,
     "cats": [
       "licras cortas"
     ],
@@ -188,7 +188,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "licra-corta-gris-claro",
     "name": "Licra Corta - Gris Claro",
-    "price": 60000,
+    "price": 40000,
     "cats": [
       "licras cortas"
     ],
@@ -203,7 +203,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "licra-corta-lila",
     "name": "Licra Corta - Lila",
-    "price": 60000,
+    "price": 40000,
     "cats": [
       "licras cortas"
     ],
@@ -218,7 +218,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "licra-corta-marron",
     "name": "Licra Corta - Marrón",
-    "price": 60000,
+    "price": 40000,
     "cats": [
       "licras cortas"
     ],
@@ -233,7 +233,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "licra-corta-negra",
     "name": "Licra Corta - Negra",
-    "price": 60000,
+    "price": 40000,
     "cats": [
       "licras cortas"
     ],
@@ -249,7 +249,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "licra-corta-purpura-malva",
     "name": "Licra Corta - Purpura Malva",
-    "price": 60000,
+    "price": 40000,
     "cats": [
       "licras cortas"
     ],
@@ -264,7 +264,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "licra-corta-roja",
     "name": "Licra Corta - Roja",
-    "price": 60000,
+    "price": 40000,
     "cats": [
       "licras cortas"
     ],
@@ -281,7 +281,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "licra-corta-rosa-fuccia",
     "name": "Licra Corta - Rosa Fuccia",
-    "price": 60000,
+    "price": 40000,
     "cats": [
       "licras cortas"
     ],
@@ -616,7 +616,7 @@ window.PRODUCTS_AUTO = [
   {
     "id": "set-oversize",
     "name": "Set Oversize + Push Up + Medias",
-    "price": 95000,
+    "price": 90000,
     "cats": [
       "sets",
       "oversize"
