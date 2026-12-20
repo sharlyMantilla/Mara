@@ -77,8 +77,39 @@
   function remove(key){ save(load().filter(x => keyOf(x) !== key)); }
   function clear(){ save([]); }
   function count(){ return load().reduce((a,x)=>a+(x.qty||1),0); }
-  function total(){ return load().reduce((a,x)=>a+(x.price||0)*(x.qty||1),0); }
-  function missingSize(){ return load().filter(x => !x.size).length; }
+
+  // --- Precios vigentes ---
+  // El carrito guarda el precio del día en que se agregó la prenda. Para no cobrar un valor viejo,
+  // el total y el mensaje salen siempre del catálogo actual; lo guardado solo sirve para avisar del cambio.
+  function catalogoListo(){ return Array.isArray(window.PRODUCTS) && window.PRODUCTS.length > 0; }
+  // Estado de un renglón: prenda vigente (o null), si ya no existe, y precio y nombre que valen hoy.
+  function vigente(item){
+    const listo = catalogoListo();
+    const p = listo && item ? getById(item.id) : null;
+    const falta = listo && !p;
+    const precio = p && typeof p.price === 'number' ? p.price : (falta ? 0 : ((item && item.price) || 0));
+    return { producto: p, falta, precio, nombre: (p && p.name) || (item && item.name) || '' };
+  }
+  // Qué cambió desde que la clienta armó el carrito: precios distintos y prendas que ya no están.
+  function revisar(){
+    const cambios = [], faltan = [];
+    load().forEach(item => {
+      const v = vigente(item);
+      if (v.falta) faltan.push({ key: keyOf(item), id: item.id, name: item.name || item.id });
+      else if (v.producto && item.price !== v.precio) cambios.push({ key: keyOf(item), id: item.id, name: v.nombre, antes: item.price || 0, ahora: v.precio });
+    });
+    // Sin catálogo (falló la carga) no hay con qué confirmar precios: no se puede cotizar.
+    return { cambios, faltan, sinCatalogo: !catalogoListo() && load().length > 0 };
+  }
+  // La clienta ya vio los precios nuevos: se guardan en el carrito (cantidades y tallas no se tocan).
+  function aceptarPrecios(){
+    const cart = load();
+    cart.forEach(item => { const v = vigente(item); if (v.producto) { item.price = v.precio; item.name = v.nombre; } });
+    save(cart);
+  }
+  function quitarFaltantes(){ save(load().filter(item => !vigente(item).falta)); }
+  function total(){ return load().reduce((a,x)=>a+vigente(x).precio*(x.qty||1),0); }
+  function missingSize(){ return load().filter(x => !x.size && !vigente(x).falta).length; }
   function priceToCOP(n){ try { return (n||0).toLocaleString('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}); } catch { return `$${n}`; } }
 
   function renderCount(){
@@ -90,16 +121,22 @@
   function cartToText(){
     const cart = load();
     if (!cart.length) return 'Carrito vacío';
-    const lines = cart.map(p => `• ${p.name} — ${sizeLabel(p)} x${p.qty} — ${priceToCOP(p.price)}`);
+    // Sin catálogo no se cotiza: se listan las prendas sin el precio guardado, que puede ser viejo.
+    if (!catalogoListo()) return cart.map(p => `• ${p.name || p.id} — ${sizeLabel(p)} x${p.qty} — precio por confirmar`).join('\n');
+    // Solo prendas que siguen en el catálogo, con el nombre y el precio de hoy.
+    const lines = cart.map(p => ({ p, v: vigente(p) })).filter(x => !x.v.falta)
+      .map(({p, v}) => `• ${v.nombre} — ${sizeLabel(p)} x${p.qty} — ${priceToCOP(v.precio)}`);
+    if (!lines.length) return 'Carrito vacío';
     return lines.join('\n');
   }
+  function totalTexto(){ return catalogoListo() ? priceToCOP(total()) : 'por confirmar'; }
   function waLink(msg){ return `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`; }
   function whatsappHref(extra){
     const msg = [
       'Hola, quiero este pedido:',
       cartToText(),
       '',
-      `Total: ${priceToCOP(total())}`,
+      `Total: ${totalTexto()}`,
       extra || ''
     ].join('\n');
     return waLink(msg);
@@ -110,7 +147,7 @@
       'Hola, quiero pagar este pedido con Nequi:',
       cartToText(),
       '',
-      `Total: ${priceToCOP(total())}`,
+      `Total: ${totalTexto()}`,
       extra || '',
       '',
       '¿Me envías el número o el QR de Nequi para hacer el pago?'
@@ -133,7 +170,7 @@
 
   // Exponer API
   window.MaraCart = {
-    SIZES, load, save, addById, setQty, inc, setSize, remove, clear, count, total, missingSize, keyOf, priceToCOP, renderCount,
+    SIZES, load, save, addById, setQty, inc, setSize, remove, clear, count, total, missingSize, catalogoListo, vigente, revisar, aceptarPrecios, quitarFaltantes, keyOf, priceToCOP, renderCount,
     cartToText, whatsappHref, nequiHref, productMessage, productWhatsappHref
   };
 

@@ -16,6 +16,14 @@
   <style>
     .btn-outline { border: 1px solid #e5e7eb; }
     .field [aria-invalid="true"]{ border-color:#dc2626; box-shadow:0 0 0 2px rgba(220,38,38,.25); }
+    /* Aviso de precios actualizados o prendas que ya no están */
+    .aviso-carrito{ border:1px solid #f59e0b; background:#fffbeb; color:#78350f; border-radius:1rem; padding:1rem; font-size:.9rem; }
+    .aviso-carrito h2{ font-weight:700; font-size:1rem; margin-bottom:.35rem; }
+    .aviso-carrito ul{ margin:.35rem 0 .6rem; padding-left:1.1rem; list-style:disc; }
+    .aviso-carrito button{ margin-top:.25rem; border-radius:.75rem; padding:.5rem 1rem; font-weight:600; background:#111; color:#fff; }
+    .aviso-carrito:focus{ outline:2px solid #f59e0b; outline-offset:2px; }
+    .renglon-falta{ border-color:#dc2626 !important; background:#fef2f2 !important; }
+    .precio-antes{ text-decoration:line-through; color:#a1a1aa; margin-right:.35rem; }
     .field label { display:block; font-size:12px; color:#6b7280; margin-bottom:4px; }
     .field input, .field textarea, .field select { width:100%; border:1px solid #e5e7eb; border-radius:0.5rem; padding:0.5rem 0.75rem; color:#0b0b0c; background:#fff; }
   </style>
@@ -73,6 +81,7 @@
     <section class="bg-white text-zinc-900">
       <div class="max-w-7xl mx-auto px-6 pb-16 grid gap-8 md:grid-cols-3 md:items-start">
         <div class="md:col-span-2 space-y-4">
+          <div id="cartAviso" class="aviso-carrito hidden" role="alert" tabindex="-1"></div>
           <div id="cartList" class="space-y-3"></div>
         </div>
         <aside class="space-y-4">
@@ -108,6 +117,7 @@
             <a id="btnNequi" target="_blank" rel="noopener" class="block text-center rounded-xl px-6 py-3 font-semibold btn-outline" href="https://wa.me/573155964247?text=">Pagar con Nequi</a>
             <p class="text-xs text-zinc-500">Nequi: te enviamos el número o el QR por WhatsApp con tu pedido ya escrito.</p>
             <p id="datosWarn" class="hidden text-sm font-semibold text-red-600" role="alert"></p>
+<p id="precioWarn" class="hidden text-sm font-semibold text-red-600" aria-live="polite"></p>
 <p id="sizeWarn" class="hidden text-sm font-semibold text-red-600" aria-live="polite">Elige la talla de cada prenda para enviar el pedido.</p>
             <button id="btnClear" class="w-full rounded-xl px-6 py-2 text-sm text-zinc-600 border border-zinc-200 hover:bg-zinc-50">Vaciar carrito</button>
           </div>
@@ -240,6 +250,47 @@
       const btnWa = document.getElementById('btnWhatsapp');
       const btnNequi = document.getElementById('btnNequi');
       const sizeWarn = document.getElementById('sizeWarn');
+      const avisoEl = document.getElementById('cartAviso');
+      const precioWarn = document.getElementById('precioWarn');
+      const esc = (t)=>String(t == null ? '' : t).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+      // Aviso de lo que cambió desde que se armó el carrito (precios nuevos o prendas retiradas del catálogo).
+      function pendiente(){ const r = window.MaraCart.revisar(); return { ...r, hay: r.sinCatalogo || r.cambios.length > 0 || r.faltan.length > 0 }; }
+      function renderAviso(){
+        if (!avisoEl) return;
+        const r = pendiente();
+        if (!r.hay){ avisoEl.classList.add('hidden'); avisoEl.innerHTML = ''; if (precioWarn) precioWarn.classList.add('hidden'); return; }
+        let html = '';
+        if (r.sinCatalogo){
+          html += '<h2>No pudimos cargar los precios de hoy</h2>'
+            + '<p>Tus prendas, tallas y cantidades siguen guardadas. Recarga la página para ver el valor actual antes de enviar tu pedido.</p>'
+            + '<button type="button" id="avisoRecargar">Recargar la página</button>';
+        }
+        if (r.faltan.length){
+          html += '<h2>' + (r.faltan.length === 1 ? 'Una prenda de tu carrito ya no está en el catálogo' : 'Hay prendas de tu carrito que ya no están en el catálogo') + '</h2>'
+            + '<ul>' + r.faltan.map(f => '<li>' + esc(f.name) + '</li>').join('') + '</ul>'
+            + '<p>No la sumamos al total ni la incluimos en el pedido. Retírala para continuar; si la quieres, pregúntanos por WhatsApp si vuelve.</p>'
+            + '<button type="button" id="avisoQuitar">' + (r.faltan.length === 1 ? 'Retirar esa prenda' : 'Retirar esas prendas') + '</button>';
+        }
+        if (r.cambios.length){
+          html += '<h2' + (r.faltan.length ? ' style="margin-top:.9rem"' : '') + '>' + (r.cambios.length === 1 ? 'El precio de una prenda cambió desde que la agregaste' : 'El precio de algunas prendas cambió desde que las agregaste') + '</h2>'
+            + '<ul>' + r.cambios.map(c => '<li>' + esc(c.name) + ': antes ' + fmt(c.antes) + ', ahora ' + fmt(c.ahora) + '</li>').join('') + '</ul>'
+            + '<p>El total y el pedido ya usan el precio de hoy. Tus tallas y cantidades siguen igual.</p>'
+            + '<button type="button" id="avisoOk">Entendido, continuar</button>';
+        }
+        avisoEl.innerHTML = html;
+        avisoEl.classList.remove('hidden');
+        const rec = document.getElementById('avisoRecargar'); if (rec) rec.addEventListener('click', ()=>{ location.reload(); });
+        const q = document.getElementById('avisoQuitar'); if (q) q.addEventListener('click', ()=>{ window.MaraCart.quitarFaltantes(); render(); });
+        const ok = document.getElementById('avisoOk'); if (ok) ok.addEventListener('click', ()=>{ window.MaraCart.aceptarPrecios(); render(); });
+      }
+      function avisarPendiente(r){
+        if (precioWarn){
+          precioWarn.textContent = r.sinCatalogo ? 'No pudimos cargar los precios de hoy. Recarga la página para enviar el pedido con el valor actual.' : r.faltan.length ? 'Retira del carrito la prenda que ya no está en el catálogo para enviar el pedido.' : 'Revisa el aviso de precios actualizados y toca «Entendido, continuar».';
+          precioWarn.classList.remove('hidden');
+        }
+        if (avisoEl){ try { avisoEl.scrollIntoView({block:'center'}); avisoEl.focus({preventScroll:true}); } catch {} }
+      }
       const btnClear = document.getElementById('btnClear');
       const fmt = window.priceToCOP || ((n)=>`$${n}`);
 
@@ -310,15 +361,32 @@
           totalEl.textContent = fmt(0);
           [btnWa, btnNequi].forEach(b => b && b.classList.add('pointer-events-none','opacity-50'));
           if (sizeWarn) sizeWarn.classList.add('hidden');
+          renderAviso();
           return;
         }
         [btnWa, btnNequi].forEach(b => b && b.classList.remove('pointer-events-none','opacity-50'));
         if (sizeWarn && !window.MaraCart.missingSize()) sizeWarn.classList.add('hidden');
-        totalEl.textContent = fmt(window.MaraCart.total());
+        const sinCat = !window.MaraCart.catalogoListo();
+        totalEl.textContent = sinCat ? 'Por confirmar' : fmt(window.MaraCart.total());
         listEl.innerHTML = cart.map(item => {
           const img = productImg(item.id);
-          const sub = (item.price||0)*(item.qty||1);
+          const v = window.MaraCart.vigente(item);
           const key = window.MaraCart.keyOf(item);
+          if (v.falta) return `
+          <div class="rounded-2xl border bg-white p-4 flex items-center gap-4 renglon-falta" data-falta="${esc(key)}">
+            <div class="flex-1">
+              <div class="font-semibold">${esc(item.name || item.id)}</div>
+              <div class="text-sm text-red-600 font-semibold">Ya no está en el catálogo. No se incluye en el pedido ni en el total.</div>
+              <div class="text-sm text-zinc-500">${item.size ? 'Talla ' + esc(item.size) + ' · ' : ''}Cantidad ${item.qty||1}</div>
+            </div>
+            <div class="text-right">
+              <button data-del="${esc(key)}" class="mt-2 text-sm text-red-600 hover:underline">Quitar</button>
+            </div>
+          </div>`;
+          const sub = v.precio*(item.qty||1);
+          const cambio = v.producto && item.price !== v.precio;
+          const precioGuardado = item.price || 0;
+          item = { ...item, name: v.nombre };
           const opts = (item.size ? '' : '<option value="" selected>Elige talla</option>')
             + window.MaraCart.SIZES.map(s => `<option value="${s}"${item.size===s?' selected':''}>Talla ${s}</option>`).join('');
           return `
@@ -326,7 +394,7 @@
             <div class="h-20 w-24 rounded-lg border border-zinc-200 bg-zinc-50" style="background:url('${img}') center/cover"></div>
             <div class="flex-1">
               <div class="font-semibold">${item.name}</div>
-              <div class="text-sm text-zinc-500">${fmt(item.price)}</div>
+              <div class="text-sm text-zinc-500">${sinCat ? 'Precio por confirmar' : cambio ? `<span class="precio-antes">${fmt(precioGuardado)}</span><strong class="text-zinc-900" data-precio-nuevo>${fmt(v.precio)}</strong> <span>precio actualizado</span>` : fmt(v.precio)}</div>
               <div class="mt-2 flex flex-wrap items-center gap-2">
                 <select data-size="${key}" aria-label="Talla de ${item.name}" class="h-8 rounded-lg border px-2 text-sm bg-white ${item.size ? 'border-zinc-200' : 'border-red-500 text-red-600 font-semibold'}">${opts}</select>
                 <button data-dec="${key}" class="h-8 w-8 rounded-lg border border-zinc-200">-</button>
@@ -335,12 +403,13 @@
               </div>
             </div>
             <div class="text-right">
-              <div class="font-semibold">${fmt(sub)}</div>
+              <div class="font-semibold">${sinCat ? '' : fmt(sub)}</div>
               <button data-del="${key}" class="mt-2 text-sm text-red-600 hover:underline">Quitar</button>
             </div>
           </div>`;
         }).join('');
         hydrateEvents();
+        renderAviso();
         updateWA();
       }
 
@@ -367,7 +436,7 @@ function warn(missing,focus=false){
  if(focus&&missing.length)el(missing[0][0])?.focus();
 }
 function updateWA(){
- const {missing,extra}=payload(), ok=!missing.length&&window.MaraCart.load().length&&!window.MaraCart.missingSize();
+ const {missing,extra}=payload(), ok=!missing.length&&window.MaraCart.load().length&&!window.MaraCart.missingSize()&&!pendiente().hay&&window.MaraCart.total()>0;
  for(const [link,kind] of [[btnWa,'whatsappHref'],[btnNequi,'nequiHref']]){if(!link)continue;if(ok){link.href=window.MaraCart[kind](extra);link.removeAttribute('tabindex');link.removeAttribute('role');}else{link.removeAttribute('href');link.setAttribute('tabindex','0');link.setAttribute('role','button');}}
  if(!warning.classList.contains('hidden'))warn(missing);
 }
@@ -377,7 +446,7 @@ const previous=readDelivery();if(previous){remember.checked=true;ids.filter(id=>
 remember.addEventListener('change',saveDelivery);
 for(const id of [...ids,'fNotes'])el(id)?.addEventListener('input',()=>{updateWA();if(id!=='fNotes')saveDelivery();});
 for(const link of [btnWa,btnNequi])if(link){
- const click=e=>{if(!window.MaraCart.load().length){e.preventDefault();return;}if(window.MaraCart.missingSize()){e.preventDefault();sizeWarn?.classList.remove('hidden');Array.from(listEl.querySelectorAll('[data-size]')).find(x=>!x.value)?.focus();return;}const {missing}=payload();if(missing.length){e.preventDefault();warn(missing,true);return;}updateWA();saveDelivery();};
+ const click=e=>{if(!window.MaraCart.load().length){e.preventDefault();return;}const pend=pendiente();if(pend.hay){e.preventDefault();avisarPendiente(pend);return;}if(window.MaraCart.missingSize()){e.preventDefault();sizeWarn?.classList.remove('hidden');Array.from(listEl.querySelectorAll('[data-size]')).find(x=>!x.value)?.focus();return;}const {missing}=payload();if(missing.length){e.preventDefault();warn(missing,true);return;}updateWA();saveDelivery();};
  link.addEventListener('click',click);link.addEventListener('keydown',e=>{if(!link.hasAttribute('href')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();click(e);}});
 }
       if (btnClear) btnClear.addEventListener('click', ()=>{ window.MaraCart.clear(); render(); });
