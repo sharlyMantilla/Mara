@@ -16,6 +16,16 @@
   <link rel="icon" type="image/svg+xml" href="icono.svg" />
   <style>
     .btn-outline { border: 1px solid #e5e7eb; }
+    .pago-box{border:1px solid #e4e4e7;border-radius:1rem;padding:1rem;display:grid;gap:.6rem;background:#fafafa}
+    .pago-titulo{font-size:.875rem;color:#52525b}
+    .pago-fila{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+    .pago-fila strong{font-size:1.25rem;letter-spacing:.02em;color:#18181b}
+    .pago-copiar{border:1px solid #d4d4d8;border-radius:.5rem;padding:.3rem .7rem;font-size:.8rem;background:#fff;color:#3f3f46}
+    .pago-copiar:hover{background:#f4f4f5}
+    .pago-medios{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.9rem;color:#3f3f46;border:0;padding:0;margin:0}
+    .pago-medios label{display:inline-flex;align-items:center;gap:.35rem}
+    .pago-nota{font-size:.75rem;color:#71717a}
+    .pago-nota:empty{display:none}
     #envioProgreso { background: #fff5ed; color: #452519; border-radius: 1rem; padding: .85rem 1rem; font-size: .95rem; font-weight: 600; }
     #envioProgreso progress { display: block; width: 100%; height: .6rem; margin-top: .5rem; accent-color: #ac4827; }
     #envioProgreso.completo { background: #e8f8ed; color: #14532d; }
@@ -131,8 +141,18 @@
               <strong id="cartTotal" class="text-lg">$0</strong>
             </div>
             <a id="btnWhatsapp" target="_blank" rel="noopener" class="block text-center rounded-xl px-6 py-3 font-semibold btn-primary">Confirmar por WhatsApp</a>
-            <a id="btnNequi" target="_blank" rel="noopener" class="block text-center rounded-xl px-6 py-3 font-semibold btn-outline" href="https://wa.me/573155964247?text=">Pagar con Nequi</a>
-            <p class="text-xs text-zinc-500">Nequi: te enviamos el número o el QR por WhatsApp con tu pedido ya escrito.</p>
+            <div id="pagoInfo" class="pago-box">
+              <p class="pago-titulo">Paga por Nequi o Bre-B al</p>
+              <p class="pago-fila"><strong id="pagoNumero">315 596 4247</strong> <button type="button" id="pagoCopiar" class="pago-copiar">Copiar número</button></p>
+              <p id="pagoCopiado" class="pago-nota" role="status" aria-live="polite"></p>
+              <fieldset class="pago-medios">
+                <legend class="sr-only">Medio de pago</legend>
+                <label><input type="radio" name="medioPago" value="nequi" checked> Nequi</label>
+                <label><input type="radio" name="medioPago" value="breb"> Bre-B (llave: ese mismo número)</label>
+              </fieldset>
+              <a id="btnNequi" target="_blank" rel="noopener" class="block text-center rounded-xl px-6 py-3 font-semibold btn-outline" href="https://wa.me/573177653770?text=">Enviar pedido y pagar por Nequi</a>
+              <p class="pago-nota">El pedido se envía por WhatsApp al 317 765 3770. Ese número no recibe pagos: paga al 315 596 4247 y mándanos el comprobante por el mismo chat.</p>
+            </div>
             <p id="datosWarn" class="hidden text-sm font-semibold text-red-600" role="alert"></p>
 <p id="precioWarn" class="hidden text-sm font-semibold text-red-600" aria-live="polite"></p>
 <p id="sizeWarn" class="hidden text-sm font-semibold text-red-600" aria-live="polite">Elige la talla de cada prenda para enviar el pedido.</p>
@@ -229,7 +249,7 @@
       <div class="space-y-3">
         <h4 class="text-sm font-semibold">Contacto</h4>
         <ul class="space-y-2 text-sm text-[var(--brand-muted)]">
-          <li>WhatsApp: <a href="https://wa.me/573155964247?text=Hola%20Dariela,%20quiero%20hacer%20un%20pedido%20(web%3A%20pie)" class="hover:text-white">315 596 4247</a></li>
+          <li>WhatsApp: <a href="https://wa.me/573177653770?text=Hola%20Mara,%20quiero%20hacer%20un%20pedido%20(web%3A%20pie)" class="hover:text-white">317 765 3770</a></li>
           <li>Instagram: <a href="https://instagram.com/marasporfit_" target="_blank" rel="noopener" class="hover:text-white">@marasporfit_</a></li>
         </ul>
       </div>
@@ -554,5 +574,60 @@ for(const link of [btnWa,btnNequi])if(link){
   </script>
   <script src="assets/header-scroll.js" defer></script>
   <script src="assets/whatsapp.js" defer></script>
+  <script>
+    // Los enlaces «Tienda» del carrito vuelven a la última selección de esta pestaña (categoría, página,
+    // búsqueda y orden). Solo datos de catálogo; sin selección guardada abren la tienda completa.
+    (function(){
+      function hrefTienda(guardado){
+        var sp = new URLSearchParams();
+        var g = guardado && typeof guardado === 'object' ? guardado : {};
+        if (typeof g.cat === 'string' && g.cat && g.cat !== '__all__' && g.cat.length <= 40) sp.set('cat', g.cat);
+        if (typeof g.q === 'string' && g.q.trim()) sp.set('q', g.q.trim().slice(0, 60));
+        if (g.orden === 'precio-asc' || g.orden === 'precio-desc') sp.set('orden', g.orden);
+        if (Number.isSafeInteger(g.page) && g.page > 1) sp.set('page', String(g.page));
+        var q = sp.toString();
+        return 'tienda.html' + (q ? '?' + q : '');
+      }
+      window.MaraRegresoTienda = { hrefTienda: hrefTienda };
+      function aplicar(){
+        var guardado = null;
+        try { guardado = JSON.parse(sessionStorage.getItem('mara:lastShop')); } catch (e) {}
+        var href = hrefTienda(guardado);
+        document.querySelectorAll('a[href="tienda.html"], a[data-regreso-tienda]').forEach(function(a){
+          a.setAttribute('data-regreso-tienda', '');
+          a.setAttribute('href', href);
+        });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aplicar);
+      else aplicar();
+      window.addEventListener('pageshow', aplicar);
+    })();
+  </script>
+  <script>
+    // Medio de pago (Nequi o Bre-B): cambia el texto del pedido y del botón. Copiar número al portapapeles.
+    (function(){
+      function listo(){
+        var btn = document.getElementById('btnNequi'), notas = document.getElementById('fNotes');
+        var radios = document.querySelectorAll('input[name="medioPago"]');
+        function aplicar(){
+          var elegido = Array.prototype.find.call(radios, function(r){ return r.checked; });
+          var medio = window.MaraCart && window.MaraCart.setMedioPago ? window.MaraCart.setMedioPago(elegido ? elegido.value : 'nequi') : 'nequi';
+          if (btn) btn.textContent = medio === 'breb' ? 'Enviar pedido y pagar por Bre-B' : 'Enviar pedido y pagar por Nequi';
+          // El carrito recalcula sus enlaces cuando cambia cualquier campo del formulario.
+          if (notas) notas.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        radios.forEach(function(r){ r.addEventListener('change', aplicar); });
+        aplicar();
+        var copiar = document.getElementById('pagoCopiar'), aviso = document.getElementById('pagoCopiado');
+        if (copiar) copiar.addEventListener('click', function(){
+          var numero = (document.getElementById('pagoNumero').textContent || '').replace(/\D/g, '');
+          function dicho(ok){ if (aviso) aviso.textContent = ok ? 'Número copiado: ' + numero : 'No se pudo copiar. Escríbelo: ' + numero; }
+          try { navigator.clipboard.writeText(numero).then(function(){ dicho(true); }, function(){ dicho(false); }); }
+          catch (e) { dicho(false); }
+        });
+      }
+      if (document.readyState === 'complete') listo(); else window.addEventListener('load', listo);
+    })();
+  </script>
 </body>
 </html>
