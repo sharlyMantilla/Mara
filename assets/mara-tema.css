@@ -316,3 +316,4 @@ main section.bg-white { background: var(--crema); }
 .reveal { transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
 .reveal.in { transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal, .slide-in-left, .slide-in-right { opacity: 1 !important; transform: none !important; transition: none !important; } }
+body.mt-con-cinta > header.sticky-hide { transform: translateY(calc(-100% - 34px)); }
