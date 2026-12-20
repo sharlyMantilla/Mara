@@ -17,7 +17,16 @@ export function catalogo(baseDir = root) {
   for (const f of ['assets/products.auto.js', 'assets/products.js']) {
     vm.runInContext(readFileSync(path.join(baseDir, f), 'utf8'), ctx);
   }
-  return (window.PRODUCTS || []).filter(p => p && p.id && p.name);
+  // Estado de inventario y texto de la ficha, para que Google lea lo mismo que ve la clienta.
+  try { vm.runInContext(readFileSync(path.join(baseDir, 'assets/inventario.js'), 'utf8'), ctx); } catch (e) {}
+  const lista = (window.PRODUCTS || []).filter(p => p && p.id && p.name);
+  for (const p of lista) {
+    let estado = '', ficha = null;
+    try { estado = window.MaraInventario ? window.MaraInventario.estado(p) : ''; } catch (e) {}
+    try { ficha = window.fichaDeProducto ? window.fichaDeProducto(p) : null; } catch (e) {}
+    Object.defineProperty(p, '__seo', { value: { estado, texto: ficha && ficha.descripcion ? String(ficha.descripcion) : '' }, enumerable: false });
+  }
+  return lista;
 }
 
 const esc = s => String(s ?? '')
@@ -41,7 +50,10 @@ export function renderPagina(p, plantilla) {
   const tienePrecio = typeof p.price === 'number' && p.price > 0;
   const precioFmt = tienePrecio ? precioCOP(p.price) : 'Consultar';
   const titulo = tienePrecio ? `${name} — ${precioFmt} | Mara` : `${name} | Mara`;
+  const seo = p.__seo || { estado: '', texto: '' };
+  const frase = (seo.texto.match(/^[^.]+\./) || [''])[0];
   const descripcion = `${name} de Mara, ropa deportiva femenina.`
+    + (frase && frase.length <= 110 && !frase.includes(name) ? ' ' + frase : '')
     + (tienePrecio ? ` Precio ${precioFmt} COP.` : '')
     + ' Consulta tallas. Envíos a toda Colombia y pedido por WhatsApp.';
   const canonical = `${SITIO}/p/${encodeURIComponent(id)}.html`;
@@ -54,7 +66,7 @@ export function renderPagina(p, plantilla) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name,
-    description: descripcion,
+    description: seo.texto || descripcion,
     sku: id,
     image: fotosAbs.length ? fotosAbs : [fotoOg],
     brand: { '@type': 'Brand', name: 'Mara' },
@@ -68,6 +80,9 @@ export function renderPagina(p, plantilla) {
       priceCurrency: 'COP',
       itemCondition: 'https://schema.org/NewCondition',
     };
+    const disp = { disponible: 'InStock', vendido: 'SoldOut', pronto: 'OutOfStock' }[seo.estado];
+    if (disp) jsonLd.offers.availability = 'https://schema.org/' + disp;
+    jsonLd.offers.seller = { '@type': 'Organization', name: 'Mara Sport' };
   }
   const ldTexto = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
   const idJs = JSON.stringify(id).replace(/</g, '\\u003c');
@@ -123,6 +138,10 @@ export function renderPagina(p, plantilla) {
     /(<p id="pPrice"[^>]*>)[^<]*(<\/p>)/,
     `$1${esc(precioFmt)}$2`
   );
+
+  // Descripción real y texto de la foto en el HTML, sin esperar al navegador
+  if (seo.texto) html = html.replace(/(<p id="pDesc"[^>]*>)[^<]*(<\/p>)/, `$1${esc(seo.texto)}$2`);
+  html = html.replace(/(<div id="pMain"[^>]*aria-label=")[^"]*(")/, `$1${esc('Foto de ' + name + '. Toca para ampliar')}$2`);
 
   return html;
 }
