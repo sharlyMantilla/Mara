@@ -125,6 +125,14 @@
 
     /* Overrides para colección destacada dinámica */
     #tienda .grid > article { display: block !important; }
+    /* Atajos de categoría de la portada: solo texto, sin fotos que carguen al abrir */
+    .atajos-cat{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+    @media (min-width:768px){ .atajos-cat{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
+    .atajo-cat{ display:flex; flex-direction:column; gap:.15rem; border:1px solid #e4e4e7; border-radius:1rem; padding:.9rem 1rem; background:#fafafa; color:#18181b; transition:border-color .15s, background .15s; }
+    .atajo-cat:hover, .atajo-cat:focus-visible{ border-color:var(--brand-primary); background:#fff; }
+    .atajo-cat-t{ font-weight:600; }
+    .atajo-cat-t::after{ content:" →"; color:var(--brand-primary); }
+    .atajo-cat-s{ font-size:.8rem; color:#52525b; }
   </style>
   <link rel="stylesheet" href="assets/tailwind.css" />
 </head>
@@ -218,6 +226,28 @@
         </button>
         <div class="ti-carousel-track flex gap-6 overflow-x-auto md:overflow-x-hidden snap-x snap-mandatory scroll-smooth" id="tiTrack" aria-label="Productos destacados"></div>
       </div>
+      <nav id="atajosCat" aria-label="Comprar por categoría" class="mb-8">
+        <h3 class="font-semibold mb-3">Compra por categoría</h3>
+        <div class="atajos-cat">
+          <a class="atajo-cat" href="tienda.html?cat=sets"><span class="atajo-cat-t">Sets</span><span class="atajo-cat-s">Ver prendas</span></a>
+          <a class="atajo-cat" href="tienda.html?cat=licras+largas"><span class="atajo-cat-t">Licras largas</span><span class="atajo-cat-s">Ver prendas</span></a>
+          <a class="atajo-cat" href="tienda.html?cat=licras+cortas"><span class="atajo-cat-t">Licras cortas</span><span class="atajo-cat-s">Ver prendas</span></a>
+          <a class="atajo-cat" href="tienda.html?cat=camisetas+oversize"><span class="atajo-cat-t">Camisetas oversize</span><span class="atajo-cat-s">Ver prendas</span></a>
+        </div>
+      </nav>
+      <script>
+        // Cuenta real de prendas por categoría, tomada del catálogo cuando ya cargó.
+        window.addEventListener('DOMContentLoaded', function(){
+          try {
+            const lista = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
+            document.querySelectorAll('#atajosCat a.atajo-cat').forEach(function(a){
+              const cat = new URL(a.href).searchParams.get('cat');
+              const n = lista.filter(function(p){ return (p.cats || []).some(function(c){ return String(c).toLowerCase() === cat; }); }).length;
+              if (n > 0) a.querySelector('.atajo-cat-s').textContent = n + (n === 1 ? ' prenda' : ' prendas');
+            });
+          } catch (e) {}
+        });
+      </script>
       <div class="grid gap-6 md:grid-cols-3">
         <article class="rounded-2xl overflow-hidden border border-zinc-200 bg-white shadow-sm card-hover" data-id="set-oversize">
           <div class="aspect-[4/3] img-ph"><span class="text-zinc-600">imagen aquí</span></div>
@@ -416,8 +446,8 @@
       </nav>
       <div class="space-y-3">
         <h4 class="text-sm font-semibold">Contacto</h4>
-        <ul class="space-y-2 textwa.me/573155964247-sm text-[var(--brand-muted)]">
-          <li>WhatsApp: <a href="https://wa.me/573155964247?text=Hola%20Dariela,%20quiero%20hacer%20un%20pedido" class="hover:text-white">315 596 4247</a></li>
+        <ul class="space-y-2 text-sm text-[var(--brand-muted)]">
+          <li>WhatsApp: <a href="https://wa.me/573155964247?text=Hola%20Dariela,%20quiero%20hacer%20un%20pedido%20(web%3A%20pie)" class="hover:text-white">315 596 4247</a></li>
           <li>Instagram: <a href="https://instagram.com/marasporfit_" target="_blank" rel="noopener" class="hover:text-white">@marasporfit_</a></li>
         </ul>
       </div>
