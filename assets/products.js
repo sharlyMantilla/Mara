@@ -13,6 +13,7 @@ window.PRODUCTS = [
   // --- Sets del banco de fotos (inventario real: una unidad de cada uno). Precios del catálogo de mayo. ---
   {
     id: 'set-camiseta-gris-licra-negra',
+    piezas: ['camiseta gris con estampado de caricatura', 'licra larga negra'],
     name: 'Set camiseta gris + licra negra',
     price: 95000,
     cats: ['sets'],
@@ -23,6 +24,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-camiseta-naranja-licra-negra',
+    piezas: ['camiseta naranja con estampado de gato', 'licra larga negra'],
     name: 'Set camiseta naranja + licra negra',
     price: 95000,
     cats: ['sets'],
@@ -33,6 +35,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-gym-mode-licra-negra',
+    piezas: ['camiseta blanca con estampado «Gym Mode»', 'licra larga negra'],
     name: 'Set Gym Mode + licra negra',
     price: 95000,
     cats: ['sets'],
@@ -44,6 +47,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-new-york-falda-short-roja',
+    piezas: ['camiseta blanca con estampado «New York»', 'falda short roja'],
     name: 'Set New York + falda short roja',
     price: 85000,
     cats: ['sets'],
@@ -54,6 +58,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-gym-rat-licra-tie-dye-morada',
+    piezas: ['camiseta negra con estampado «Gym Rat»', 'licra larga tie-dye blanca y morada'],
     name: 'Set Gym Rat + licra tie-dye morada',
     price: 95000,
     cats: ['sets'],
@@ -69,6 +74,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-camiseta-blanca-falda-short-negra',
+    piezas: ['camiseta blanca con estampado pequeño al frente', 'falda short negra'],
     name: 'Set camiseta blanca + falda short negra',
     price: 85000,
     cats: ['sets'],
@@ -79,6 +85,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-new-york-falda-short-negra',
+    piezas: ['camiseta blanca con estampado «New York»', 'falda short negra'],
     name: 'Set New York + falda short negra',
     price: 85000,
     cats: ['sets'],
@@ -89,6 +96,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-gym-mode-falda-short-negra',
+    piezas: ['camiseta blanca con estampado «Gym Mode»', 'falda short negra'],
     name: 'Set Gym Mode + falda short negra',
     price: 85000,
     cats: ['sets'],
@@ -100,6 +108,7 @@ window.PRODUCTS = [
   },
   {
     id: 'enterizo-azul-manga-corta',
+    piezas: ['enterizo azul de manga corta y pierna larga'],
     name: 'Enterizo azul manga corta',
     price: 75000,
     cats: ['sets'],
@@ -110,6 +119,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-camiseta-blanca-falda-short-gris-gorra',
+    piezas: ['camiseta blanca con letras negras', 'falda short gris', 'gorra negra'],
     name: 'Set camiseta blanca + falda short gris + gorra',
     price: 95000,
     cats: ['sets'],
@@ -121,6 +131,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-top-short-azul-turquesa',
+    piezas: ['top azul turquesa con cremallera al frente', 'short del mismo tono de pretina alta'],
     name: 'Set top + short azul turquesa',
     price: 85000,
     cats: ['sets'],
@@ -131,6 +142,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-camiseta-gris-licra-verde-oliva',
+    piezas: ['camiseta gris con estampado de caricatura', 'licra larga verde oliva'],
     name: 'Set camiseta gris + licra verde oliva',
     price: 95000,
     cats: ['sets'],
@@ -142,6 +154,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-camiseta-gris-short-tie-dye-rojo',
+    piezas: ['camiseta gris con estampado de muñeca', 'short tie-dye rojo'],
     name: 'Set camiseta gris + short tie-dye rojo',
     price: 85000,
     cats: ['sets'],
@@ -154,6 +167,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-camiseta-negra-falda-short-fucsia',
+    piezas: ['camiseta negra con estampado pequeño', 'falda short fucsia'],
     name: 'Set camiseta negra + falda short fucsia',
     price: 85000,
     cats: ['sets'],
@@ -164,6 +178,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-chaqueta-negra-licra-rosa',
+    piezas: ['chaqueta negra corta de manga larga con cremallera', 'licra larga rosa'],
     name: 'Set chaqueta negra + licra rosa',
     price: 95000,
     cats: ['sets'],
@@ -176,6 +191,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-camiseta-amarilla-licra-tie-dye-blanca',
+    piezas: ['camiseta amarilla con estampado de muñeca', 'licra larga tie-dye blanca y negra'],
     name: 'Set camiseta amarilla + licra tie-dye blanca',
     price: 95000,
     cats: ['sets'],
@@ -187,6 +203,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-camiseta-beige-licra-tie-dye-vinotinto',
+    piezas: ['camiseta beige con estampado de princesas', 'licra larga tie-dye vinotinto'],
     name: 'Set camiseta beige + licra tie-dye vinotinto',
     price: 95000,
     cats: ['sets'],
@@ -197,6 +214,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-camiseta-blanca-ojos-falda-short-negra',
+    piezas: ['camiseta blanca con estampado de miradas', 'falda short negra'],
     name: 'Set camiseta blanca «ojos» + falda short negra',
     price: 85000,
     cats: ['sets'],
@@ -209,6 +227,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-camiseta-negra-falda-short-blanca',
+    piezas: ['camiseta negra con estampado rosado', 'falda short blanca'],
     name: 'Set camiseta negra + falda short blanca',
     price: 85000,
     cats: ['sets'],
@@ -219,6 +238,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-camiseta-blanca-falda-short-verde-oscuro-gorra',
+    piezas: ['camiseta blanca con estampado retro rojo', 'falda short verde oscuro', 'gorra negra'],
     name: 'Set camiseta blanca + falda short verde oscuro + gorra',
     price: 95000,
     cats: ['sets'],
@@ -229,6 +249,7 @@ window.PRODUCTS = [
   },
   {
     id: 'enterizo-rosa-palo-manga-larga',
+    piezas: ['enterizo rosa palo de manga larga y pierna larga'],
     name: 'Enterizo rosa palo manga larga',
     price: 85000,
     cats: ['sets'],
@@ -242,6 +263,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-camiseta-naranja-short-tie-dye-blanco',
+    piezas: ['camiseta naranja con estampado de gato', 'short tie-dye blanco'],
     name: 'Set camiseta naranja + short tie-dye blanco',
     price: 85000,
     cats: ['sets'],
@@ -252,6 +274,7 @@ window.PRODUCTS = [
   },
   {
     id: 'enterizo-blanco',
+    piezas: ['enterizo blanco de pierna larga'],
     name: 'Enterizo blanco',
     price: 75000,
     cats: ['sets'],
@@ -262,6 +285,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-camiseta-negra-short-celeste',
+    piezas: ['camiseta negra deportiva', 'short celeste'],
     name: 'Set camiseta negra + short celeste',
     price: 85000,
     cats: ['sets'],
@@ -272,6 +296,7 @@ window.PRODUCTS = [
   },
   {
     id: 'set-camiseta-blanca-short-cafe',
+    piezas: ['camiseta blanca con estampado de manos', 'short tie-dye café'],
     name: 'Set camiseta blanca + short café',
     price: 85000,
     cats: ['sets'],
@@ -784,6 +809,18 @@ window.fichaDeProducto = function(p){
   if (!p) return null;
   const F = window.MARA_FICHAS;
   const cats = (p.cats || []).map(c => String(c).toLowerCase());
+  // Sets del banco de fotos: la descripción sale de las piezas reales de cada uno.
+  if (Array.isArray(p.piezas) && p.piezas.length) {
+    const z = p.piezas, una = z.length === 1;
+    const lista = z.length > 1 ? z.slice(0, -1).join(', ') + ' y ' + z[z.length - 1] : z[0];
+    const descripcion = una
+      ? `${z[0].charAt(0).toUpperCase() + z[0].slice(1)}, de una sola pieza y ajustado al cuerpo. Es la prenda que ves en las fotos y solo tenemos esta unidad.`
+      : `Set de ${z.length === 2 ? 'dos' : 'tres'} piezas: ${lista}. Es el mismo que ves en las fotos y solo tenemos esta unidad.`;
+    const puntos = una
+      ? ['Una sola pieza, lista para ponerte', 'Se ajusta al cuerpo y acompaña el movimiento', 'Pieza única: una sola unidad']
+      : z.map(x => x.charAt(0).toUpperCase() + x.slice(1)).concat(z.length < 3 ? ['Pieza única: una sola unidad'] : []);
+    return { descripcion, puntos, talla: una ? 'Guíate por tu medida de cadera; el busto desempata. Te confirmamos la talla por WhatsApp.' : 'Guíate por tu medida de cadera para la parte de abajo y de busto para la de arriba. Te confirmamos la talla por WhatsApp.' };
+  }
   const base = F.porId[p.id] || F.porCategoria[cats.find(c => F.porCategoria[c])] || null;
   if (!base) return { descripcion: `${p.name} de Mara, ropa deportiva femenina para entrenar con confianza.`, puntos: [], talla: 'Si tienes dudas de talla, te asesoramos por WhatsApp.' };
   return { descripcion: base.texto(window.colorDeProducto(p)), puntos: base.puntos.slice(), talla: base.talla };
