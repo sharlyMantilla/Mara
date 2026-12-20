@@ -10,7 +10,8 @@
 
   function producto(){
     const list = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
-    const id = new URLSearchParams(location.search).get('id');
+    const pathMatch = (location && location.pathname || '').match(/\/p\/([^/]+)\.html$/i);
+    const id = window.STATIC_PRODUCT_ID || new URLSearchParams(location.search).get('id') || (pathMatch ? decodeURIComponent(pathMatch[1]) : '');
     return window.CURRENT_PRODUCT || list.find(p => p && p.id === id) || list[0] || null;
   }
   function clave(){ const p = producto(); return 'mara_talla_' + (p ? p.id : 'x'); }
@@ -40,10 +41,15 @@
     try { botones[0] && botones[0].focus(); } catch {}
   }
 
+  function urlCompartir(p){
+    if (!p || !p.id) return location.href;
+    const base = (location && location.origin && location.origin !== 'null') ? location.origin : 'https://marasport.netlify.app';
+    return `${base}/p/${encodeURIComponent(p.id)}.html`;
+  }
   function href(){
     const p = producto();
     const titulo = (document.getElementById('pTitle')?.textContent || '').trim();
-    const datos = { name: (p && p.name) || titulo || 'este producto', price: p ? p.price : 0, size: talla, url: location.href };
+    const datos = { name: (p && p.name) || titulo || 'este producto', price: p ? p.price : 0, size: talla, url: urlCompartir(p) };
     const escritorio = !/Mobi|Android|iPhone/i.test(navigator.userAgent);
     return window.MaraCart.productWhatsappHref(datos, escritorio);
   }

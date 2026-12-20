@@ -27,7 +27,7 @@ const xml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 
 export function construir(fecha = new Date().toISOString().slice(0, 10)){
   const urls = PAGINAS.map(([ruta, prioridad]) => ({ loc: SITIO + ruta, prioridad }));
-  for (const p of catalogo()) urls.push({ loc: `${SITIO}/producto.html?id=${encodeURIComponent(p.id)}`, prioridad: '0.8' });
+  for (const p of catalogo()) urls.push({ loc: `${SITIO}/p/${encodeURIComponent(p.id)}.html`, prioridad: '0.8' });
   const filas = urls.map(u => `  <url>\n    <loc>${xml(u.loc)}</loc>\n    <lastmod>${fecha}</lastmod>\n    <priority>${u.prioridad}</priority>\n  </url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${filas.join('\n')}\n</urlset>\n`;
 }

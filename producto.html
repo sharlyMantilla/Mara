@@ -401,7 +401,8 @@
         })();
 
        const params = new URLSearchParams(location.search);
-       const id = params.get('id') || 'set-oversize';
+       const pathIdMatch = (location.pathname || '').match(/\/p\/([^/]+)\.html$/i);
+       const id = window.STATIC_PRODUCT_ID || params.get('id') || (pathIdMatch ? decodeURIComponent(pathIdMatch[1]) : '') || 'set-oversize';
        const list = window.PRODUCTS || [];
        // Normalizar rutas problemáticas puntuales
        function normalizeProduct(p){
@@ -549,8 +550,9 @@
        const countEl = document.getElementById('loveCount');
        if (!btn || !countEl) return;
        const params = new URLSearchParams(location.search);
-       const pid = params.get('id')
+       const pid = window.STATIC_PRODUCT_ID
          || (window.CURRENT_PRODUCT && window.CURRENT_PRODUCT.id)
+         || params.get('id')
          || (Array.isArray(window.PRODUCTS) && window.PRODUCTS[0] && window.PRODUCTS[0].id)
          || 'default';
        const key = `mara_love_${pid}`;

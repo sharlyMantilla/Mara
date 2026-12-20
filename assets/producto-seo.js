@@ -6,7 +6,8 @@
   function producto(){
     if (window.CURRENT_PRODUCT) return window.CURRENT_PRODUCT;
     const lista = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
-    const id = new URLSearchParams(location.search).get('id');
+    const pathMatch = (location && location.pathname || '').match(/\/p\/([^/]+)\.html$/i);
+    const id = window.STATIC_PRODUCT_ID || new URLSearchParams(location.search).get('id') || (pathMatch ? decodeURIComponent(pathMatch[1]) : '');
     return lista.find(p => p && p.id === id) || null;
   }
   function absoluta(ruta){ return /^https?:\/\//i.test(ruta) ? ruta : SITIO + '/' + encodeURI(String(ruta).replace(/^\/+/, '')); }
@@ -28,8 +29,8 @@
     if (!p || !p.id || !p.name) return false;
     const tienePrecio = typeof p.price === 'number' && p.price > 0;
     const titulo = `${p.name} | Mara`;
-    const descripcion = `${p.name} de Mara, ropa deportiva femenina.` + (tienePrecio ? ` Precio ${precioCOP(p.price)} COP.` : '') + ' Tallas S, M y L. Envíos a toda Colombia y pedido por WhatsApp.';
-    const url = `${SITIO}/producto.html?id=${encodeURIComponent(p.id)}`;
+    const descripcion = `${p.name} de Mara, ropa deportiva femenina.` + (tienePrecio ? ` Precio ${precioCOP(p.price)} COP.` : '') + ' Consulta tallas. Envíos a toda Colombia y pedido por WhatsApp.';
+    const url = `${SITIO}/p/${encodeURIComponent(p.id)}.html`;
     const fotos = (Array.isArray(p.images) ? p.images : []).filter(Boolean).map(absoluta);
     const foto = fotos[0] || `${SITIO}/assets/og-image.jpg`;
 
