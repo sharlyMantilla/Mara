@@ -17,6 +17,7 @@
   <script src="assets/card-size-picker.js" defer></script>
   <script src="assets/producto-seo.js" defer></script>
   <script src="assets/producto-ficha.js" defer></script>
+  <script src="assets/resenas.js" defer></script>
   <script src="assets/brand-cta.js" defer></script>
   <script src="assets/favorites.js" defer></script>
   <!-- Mobile UI colors -->
@@ -80,6 +81,12 @@
     .not-found-btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:12px 20px;font-weight:700;text-decoration:none}
     .not-found-btn-sec{border:1px solid rgba(255,255,255,.22);color:#fff;background:transparent}
     .not-found-btn-sec:hover{background:rgba(255,255,255,.08)}
+    #resenas[hidden]{display:none}
+    #resenasLista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin-top:1rem}
+    #resenasLista figure{padding:1.25rem;background:#ffffff0d;border:1px solid #ffffff20;border-radius:1rem;overflow-wrap:anywhere}
+    #resenasLista blockquote{white-space:pre-line;line-height:1.65;color:#fafafa}
+    #resenasLista figcaption{font-size:.875rem;color:var(--brand-primary);margin-top:.75rem}
+    #resenasLista img{max-height:20rem;margin-top:1rem;border-radius:.75rem;object-fit:contain}
   </style>
   <link rel="stylesheet" href="assets/tailwind.css" />
 </head>
@@ -241,6 +248,11 @@
         </div>
       </div>
     </section>
+
+    <div id="resenas" role="region" class="max-w-7xl mx-auto px-4 md:px-6 pb-20" aria-labelledby="resenasTitulo" hidden>
+      <h2 id="resenasTitulo" class="text-xl md:text-2xl font-bold">Lo que dicen las clientas</h2>
+      <div id="resenasLista"></div>
+    </div>
 
     <!-- Productos relacionados (Carrusel) -->
     <section id="relatedSection" class="max-w-7xl mx-auto px-4 md:px-6 pb-20">
