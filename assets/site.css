@@ -120,6 +120,42 @@ header.sticky-hide { transform: translateY(-100%); }
   .hero-min { min-height: calc(100dvh - 4rem + 4rem); }
 }
 /* Botón flotante de WhatsApp */
+#cartReminder {
+  position: fixed;
+  z-index: 35;
+  left: 12px;
+  right: 88px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  max-width: 460px;
+  margin-inline: auto;
+  padding: 6px 5px 6px 16px;
+  border: 1px solid #ffffff30;
+  border-radius: 18px;
+  background: #18181b;
+  color: white;
+  box-shadow: 0 4px 20px #0003;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#cartReminder[hidden], .modal-open #cartReminder { display: none; }
+#cartReminder a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  flex: 1;
+  min-height: 44px;
+  text-decoration: none;
+}
+#cartReminder strong { color: var(--brand-primary); }
+#cartReminder a:hover strong { text-decoration: underline; }
+#cartReminder button { flex: 0 0 44px; height: 44px; font-size: 22px; }
+@media (min-width: 640px) {
+  #cartReminder { left: 88px; bottom: 24px; }
+}
+
 .wa-btn {
   position: fixed;
   right: 16px;
