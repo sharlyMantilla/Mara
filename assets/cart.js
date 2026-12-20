@@ -5,8 +5,9 @@
   const ENVIO_GRATIS_DESDE = 0; // Mínimo en COP para todos los destinos. Cero desactiva la promoción.
   const PHONE = '573177653770'; // WhatsApp de Mara
   const PAGO_NUMERO = '315 596 4247'; // Número para pagar por Nequi. No es el WhatsApp.
-  // Llave Bre-B confirmada por Sharly. Vacía = la página no muestra ninguna llave y la clienta la pide por WhatsApp.
-  const BREB_LLAVE = '';
+  // Llave Bre-B confirmada por Sharly el 20 de diciembre de 2026: es el mismo número de Nequi.
+  // Vacía = la página no muestra ninguna llave y la clienta la pide por WhatsApp.
+  const BREB_LLAVE = '315 596 4247';
   const MEDIOS_PAGO = { recibir: 'al recibir', nequi: 'Nequi', breb: 'Bre-B' };
   let medioPago = 'recibir'; // Forma de pago elegida en el carrito
   const SIZES = ['S','M','L'];
