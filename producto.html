@@ -307,8 +307,8 @@
               </svg>
             </span>
             <div>
-              <h3 class="font-semibold">Pago contraentrega seguro</h3>
-              <p class="text-sm text-zinc-400">Pagas cuando recibes tu pedido, sin anticipos ni riesgos.</p>
+              <h3 class="font-semibold">Pago al recibir</h3>
+              <p class="text-sm text-zinc-400">En destinos habilitados pagas cuando recibes tu pedido. Antes de despachar te confirmamos cobertura y valor del envío.</p>
             </div>
           </div>
           <div class="flex items-start gap-4">
@@ -319,8 +319,8 @@
               </svg>
             </span>
             <div>
-              <h3 class="font-semibold">Compra garantizada</h3>
-              <p class="text-sm text-zinc-400">Interrapidísimo custodia el dinero y solo lo libera cuando confirmas satisfacción.</p>
+              <h3 class="font-semibold">Cambios acompañados</h3>
+              <p class="text-sm text-zinc-400">Si tu prenda llega con un defecto de fábrica o la talla no te queda, escríbenos en los primeros días de recibida y lo resolvemos contigo.</p>
             </div>
           </div>
           <div class="flex items-start gap-4">
@@ -447,7 +447,8 @@
        const params = new URLSearchParams(location.search);
        const pathIdMatch = (location.pathname || '').match(/\/p\/([^/]+)\.html$/i);
        const rawId = (window.STATIC_PRODUCT_ID || params.get('id') || (pathIdMatch ? decodeURIComponent(pathIdMatch[1]) : '') || '').trim();
-       const id = rawId === 'camiseta-oversize-negra-4' ? 'camiseta-oversize-negra' : rawId;
+       const idUnico = window.maraIdCanonico ? window.maraIdCanonico(rawId) : rawId;
+       const id = idUnico === 'camiseta-oversize-negra-4' ? 'camiseta-oversize-negra' : idUnico;
        const list = window.PRODUCTS || [];
        // Normalizar rutas problemáticas puntuales
        function normalizeProduct(p){
@@ -629,7 +630,7 @@
         const list = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
         const pathMatch = (location && location.pathname || '').match(/\/p\/([^/]+)\.html$/i);
         const raw = (window.STATIC_PRODUCT_ID || new URLSearchParams(location.search).get('id') || (pathMatch ? decodeURIComponent(pathMatch[1]) : '') || '').trim();
-        const norm = raw === 'camiseta-oversize-negra-4' ? 'camiseta-oversize-negra' : raw;
+        const norm = raw === 'camiseta-oversize-negra-4' ? 'camiseta-oversize-negra' : (window.maraIdCanonico ? window.maraIdCanonico(raw) : raw);
         const found = norm ? list.find(p => p && p.id === norm) : null;
         return found ? found.id : null;
       }
