@@ -536,6 +536,8 @@
               const filler = scored.filter(x => x.score === 0).map(x=>x.p);
               related = related.concat(filler);
             }
+            // Primero lo que sí hay en inventario.
+            if (window.MaraInventario) related = window.MaraInventario.ordenar(related);
             related = related.slice(0, 10);
             track.innerHTML = '';
             related.forEach(p => {
@@ -784,5 +786,6 @@
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
     })();
   </script>
+  <script src="assets/producto-inventario.js" defer></script>
 </body>
 </html>
