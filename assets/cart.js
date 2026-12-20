@@ -77,12 +77,9 @@
   function remove(key){ save(load().filter(x => keyOf(x) !== key)); }
   function clear(){ save([]); }
   function count(){ return load().reduce((a,x)=>a+(x.qty||1),0); }
-
+  
   // --- Precios vigentes ---
-  // El carrito guarda el precio del día en que se agregó la prenda. Para no cobrar un valor viejo,
-  // el total y el mensaje salen siempre del catálogo actual; lo guardado solo sirve para avisar del cambio.
   function catalogoListo(){ return Array.isArray(window.PRODUCTS) && window.PRODUCTS.length > 0; }
-  // Estado de un renglón: prenda vigente (o null), si ya no existe, y precio y nombre que valen hoy.
   function vigente(item){
     const listo = catalogoListo();
     const p = listo && item ? getById(item.id) : null;
@@ -90,7 +87,7 @@
     const precio = p && typeof p.price === 'number' ? p.price : (falta ? 0 : ((item && item.price) || 0));
     return { producto: p, falta, precio, nombre: (p && p.name) || (item && item.name) || '' };
   }
-  // Qué cambió desde que la clienta armó el carrito: precios distintos y prendas que ya no están.
+
   function revisar(){
     const cambios = [], faltan = [];
     load().forEach(item => {
@@ -98,10 +95,8 @@
       if (v.falta) faltan.push({ key: keyOf(item), id: item.id, name: item.name || item.id });
       else if (v.producto && item.price !== v.precio) cambios.push({ key: keyOf(item), id: item.id, name: v.nombre, antes: item.price || 0, ahora: v.precio });
     });
-    // Sin catálogo (falló la carga) no hay con qué confirmar precios: no se puede cotizar.
     return { cambios, faltan, sinCatalogo: !catalogoListo() && load().length > 0 };
   }
-  // La clienta ya vio los precios nuevos: se guardan en el carrito (cantidades y tallas no se tocan).
   function aceptarPrecios(){
     const cart = load();
     cart.forEach(item => { const v = vigente(item); if (v.producto) { item.price = v.precio; item.name = v.nombre; } });
@@ -121,15 +116,42 @@
   function cartToText(){
     const cart = load();
     if (!cart.length) return 'Carrito vacío';
-    // Sin catálogo no se cotiza: se listan las prendas sin el precio guardado, que puede ser viejo.
     if (!catalogoListo()) return cart.map(p => `• ${p.name || p.id} — ${sizeLabel(p)} x${p.qty} — precio por confirmar`).join('\n');
-    // Solo prendas que siguen en el catálogo, con el nombre y el precio de hoy.
     const lines = cart.map(p => ({ p, v: vigente(p) })).filter(x => !x.v.falta)
       .map(({p, v}) => `• ${v.nombre} — ${sizeLabel(p)} x${p.qty} — ${priceToCOP(v.precio)}`);
     if (!lines.length) return 'Carrito vacío';
     return lines.join('\n');
   }
   function totalTexto(){ return catalogoListo() ? priceToCOP(total()) : 'por confirmar'; }
+  // --- Prendas que combinan ---
+  // Sugiere hasta `max` prendas del catálogo vigente, una por categoría, de categorías que aún no están
+  // en el carrito (si hay licras propone camiseta, set...). Prefiere el mismo color de la primera prenda.
+  const COMBINA = {
+    'licras largas': ['camisetas oversize', 'sets', 'licras cortas'],
+    'licras cortas': ['camisetas oversize', 'sets', 'licras largas'],
+    'camisetas oversize': ['licras largas', 'licras cortas', 'sets'],
+    'sets': ['camisetas oversize', 'licras largas', 'licras cortas']
+  };
+  function categoriaDe(p){ return p && Array.isArray(p.cats) && p.cats.length ? String(p.cats[0]) : ''; }
+  function sugeridos(max){
+    const tope = Math.max(0, max == null ? 3 : max);
+    if (!catalogoListo() || !tope) return [];
+    const enCarrito = load().map(item => getById(item.id)).filter(Boolean);
+    if (!enCarrito.length) return [];
+    const ids = new Set(enCarrito.map(p => p.id));
+    const yaTiene = new Set(enCarrito.map(categoriaDe));
+    const orden = (COMBINA[categoriaDe(enCarrito[0])] || Object.keys(COMBINA)).filter(c => !yaTiene.has(c));
+    const color = String(enCarrito[0].id).split('-').pop().slice(0, 4);
+    const out = [];
+    for (const cat of orden) {
+      const libres = window.PRODUCTS.filter(p => p && categoriaDe(p) === cat && !ids.has(p.id) && typeof p.price === 'number' && p.price > 0);
+      const elegido = libres.find(p => String(p.id).split('-').pop().slice(0, 4) === color) || libres[0];
+      if (elegido) out.push(elegido);
+      if (out.length >= tope) break;
+    }
+    return out;
+  }
+
   function waLink(msg){ return `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`; }
   function whatsappHref(extra){
     const msg = [
@@ -154,26 +176,24 @@
     ].join('\n');
     return waLink(msg);
   }
-  // Mensaje de compra directa desde la página de una prenda (nombre, talla, precio y enlace).
   function productMessage(o){
     o = o || {};
     const talla = cleanSize(o.size);
     const partes = [`Hola Dariela, quiero comprar ${o.name || 'este producto'}`];
     partes.push(talla ? `Talla ${talla}` : 'Talla por confirmar');
     if (typeof o.price === 'number' && o.price > 0) partes.push(`Precio ${priceToCOP(o.price)}`);
-    return partes.join(' — ') + '.' + (o.url ? ` Link: ${o.url}` : '');
+    const msg = partes.join(' — ') + '.' + (o.url ? ` Link: ${o.url}` : '');
+    return o.origin ? msg + ` (${o.origin})` : msg;
   }
   function productWhatsappHref(o, desktop){
     const msg = productMessage(o);
     return desktop ? `https://api.whatsapp.com/send?phone=${PHONE}&text=${encodeURIComponent(msg)}` : waLink(msg);
   }
 
-  // Exponer API
   window.MaraCart = {
-    SIZES, load, save, addById, setQty, inc, setSize, remove, clear, count, total, missingSize, catalogoListo, vigente, revisar, aceptarPrecios, quitarFaltantes, keyOf, priceToCOP, renderCount,
+    SIZES, load, save, addById, setQty, inc, setSize, remove, clear, count, total, missingSize, catalogoListo, vigente, revisar, sugeridos, aceptarPrecios, quitarFaltantes, keyOf, priceToCOP, renderCount,
     cartToText, whatsappHref, nequiHref, productMessage, productWhatsappHref
   };
 
-  // Actualizar contadores al abrir la página
   document.addEventListener('DOMContentLoaded', renderCount);
 })();
