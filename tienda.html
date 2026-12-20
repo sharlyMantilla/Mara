@@ -80,7 +80,7 @@
     <section class="bg-white text-zinc-900">
       <div class="max-w-7xl mx-auto px-6 pb-16">
         <div class="mb-4 flex items-center justify-between">
-          <div></div>
+          <div id="favoritesFilterContainer"></div>
           <div class="relative">
             <button id="catBtn" class="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50">
               Categorías
@@ -230,6 +230,33 @@
         });
       }
 
+      // Fotos a medida que se baja: las primeras visibles cargan de inmediato y las demás cuando
+      // están cerca de la pantalla. La caja ya tiene su proporción 4/3, así que nada salta.
+      let fotoObs = null;
+      function cargarFoto(div){
+        const u = div && div.dataset ? div.dataset.bg : '';
+        if (!u) return;
+        div.style.background = `url('${decodeURI(u)}') center/cover`;
+        delete div.dataset.bg;
+        if (fotoObs) fotoObs.unobserve(div);
+      }
+      function fotosInmediatas(){
+        const w = window.innerWidth;
+        if (w < 640) return 2;   // 1 columna: las dos primeras tarjetas
+        if (w < 768) return 2;   // 2 columnas: primera fila
+        if (w < 1024) return 3;  // 3 columnas: primera fila
+        return 4;
+      }
+      function prepararFotos(){
+        if (fotoObs) { fotoObs.disconnect(); fotoObs = null; }
+        const cajas = Array.from(grid.querySelectorAll('.img-ph[data-bg]'));
+        if (!('IntersectionObserver' in window)) { cajas.forEach(cargarFoto); return; }
+        fotoObs = new IntersectionObserver((entradas) => {
+          entradas.forEach(en => { if (en.isIntersecting) cargarFoto(en.target); });
+        }, { rootMargin: '300px 0px' });
+        cajas.forEach((div, i) => { if (i < fotosInmediatas()) cargarFoto(div); else fotoObs.observe(div); });
+      }
+
       function render(cat = currentCat){
         const list = (cat===ALL) ? products : products.filter(p => (p.cats||[]).map(slug).includes(cat));
         updatePager(list.length);
@@ -249,7 +276,7 @@
           a.className = 'rounded-2xl overflow-hidden border border-zinc-200 bg-white shadow-sm card-hover';
           a.innerHTML = [
             `<a href="p/${encodeURIComponent(id)}.html" class="block">`+
-            `<div class="aspect-[4/3] img-ph" style="background:url('${img}') center/cover"></div>`+
+            `<div class="aspect-[4/3] img-ph" data-bg="${encodeURI(img)}"></div>`+
             `</a>`,
             `<div class="p-4 space-y-2">`,
             `<h3 class="font-semibold">${name}</h3>`,
@@ -291,8 +318,8 @@
                 setTimeout(()=>{ imgDiv.style.background = `url('${nextUrl}') center/cover`; overlay.remove(); }, 280);
               }
               function step(){ idx = (idx+1) % pics.length; fadeTo(pics[idx]); }
-              function start(){ if (to) return; to = setInterval(step, 1100); }
-              function stop(){ if (to) { clearInterval(to); to = null; } imgDiv.style.background = `url('${base}') center/cover`; idx = 0; const o = imgDiv.querySelector('.img-fade'); o && o.remove(); }
+              function start(){ if (to) return; cargarFoto(imgDiv); to = setInterval(step, 1100); }
+              function stop(){ if (!to && imgDiv.dataset.bg) return; if (to) { clearInterval(to); to = null; } imgDiv.style.background = `url('${base}') center/cover`; idx = 0; const o = imgDiv.querySelector('.img-fade'); o && o.remove(); }
               a.addEventListener('mouseenter', start);
               a.addEventListener('mouseleave', stop);
               a.addEventListener('focusin', start);
@@ -300,6 +327,7 @@
             }
           }catch{}
         });
+        prepararFotos();
       }
 
       function toggleMenu(){ catMenu.classList.toggle('hidden'); }
