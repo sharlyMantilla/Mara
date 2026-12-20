@@ -1,39 +1,5 @@
 [
  {
-  "n": 1,
-  "nombre": "Camiseta gris «I Hate Mondays» + licra negra",
-  "fotos": [
-   {
-    "archivo": "productos/banco/look-01-1.webp",
-    "original": "WhatsApp Image 2026-12-20 at 2.31.30 PM (1).jpeg"
-   }
-  ]
- },
- {
-  "n": 2,
-  "nombre": "Camiseta naranja Garfield + licra negra",
-  "fotos": [
-   {
-    "archivo": "productos/banco/look-02-1.webp",
-    "original": "WhatsApp Image 2026-12-20 at 2.31.30 PM (2).jpeg"
-   }
-  ]
- },
- {
-  "n": 3,
-  "nombre": "Camiseta blanca «Gym Mode» + licra negra",
-  "fotos": [
-   {
-    "archivo": "productos/banco/look-03-1.webp",
-    "original": "WhatsApp Image 2026-12-20 at 2.31.31 PM (1).jpeg"
-   },
-   {
-    "archivo": "productos/banco/look-03-2.webp",
-    "original": "WhatsApp Image 2026-12-20 at 2.31.31 PM.jpeg"
-   }
-  ]
- },
- {
   "n": 4,
   "nombre": "Camiseta blanca «New York» + falda short roja",
   "fotos": [

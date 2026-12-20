@@ -12,19 +12,6 @@ window.MARA_PRICES = Object.freeze({
 window.PRODUCTS = [
   // --- Sets del banco de fotos (inventario real: una unidad de cada uno). Precios del catálogo de mayo. ---
   {
-    id: 'set-gym-mode-licra-negra',
-    piezas: ['camiseta blanca con estampado «Gym Mode»', 'licra larga negra'],
-    incluye: ['medias', 'balaca'],
-    name: 'Set Gym Mode + licra negra',
-    price: 95000,
-    cats: ['sets'],
-    tipo: 'licra larga',
-    images: [
-      'productos/banco/look-03-1.webp',
-      'productos/banco/look-03-2.webp'
-    ]
-  },
-  {
     id: 'set-new-york-falda-short-roja',
     piezas: ['camiseta blanca con estampado «New York»', 'falda short roja'],
     incluye: ['medias', 'balaca'],
@@ -34,6 +21,31 @@ window.PRODUCTS = [
     tipo: 'falda deportiva',
     images: [
       'productos/banco/look-04-1.webp'
+    ]
+  },
+  {
+    id: 'set-new-york-falda-short-negra',
+    piezas: ['camiseta blanca con estampado «New York»', 'falda short negra'],
+    incluye: ['medias', 'balaca'],
+    name: 'Set New York + falda short negra',
+    price: 85000,
+    cats: ['sets'],
+    tipo: 'falda deportiva',
+    images: [
+      'productos/banco/look-07-1.webp'
+    ]
+  },
+  {
+    id: 'set-gym-mode-falda-short-negra',
+    piezas: ['camiseta blanca con estampado «Gym Mode»', 'falda short negra'],
+    incluye: ['medias', 'balaca'],
+    name: 'Set Gym Mode + falda short negra',
+    price: 85000,
+    cats: ['sets'],
+    tipo: 'falda deportiva',
+    images: [
+      'productos/banco/look-08-1.webp',
+      'productos/banco/look-08-2.webp'
     ]
   },
   {
