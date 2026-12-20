@@ -16,6 +16,7 @@
   <script src="assets/producto-pedido.js" defer></script>
   <script src="assets/card-size-picker.js" defer></script>
   <script src="assets/producto-seo.js" defer></script>
+  <script src="assets/producto-ficha.js" defer></script>
   <script src="assets/brand-cta.js" defer></script>
   <script src="assets/favorites.js" defer></script>
   <!-- Mobile UI colors -->
@@ -45,6 +46,31 @@
     .size-btn[aria-pressed="true"]{background:var(--brand-primary);border-color:var(--brand-primary);color:#0b0b0c;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
     #sizeOptions.size-missing .size-btn{border-color:#f87171;box-shadow:0 0 0 2px rgba(248,113,113,.55)}
     #sizeHint.size-hint-warn{color:#f87171;font-weight:600}
+    .guia-link{background:none;border:0;padding:0;color:var(--brand-primary);font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer;text-align:left}
+    .politicas{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);border-radius:16px;padding:16px 18px}
+    .politicas h2{font-size:16px;font-weight:700;margin:0 0 8px}
+    .politicas ul{margin:0 0 10px;padding-left:18px;list-style:disc;display:grid;gap:6px;font-size:14px;line-height:1.45;color:#d4d4d8}
+    .politicas strong{color:#fff}
+    .politicas a{font-size:14px;color:var(--brand-primary);text-decoration:underline}
+    .ficha-puntos{margin:10px 0 0;padding-left:18px;list-style:disc;display:grid;gap:4px;font-size:15px;color:#d4d4d8}
+    .guia{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+    .guia.hidden{display:none}
+    .guia-fondo{position:absolute;inset:0;background:rgba(0,0,0,.7)}
+    .guia-caja{position:relative;width:100%;max-width:520px;max-height:90vh;overflow:auto;background:#fff;color:#18181b;border-radius:20px 20px 0 0;padding:22px 20px 24px;box-sizing:border-box}
+    @media (min-width:640px){.guia{align-items:center;padding:24px}.guia-caja{border-radius:20px}}
+    .guia-caja h2{font-size:20px;font-weight:800;margin:0 32px 2px 0}
+    .guia-caja h3{font-size:15px;font-weight:700;margin:16px 0 6px}
+    .guia-sub{font-size:14px;color:#52525b;margin:0 0 12px}
+    .guia-x{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;background:none;font-size:28px;line-height:1;color:#3f3f46;cursor:pointer}
+    .guia-tabla-wrap{overflow-x:auto}
+    .guia-tabla{width:100%;border-collapse:collapse;font-size:15px;text-align:center}
+    .guia-tabla th,.guia-tabla td{padding:9px 6px;border-bottom:1px solid #e4e4e7;white-space:nowrap}
+    .guia-tabla thead th{font-size:13px;color:#52525b;font-weight:600}
+    .guia-tabla tbody th{font-weight:800}
+    .guia-consejo{font-size:14px;font-weight:600;margin:12px 0 0}
+    .guia-pasos{margin:0;padding-left:20px;list-style:decimal;display:grid;gap:4px;font-size:14px;color:#3f3f46}
+    .guia-nota{font-size:13px;color:#52525b;margin:14px 0}
+    .guia-wa{display:block;text-align:center;background:var(--brand-primary);color:#0b0b0c;font-weight:700;border-radius:12px;padding:13px 16px;text-decoration:none}
   </style>
 </head>
 <body class="bg-[var(--brand-bg)] text-[var(--brand-text)] overflow-x-hidden">
@@ -123,6 +149,7 @@
             <button type="button" data-size="L" aria-pressed="false" aria-label="Talla L" class="size-btn px-4 py-2 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-zinc-900 bg-white font-semibold">L</button>
           </div>
           <p id="sizeHint" class="text-sm text-zinc-400" aria-live="polite">Elige tu talla para hacer el pedido.</p>
+          <button type="button" id="guiaAbrir" class="guia-link" aria-haspopup="dialog" aria-controls="guiaTallas">¿Cuál es mi talla? Ver guía de tallas</button>
         </div>
         <div class="flex flex-wrap gap-3 actions-wrap">
           <a id="buyWhats" href="https://wa.me/573155964247?text=Hola%20Dariela%2C%20quiero%20comprar%20este%20producto" class="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold btn-primary btn-intro btn-pulse" target="_blank" rel="noopener">
@@ -147,9 +174,20 @@
             <span>Tienda</span>
           </a>
         </div>
+        <!-- Envío, pago y cambios: a la vista junto a los botones de compra -->
+        <div id="politicas" class="politicas">
+          <h2>Envío, pago y cambios</h2>
+          <ul>
+            <li><strong>Envío a toda Colombia</strong> con Interrapidísimo: 1 a 3 días hábiles en ciudades principales y 3 a 5 en otros destinos. El valor depende de tu ciudad y te lo confirmamos antes de despachar.</li>
+            <li><strong>Pagas al recibir</strong> (contraentrega) en destinos habilitados, o por Nequi si lo prefieres: lo coordinamos por WhatsApp.</li>
+            <li><strong>Cambios:</strong> si tu prenda llega con un defecto de fábrica o la talla no te queda, escríbenos en los primeros días de recibida y lo resolvemos contigo.</li>
+          </ul>
+          <a href="preguntas.html">Ver todas las preguntas frecuentes</a>
+        </div>
         <div class="prose prose-invert max-w-none">
           <h2 class="text-lg font-semibold">Descripción</h2>
-          <p>Prenda cómoda y versátil para entrenar y usar en calle. Tela suave, ajuste funcional y diseño que estiliza.</p>
+          <p id="pDesc">Prenda cómoda y versátil para entrenar y usar en calle.</p>
+          <ul id="pPuntos" class="ficha-puntos"></ul>
         </div>
         <!-- Cuidado de la prenda (lado derecho) -->
         <div class="mt-4 md:mt-auto rounded-2xl border border-white/10 bg-white/5 p-5 md:p-6">
@@ -179,67 +217,6 @@
               <div><strong>Lavar a mano o ciclo delicado</strong> — mas suavidad, menos desgaste.</div>
             </li>
           </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Beneficios de compra -->
-    <section class="max-w-7xl mx-auto px-4 md:px-6 pb-20 hidden">
-      <div class="rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8">
-        <h2 class="text-xl md:text-2xl font-bold mb-6 inline-flex items-center gap-2">
-          <span class="text-[var(--brand-primary)]">👉</span>
-          <span>Compra con tranquilidad, elige Mara.</span>
-        </h2>
-        <div class="grid gap-6 md:grid-cols-2">
-          <!-- 1. Envíos rápidos -->
-          <div class="flex items-start gap-4">
-            <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] text-black">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true">
-                <path d="M2 7.5h10v6H2zM12 7.5h4l3 3v3h-7zM6 17.5a2 2 0 110 4 2 2 0 010-4zm9 0a2 2 0 110 4 2 2 0 010-4z"/>
-              </svg>
-            </span>
-            <div>
-              <h3 class="font-semibold">Envíos rápidos a todo el país</h3>
-              <p class="text-sm text-zinc-400">Trabajamos con Interrapidísimo para que recibas tus prendas sin complicaciones.</p>
-            </div>
-          </div>
-          <!-- 2. Pago contraentrega -->
-          <div class="flex items-start gap-4">
-            <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] text-black">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true">
-                <path d="M3 6h18v12H3zM6 9h12M6 15h5"/>
-              </svg>
-            </span>
-            <div>
-              <h3 class="font-semibold">Pago contraentrega seguro</h3>
-              <p class="text-sm text-zinc-400">Pagas cuando recibes tu pedido, sin anticipos ni riesgos.</p>
-            </div>
-          </div>
-          <!-- 3. Compra garantizada -->
-          <div class="flex items-start gap-4">
-            <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] text-black">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true">
-                <path d="M12 2l7 4v5c0 5-3.4 9.1-7 11-3.6-1.9-7-6-7-11V6l7-4z"/>
-                <path d="M9.5 12.5l1.8 1.8L15 10.4" stroke="#0b0b0c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <div>
-              <h3 class="font-semibold">Compra garantizada</h3>
-              <p class="text-sm text-zinc-400">Interrapidísimo custodia el dinero y solo lo libera cuando confirmas satisfacción.</p>
-            </div>
-          </div>
-          <!-- 4. Prendas seleccionadas -->
-          <div class="flex items-start gap-4">
-            <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] text-black">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true">
-                <path d="M5 12l2-6 2 6-2 6zM11 10l2-6 2 6-2 6zM17 12l2-6 2 6-2 6z"/>
-              </svg>
-            </span>
-            <div>
-              <h3 class="font-semibold">Prendas seleccionadas para ti</h3>
-              <p class="text-sm text-zinc-400">Escogemos lo mejor en ropa deportiva femenina para que entrenes con estilo y confianza.</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -319,6 +296,31 @@
       </div>
     </section>
   </main>
+
+  <!-- Guía de tallas -->
+  <div id="guiaTallas" class="guia hidden" role="dialog" aria-modal="true" aria-labelledby="guiaTitulo" aria-hidden="true">
+    <div class="guia-fondo" data-guia-cerrar></div>
+    <div class="guia-caja">
+      <button type="button" class="guia-x" data-guia-cerrar aria-label="Cerrar guía de tallas">×</button>
+      <h2 id="guiaTitulo">Guía de tallas</h2>
+      <p class="guia-sub">Medidas de referencia del cuerpo, en centímetros.</p>
+      <div class="guia-tabla-wrap">
+        <table class="guia-tabla">
+          <thead><tr><th scope="col">Talla</th><th scope="col">Busto</th><th scope="col">Cintura</th><th scope="col">Cadera</th></tr></thead>
+          <tbody id="guiaFilas"></tbody>
+        </table>
+      </div>
+      <p id="guiaConsejo" class="guia-consejo"></p>
+      <h3>Cómo medirte</h3>
+      <ol class="guia-pasos">
+        <li><strong>Busto:</strong> rodea la parte más ancha del pecho, sin apretar.</li>
+        <li><strong>Cintura:</strong> rodea la parte más angosta, dos dedos arriba del ombligo.</li>
+        <li><strong>Cadera:</strong> rodea la parte más ancha de la cola, con los pies juntos.</li>
+      </ol>
+      <p id="guiaNota" class="guia-nota">Es una guía orientativa: el ajuste puede variar según la prenda. Si estás entre dos tallas o tienes dudas, te asesoramos antes de comprar.</p>
+      <a id="guiaWhats" class="guia-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/573155964247?text=Hola%20Dariela%2C%20necesito%20ayuda%20con%20mi%20talla">Asesoría de talla por WhatsApp</a>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer id="contacto" class="border-t border-white/10">
@@ -468,7 +470,7 @@
               const img = (Array.isArray(p.images) && p.images.length) ? p.images[0] : '';
               const art = document.createElement('article');
               art.className = 'flex-none w-[72%] sm:w-[56%] md:w-[40%] lg:w-[30%] xl:w-[22%] snap-start rounded-2xl overflow-hidden border border-zinc-200 bg-white shadow-sm text-zinc-900 card-hover';
-              const href = `producto.html?id=${encodeURIComponent(id)}&cat=${encodeURIComponent(cats[0]||'')}`;
+              const href = `p/${encodeURIComponent(id)}.html${cats[0] ? `?cat=${encodeURIComponent(cats[0])}` : ''}`;
               art.innerHTML = [
                 `<a href="${href}" class="block">`+
                   `<div class=\"aspect-[4/3] img-ph\" style=\"background:url('${img}') center/cover\"></div>`+

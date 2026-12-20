@@ -403,3 +403,85 @@ window.priceToCOP = function(n){
     window.PRODUCTS.push(...add);
   }
 })();
+
+// ---------------------------------------------------------------------------
+// Textos de la ficha de cada prenda (descripción, ajuste y uso) y guía de tallas.
+// Solo dicen lo que se ve en las fotos o lo que la tienda ya promete: no se afirma
+// composición de tela ni medidas de la prenda mientras Sharly no las confirme.
+// ---------------------------------------------------------------------------
+window.MARA_TALLAS = {
+  // true cuando las medidas se hayan confirmado con las prendas reales (ver entregas/guia_medidas.md)
+  confirmada: false,
+  filas: [
+    { talla: 'S', busto: '82 a 87', cintura: '62 a 67', cadera: '88 a 93' },
+    { talla: 'M', busto: '88 a 93', cintura: '68 a 73', cadera: '94 a 99' },
+    { talla: 'L', busto: '94 a 99', cintura: '74 a 79', cadera: '100 a 105' }
+  ]
+};
+
+window.MARA_FICHAS = {
+  porCategoria: {
+    'licras largas': {
+      texto: c => `Licra larga${c ? ' ' + c : ''} de pretina alta y ancha. Se ajusta al cuerpo y se estira contigo en sentadillas, zancadas y cardio, y combina igual de bien con una camiseta oversize para el día a día.`,
+      puntos: ['Pretina alta y ancha que acompaña la cintura', 'Largo completo hasta el tobillo', 'Para gym, cardio o uso diario'],
+      talla: 'Guíate por tu medida de cadera; la cintura desempata.'
+    },
+    'licras cortas': {
+      texto: c => `Licra corta${c ? ' ' + c : ''} tipo biker, de pretina alta. Cubre el muslo, se estira con cada movimiento y es fresca para entrenar pierna, hacer cardio o usar debajo de una camiseta oversize.`,
+      puntos: ['Pretina alta y ancha', 'Largo a medio muslo', 'Fresca para clima cálido y entrenamientos intensos'],
+      talla: 'Guíate por tu medida de cadera; la cintura desempata.'
+    },
+    'camisetas oversize': {
+      texto: c => `Camiseta oversize${c ? ' ' + c : ''} de corte amplio y manga caída. Cae suelta sobre la licra, deja mover los brazos con libertad y sirve tanto para entrenar como para salir.`,
+      puntos: ['Horma amplia y cómoda', 'Cuello redondo', 'Combina con licra larga o corta'],
+      talla: 'Guíate por tu medida de busto. Si la prefieres menos suelta, pregúntanos por WhatsApp.'
+    },
+    'sets': {
+      texto: c => `Set coordinado${c ? ' en tono ' + c : ''}, listo para entrenar sin pensar en combinar. En las fotos ves cada una de las piezas que lo componen; si quieres confirmar qué incluye, escríbenos por WhatsApp.`,
+      puntos: ['Piezas ya combinadas entre sí', 'Un solo pedido para el outfit completo', 'Para gym, cardio o uso diario'],
+      talla: 'Guíate por tu medida de cadera para la parte de abajo y de busto para la de arriba.'
+    }
+  },
+  porId: {
+    'set-oversize': {
+      texto: () => 'Set de tres piezas: camiseta mini-oversize ligera, licra larga push up de ajuste seguro y medias. Un outfit completo para gym y cardio que también funciona para el día a día.',
+      puntos: ['Camiseta mini-oversize', 'Licra larga push up', 'Medias incluidas'],
+      talla: 'Guíate por tu medida de cadera para la licra; la camiseta es holgada.'
+    },
+    'set-short-top': {
+      texto: () => 'Set de dos piezas: top de tiras cruzadas en la espalda y short de pretina alta con recogido lateral y cordón para ajustarlo a tu gusto.',
+      puntos: ['Top con espalda de tiras cruzadas', 'Short de pretina alta con recogido lateral ajustable', 'Para entrenar o para clima cálido'],
+      talla: 'Guíate por tu medida de cadera para el short y de busto para el top.'
+    },
+    'set-arequipe': {
+      texto: () => 'Set en tonos arequipe: camiseta oversize, top de tiras cruzadas, short de pretina alta con recogido lateral y medias. Todo el outfit en un solo pedido.',
+      puntos: ['Camiseta oversize', 'Top de tiras cruzadas y short con recogido lateral', 'Medias incluidas'],
+      talla: 'Guíate por tu medida de cadera para el short y de busto para el top.'
+    },
+    'set-licra-larga-celeste': {
+      texto: () => 'Set con licra larga celeste de pretina alta, camiseta en tono claro y medias. Listo para entrenar o para un día de diligencias.',
+      puntos: ['Licra larga celeste de pretina alta', 'Camiseta incluida', 'Medias incluidas'],
+      talla: 'Guíate por tu medida de cadera para la licra.'
+    }
+  }
+};
+
+// Color tal como aparece en el nombre de la prenda, en minúscula y con la ortografía corregida.
+window.colorDeProducto = function(p){
+  const nombre = String((p && p.name) || '');
+  let c = nombre.includes(' - ') ? nombre.split(' - ').slice(1).join(' - ') : nombre.replace(/^(licra (larga|corta)|camiseta oversize|set)\s*/i, '');
+  if (c === nombre && !nombre.includes(' - ')) return '';
+  c = c.trim().toLowerCase();
+  if (!c || /\+|oversize|short|licra|push/.test(c)) return '';
+  return c.replace(/fuccia/g, 'fucsia').replace(/\bbage\b/g, 'beige').replace(/purpura/g, 'púrpura').replace(/marron/g, 'marrón');
+};
+
+// Devuelve { descripcion, puntos, talla } para una prenda; siempre con texto propio de su categoría y color.
+window.fichaDeProducto = function(p){
+  if (!p) return null;
+  const F = window.MARA_FICHAS;
+  const cats = (p.cats || []).map(c => String(c).toLowerCase());
+  const base = F.porId[p.id] || F.porCategoria[cats.find(c => F.porCategoria[c])] || null;
+  if (!base) return { descripcion: `${p.name} de Mara, ropa deportiva femenina para entrenar con confianza.`, puntos: [], talla: 'Si tienes dudas de talla, te asesoramos por WhatsApp.' };
+  return { descripcion: base.texto(window.colorDeProducto(p)), puntos: base.puntos.slice(), talla: base.talla };
+};
