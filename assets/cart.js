@@ -2,6 +2,7 @@
 // Cada renglón del carrito es una prenda en una talla: la misma prenda en S y en M son dos renglones.
 (function(){
   const KEY = 'mara_cart';
+  const ENVIO_GRATIS_DESDE = 0; // Mínimo en COP para todos los destinos. Cero desactiva la promoción.
   const PHONE = '573155964247'; // WhatsApp Mara (Dariela)
   const SIZES = ['S','M','L'];
 
@@ -123,6 +124,13 @@
     return lines.join('\n');
   }
   function totalTexto(){ return catalogoListo() ? priceToCOP(total()) : 'por confirmar'; }
+  function envioGratis(){
+    if (!Number.isSafeInteger(ENVIO_GRATIS_DESDE) || ENVIO_GRATIS_DESDE <= 0 || !catalogoListo()) return null;
+    const importe = total();
+    if (!Number.isSafeInteger(importe) || importe <= 0) return null;
+    const faltan = Math.max(0, ENVIO_GRATIS_DESDE - importe);
+    return { minimo: ENVIO_GRATIS_DESDE, faltan, alcanzado: faltan === 0 };
+  }
   // --- Prendas que combinan ---
   // Sugiere hasta `max` prendas del catálogo vigente, una por categoría, de categorías que aún no están
   // en el carrito (si hay licras propone camiseta, set...). Prefiere el mismo color de la primera prenda.
@@ -166,6 +174,7 @@
       '',
       `Total: ${totalTexto()}`
     ];
+    if (envioGratis()?.alcanzado) lineas.push('Envío gratis');
     if (extra) lineas.push(extra);
     lineas.push(originTag('carrito'));
     return waLink(lineas.join('\n'));
@@ -178,6 +187,7 @@
       '',
       `Total: ${totalTexto()}`
     ];
+    if (envioGratis()?.alcanzado) lineas.push('Envío gratis');
     if (extra) lineas.push(extra);
     lineas.push('', '¿Me envías el número o el QR de Nequi para hacer el pago?', originTag('nequi'));
     return waLink(lineas.join('\n'));
@@ -199,7 +209,7 @@
 
   window.MaraCart = {
     SIZES, load, save, addById, setQty, inc, setSize, remove, clear, count, total, missingSize, catalogoListo, vigente, revisar, sugeridos, aceptarPrecios, quitarFaltantes, keyOf, priceToCOP, renderCount,
-    originTag, cartToText, whatsappHref, nequiHref, productMessage, productWhatsappHref
+    originTag, cartToText, whatsappHref, nequiHref, productMessage, productWhatsappHref, envioGratis
   };
 
   document.addEventListener('DOMContentLoaded', renderCount);

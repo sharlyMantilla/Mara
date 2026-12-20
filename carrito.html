@@ -16,6 +16,10 @@
   <link rel="icon" type="image/svg+xml" href="icono.svg" />
   <style>
     .btn-outline { border: 1px solid #e5e7eb; }
+    #envioProgreso { background: #fff5ed; color: #452519; border-radius: 1rem; padding: .85rem 1rem; font-size: .95rem; font-weight: 600; }
+    #envioProgreso progress { display: block; width: 100%; height: .6rem; margin-top: .5rem; accent-color: #ac4827; }
+    #envioProgreso.completo { background: #e8f8ed; color: #14532d; }
+    #envioProgreso.completo progress { accent-color: #15803d; }
     .field [aria-invalid="true"]{ border-color:#dc2626; box-shadow:0 0 0 2px rgba(220,38,38,.25); }
     /* Aviso de precios actualizados o prendas que ya no están */
     .aviso-carrito{ border:1px solid #f59e0b; background:#fffbeb; color:#78350f; border-radius:1rem; padding:1rem; font-size:.9rem; }
@@ -367,7 +371,31 @@
         return (p && p.images && p.images[0]) ? p.images[0] : '';
       }
 
+      function renderEnvio(){
+        const promo = window.MaraCart.envioGratis();
+        let box = document.getElementById('envioProgreso');
+        if (!promo) {
+          if (box) box.remove();
+          return;
+        }
+        if (!box) {
+          box = document.createElement('div');
+          box.id = 'envioProgreso';
+          box.setAttribute('role', 'status');
+          box.innerHTML = '<span id="envioTexto"></span><progress aria-labelledby="envioTexto"></progress>';
+          listEl.after(box);
+        }
+        const bar = box.querySelector('progress');
+        bar.max = promo.minimo;
+        bar.value = promo.minimo - promo.faltan;
+        box.classList.toggle('completo', promo.alcanzado);
+        box.querySelector('span').textContent = promo.alcanzado
+          ? '¡Tienes envío gratis!'
+          : 'Te faltan ' + fmt(promo.faltan) + ' para envío gratis';
+      }
+
       function render(){
+        renderEnvio();
         const cart = window.MaraCart.load();
         if (!cart.length){
           listEl.innerHTML = '<div class="rounded-2xl border border-zinc-200 bg-white p-6 text-center text-zinc-600">Tu carrito está vacío.</div>';
