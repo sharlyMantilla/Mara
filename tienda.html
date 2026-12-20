@@ -36,7 +36,15 @@
   <meta name="twitter:description" content="Explora la colección completa de ropa deportiva femenina." />
   <meta name="twitter:image" content="https://marasport.netlify.app/assets/og-image.jpg" />
   <link rel="icon" type="image/svg+xml" href="icono.svg" />
-  <style>.btn-outline{border:1px solid #e5e7eb;}</style>
+  <style>.btn-outline{border:1px solid #e5e7eb;}  /* Buscador y botones de categoría de la tienda */
+    .chip-cat{ border:1px solid #e4e4e7; border-radius:9999px; padding:.4rem .9rem; font-size:.875rem; background:#fff; color:#3f3f46; white-space:nowrap; }
+    .chip-cat:hover{ background:#fafafa; }
+    .chip-cat[aria-pressed="true"]{ background:#111; border-color:#111; color:#fff; font-weight:600; }
+    .chips-cat{ display:flex; gap:.5rem; overflow-x:auto; padding-bottom:.25rem; scrollbar-width:none; }
+    .chips-cat::-webkit-scrollbar{ display:none; }
+    .sin-resultados{ border:1px dashed #d4d4d8; border-radius:1rem; padding:2rem 1rem; text-align:center; color:#52525b; }
+    .sin-resultados button{ margin-top:.9rem; border-radius:.75rem; padding:.55rem 1.1rem; font-weight:600; }
+  </style>
   <link rel="stylesheet" href="assets/tailwind.css" />
 </head>
 <body class="bg-[var(--brand-bg)] text-[var(--brand-text)] overflow-x-hidden">
@@ -80,6 +88,13 @@
     </section>
     <section class="bg-white text-zinc-900">
       <div class="max-w-7xl mx-auto px-6 pb-16">
+        <div class="mb-4 space-y-3">
+          <div>
+            <label for="buscar" class="sr-only">Buscar prenda o color</label>
+            <input id="buscar" type="search" inputmode="search" autocomplete="off" placeholder="Busca por prenda o color: set arequipe, licra fucsia…" class="w-full h-10 rounded-lg border border-zinc-200 bg-white px-3 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-300" />
+          </div>
+          <div id="chips" class="chips-cat" role="group" aria-label="Categorías"></div>
+        </div>
         <div class="mb-4 flex items-center justify-between">
           <div id="favoritesFilterContainer">
             <button id="showFavorites" type="button" aria-pressed="false" aria-controls="grid" class="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50">
@@ -95,6 +110,10 @@
           </div>
         </div>
         <p id="favoritesStatus" role="status" class="mb-4 text-sm hidden"></p>
+        <div id="sinResultados" class="sin-resultados hidden" role="status">
+          <p id="sinResultadosTexto"></p>
+          <button type="button" id="verTodas" class="btn-primary">Ver todas</button>
+        </div>
         <div id="grid" class="grid gap-6 sm:grid-cols-2 md:grid-cols-3"></div>
         <div id="pager" class="mt-8 flex items-center justify-center gap-3 select-none">
           <button type="button" id="prevPage" aria-label="Página anterior" class="inline-flex items-center justify-center h-10 w-10 rounded-full border border-zinc-200 text-zinc-700 hover:bg-zinc-50 disabled:opacity-40 disabled:hover:bg-transparent">
@@ -204,6 +223,25 @@
         Number.isSafeInteger(Number(requestedPage)) ? Number(requestedPage) : 1;
       let totalPages = 1;
 
+      // Buscador: compara sin mayúsculas ni tildes y acepta plurales simples («licras fucsias»).
+      const buscar = document.getElementById('buscar');
+      const chips = document.getElementById('chips');
+      const sinResultados = document.getElementById('sinResultados');
+      const sinResultadosTexto = document.getElementById('sinResultadosTexto');
+      const verTodas = document.getElementById('verTodas');
+      const CHIPS = [ALL, 'sets', 'licras largas', 'licras cortas', 'camisetas oversize'].filter(c => c === ALL || setCats.has(c));
+      const sinTildes = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+      const raiz = t => (t.length > 3 ? t.replace(/e?s$/, '') : t);
+      function textoDe(p){ return sinTildes([p.name, p.id, (p.cats || []).join(' ')].join(' ')).split(' ').map(raiz).join(' '); }
+      function coincide(p, consulta){
+        const palabras = sinTildes(consulta).split(' ').filter(Boolean).map(raiz);
+        if (!palabras.length) return true;
+        const texto = ' ' + textoDe(p);
+        return palabras.every(t => texto.includes(' ' + t));
+      }
+      let query = (params.get('q') || '').slice(0, 60);
+      if (buscar) buscar.value = query;
+
       // Normalización de rutas problemáticas (casos puntuales)
       function normalizeProduct(p){
         if (!p) return p;
@@ -298,8 +336,19 @@
         } else if (cat !== ALL) {
           list = products.filter(p => (p.cats||[]).map(slug).includes(cat));
         }
+        const antesDeBuscar = list.length;
+        const consulta = query.trim();
+        if (consulta) list = list.filter(p => { const n = normalizeProduct(p); return n && coincide(n, consulta); });
+        // Sin resultados de búsqueda: mensaje claro y botón para volver a ver todo.
+        const vacio = !!consulta && list.length === 0 && antesDeBuscar > 0;
+        if (sinResultados) {
+          sinResultados.classList.toggle('hidden', !vacio);
+          if (vacio) sinResultadosTexto.textContent = 'No encontramos prendas para «' + consulta + '»' + (favoritesOnly ? ' entre tus favoritas' : cat !== ALL ? ' en ' + pretty(cat) : '') + '. Prueba con otra palabra o mira toda la colección.';
+        }
+        if (chips) chips.querySelectorAll('button[data-chip]').forEach(b => b.setAttribute('aria-pressed', String(!favoritesOnly && b.dataset.chip === cat)));
         updatePager(list.length);
         const url = new URL(location.href);
+        if (consulta) url.searchParams.set('q', consulta); else url.searchParams.delete('q');
         catBtn.childNodes[0].nodeValue = cat === ALL || favoritesOnly ? 'Categorías ' : pretty(cat) + ' ';
         if (cat === ALL) url.searchParams.delete('cat');
         else url.searchParams.set('cat', cat);
@@ -425,6 +474,37 @@
       window.addEventListener('pageshow', e=>{ if (e.persisted && currentCat === FAV) render(); });
 
       buildMenu();
+      // Botones visibles de categoría, sincronizados con el desplegable
+      if (chips) {
+        chips.innerHTML = '';
+        CHIPS.forEach(c => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.chip = c;
+          b.className = 'chip-cat';
+          b.setAttribute('aria-pressed', 'false');
+          b.textContent = c === ALL ? 'Todas' : pretty(c);
+          chips.appendChild(b);
+        });
+        chips.addEventListener('click', (e)=>{
+          const b = e.target.closest('button[data-chip]');
+          if (!b) return;
+          currentCat = b.dataset.chip;
+          currentPage = 1;
+          closeMenu();
+          render(currentCat);
+        });
+      }
+      if (buscar) {
+        buscar.addEventListener('input', ()=>{ query = buscar.value.slice(0, 60); currentPage = 1; render(currentCat); });
+        buscar.addEventListener('keydown', (e)=>{ if (e.key === 'Enter') { e.preventDefault(); buscar.blur(); } });
+      }
+      if (verTodas) verTodas.addEventListener('click', ()=>{
+        query = ''; if (buscar) buscar.value = '';
+        currentCat = ALL; currentPage = 1;
+        render(currentCat);
+        try { buscar && buscar.focus(); } catch {}
+      });
       if (window.MaraCardSizePicker) window.MaraCardSizePicker.bind(grid);
 
       grid.addEventListener('click', (e)=>{
