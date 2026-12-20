@@ -7,7 +7,6 @@
 <!-- FUENTES / CSS -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/site.css" />
 <link rel="stylesheet" href="assets/anim.css" />
 <script src="assets/products.auto.js" defer></script>
@@ -664,16 +663,6 @@
   <!-- Header dinámico + WhatsApp flotante -->
   <script src="assets/header-scroll.js" defer></script>
   <script src="assets/whatsapp.js" defer></script>
-
-  <!-- Actualiza título y aria-label de la sección de destacados a "Nueva Colección" -->
-  <script>
-    (function(){
-      const h2 = document.querySelector('#tienda h2');
-      if (h2) h2.textContent = 'Nueva Colección';
-      const track = document.getElementById('tiTrack');
-      if (track) track.setAttribute('aria-label','Nueva colección');
-    })();
-  </script>
 
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   <script>
