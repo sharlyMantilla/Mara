@@ -6,7 +6,8 @@
 
   function datos(p){
     if (!p || !p.id || !p.name) return null;
-    const url = SITIO + '/p/' + encodeURIComponent(p.id) + '.html';
+    // «?desde=amiga» deja saber cuántos chats nacen de una prenda compartida (ver assets/procedencia.js).
+    const url = SITIO + '/p/' + encodeURIComponent(p.id) + '.html?desde=amiga';
     const titulo = String(p.name).trim();
     const texto = 'Mira esta prenda de Mara: ' + titulo;
     return { titulo, texto, url, whatsapp: 'https://wa.me/?text=' + encodeURIComponent(texto + '\n' + url) };

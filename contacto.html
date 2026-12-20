@@ -38,6 +38,7 @@
     .contact-ready{ display:inline-block; font-size:14px; font-weight:600; color:#18181b; text-decoration:underline; margin-left:12px; }
   </style>
   <link rel="stylesheet" href="assets/tailwind.css" />
+  <script src="assets/procedencia.js"></script>
 </head>
 <body class="bg-[var(--brand-bg)] text-[var(--brand-text)] overflow-x-hidden">
   <!-- Header -->
@@ -252,7 +253,8 @@
           return;
         }
         pintarAviso([], false);
-        const href = armarHref(estado);
+        const base = armarHref(estado);
+        const href = window.MaraProcedencia ? window.MaraProcedencia.marcarHref(base) : base;
         if (readyLink) {
           readyLink.setAttribute('href', href);
           readyLink.hidden = false;
