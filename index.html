@@ -250,7 +250,8 @@
     // Rellenar dinámicamente "Colección Destacada" con los 3 productos más recientes
     // Carga diferida de la portada: nada que esté fuera de la primera pantalla se pide hasta acercarse.
     window.MaraFotos = (function(){
-      const MARGEN = '300px';
+      // 120 px hacia abajo (la primera tarjeta del carrusel queda a unos 206 px del borde al abrir y no debe pedirse) y 300 px hacia los lados
+      const MARGEN = '120px 300px';
       // Ejecuta fn una sola vez cuando el elemento está por entrar en pantalla (o de inmediato sin IntersectionObserver).
       function alAcercarse(el, fn){
         if (!el) return;
