@@ -192,7 +192,7 @@
           <a href="#tienda" class="mt-btn">Ver los sets disponibles</a>
           <a href="https://wa.me/573177653770?text=Hola%20Mara%2C%20quiero%20que%20me%20ayudes%20a%20elegir%20un%20set.%20(web%3A%20portada)" target="_blank" rel="noopener noreferrer" class="mt-btn mt-btn--linea">¿Te ayudo a elegir?</a>
         </div>
-        <p class="mt-hero-nota"><span id="mtCuenta">Sets de pieza única</span> · Envío a toda Colombia · Pagas al recibir en destinos habilitados</p>
+        <p class="mt-hero-nota"><span class="mt-nota-fuerte">Sets de pieza única</span> · Envío a toda Colombia · Pagas al recibir en destinos habilitados</p>
       </div>
       <div class="mt-collage" aria-hidden="true">
         <img class="mt-foto mt-foto--a" src="productos/set rosado 1.jpg" alt="" width="600" height="800" fetchpriority="high" decoding="async" />
@@ -253,7 +253,7 @@
               const n = lista.filter(function(p){ return (p.cats || []).some(function(c){ return String(c).toLowerCase() === cat; }); }).length;
               const inv = window.MaraInventario;
               const hay = inv ? lista.filter(function(p){ return (p.cats || []).some(function(c){ return String(c).toLowerCase() === cat; }) && inv.disponible(p); }).length : n;
-              if (n > 0) a.querySelector('.atajo-cat-s').textContent = !inv ? n + (n === 1 ? ' prenda' : ' prendas') : (hay > 0 ? hay + (hay === 1 ? ' disponible' : ' disponibles') : 'Próximamente');
+              if (n > 0) a.querySelector('.atajo-cat-s').textContent = !inv ? n + (n === 1 ? ' prenda' : ' prendas') : (hay > 0 ? 'Disponibles hoy' : 'Próximamente');
             });
           } catch (e) {}
         });

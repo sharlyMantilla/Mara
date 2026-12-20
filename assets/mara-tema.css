@@ -402,3 +402,4 @@ details { border-color: var(--linea) !important; border-radius: 18px !important;
 details summary { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; color: var(--cacao); }
 details[open] { box-shadow: var(--sombra); }
 input[data-qty] { display: none !important; }
+.mt-nota-fuerte { color: var(--terracota); font-weight: 700; }
