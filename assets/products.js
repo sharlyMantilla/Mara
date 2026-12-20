@@ -28,6 +28,7 @@ window.PRODUCTS = [
   {
     id: 'set-chaqueta-negra-licra-rosa',
     piezas: ['chaqueta negra corta de manga larga con cremallera', 'licra larga rosa'],
+    incluye: ['medias'],
     name: 'Set chaqueta negra + licra rosa',
     price: 95000,
     cats: ['sets'],
@@ -41,6 +42,7 @@ window.PRODUCTS = [
   {
     id: 'set-top-short-azul-turquesa',
     piezas: ['top azul turquesa con cremallera al frente', 'short del mismo tono de pretina alta'],
+    detalle: 'tela galleta',
     name: 'Set top + short azul turquesa',
     price: 85000,
     cats: ['sets'],
@@ -812,11 +814,13 @@ window.fichaDeProducto = function(p){
     const descripcion0 = una
       ? `${z[0].charAt(0).toUpperCase() + z[0].slice(1)}, de una sola pieza y ajustado al cuerpo. Es la prenda que ves en las fotos.`
       : `Set de ${z.length === 2 ? 'dos' : 'tres'} piezas: ${lista}. Es el mismo que ves en las fotos.`;
-    const descripcion = descripcion0 + (extra ? ` Incluye ${extra}.` : '');
+    const det = p.detalle ? String(p.detalle) : '';
+    const descripcion = descripcion0 + (det ? ` En ${det}.` : '') + (extra ? ` Incluye ${extra}.` : '');
     const puntos0 = una
       ? ['Una sola pieza, lista para ponerte', 'Se ajusta al cuerpo y acompaña el movimiento', 'Listo para enviar']
       : z.map(x => x.charAt(0).toUpperCase() + x.slice(1)).concat(z.length < 3 ? ['Listo para enviar'] : []);
     const puntos = extra ? puntos0.filter(x => x !== 'Listo para enviar').concat([extra.charAt(0).toUpperCase() + extra.slice(1) + (p.incluye.length > 1 ? ' incluidas' : ' incluidas')]) : puntos0;
+    if (det) puntos.unshift(det.charAt(0).toUpperCase() + det.slice(1));
     return { descripcion, puntos, talla: una ? 'Guíate por tu medida de cadera; el busto desempata. Te confirmamos la talla por WhatsApp.' : 'Guíate por tu medida de cadera para la parte de abajo y de busto para la de arriba. Te confirmamos la talla por WhatsApp.' };
   }
   const base = F.porId[p.id] || F.porCategoria[cats.find(c => F.porCategoria[c])] || null;
