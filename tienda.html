@@ -40,6 +40,7 @@
     .chip-cat{ border:1px solid #e4e4e7; border-radius:9999px; padding:.4rem .9rem; font-size:.875rem; background:#fff; color:#3f3f46; white-space:nowrap; }
     .chip-cat:hover{ background:#fafafa; }
     .chip-cat[aria-pressed="true"]{ background:#111; border-color:#111; color:#fff; font-weight:600; }
+    .orden-sel{ border:1px solid #e4e4e7; border-radius:.5rem; padding:.5rem .6rem; font-size:.875rem; background:#fff; color:#3f3f46; max-width:100%; }
     .chips-cat{ display:flex; gap:.5rem; overflow-x:auto; padding-bottom:.25rem; scrollbar-width:none; }
     .chips-cat::-webkit-scrollbar{ display:none; }
     .sin-resultados{ border:1px dashed #d4d4d8; border-radius:1rem; padding:2rem 1rem; text-align:center; color:#52525b; }
@@ -95,13 +96,21 @@
           </div>
           <div id="chips" class="chips-cat" role="group" aria-label="Categorías"></div>
         </div>
-        <div class="mb-4 flex items-center justify-between">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div id="favoritesFilterContainer">
             <button id="showFavorites" type="button" aria-pressed="false" aria-controls="grid" class="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50">
               <span aria-hidden="true">♡</span><span>Mis favoritas</span>
             </button>
           </div>
-          <div class="relative">
+          <div>
+            <label for="ordenar" class="sr-only">Ordenar prendas</label>
+            <select id="ordenar" class="orden-sel">
+              <option value="">Ordenar: Destacadas</option>
+              <option value="precio-asc">Menor precio</option>
+              <option value="precio-desc">Mayor precio</option>
+            </select>
+          </div>
+          <div class="relative ml-auto">
             <button id="catBtn" class="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50">
               Categorías
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4"><path d="M6 9l6 6 6-6"/></svg>
@@ -150,7 +159,7 @@
       <div class="space-y-3">
         <h4 class="text-sm font-semibold">Contacto</h4>
         <ul class="space-y-2 text-sm text-[var(--brand-muted)]">
-          <li>WhatsApp: <a href="https://wa.me/573155964247?text=Hola%20Dariela,%20quiero%20hacer%20un%20pedido" class="hover:text-white">315 596 4247</a></li>
+          <li>WhatsApp: <a href="https://wa.me/573155964247?text=Hola%20Dariela,%20quiero%20hacer%20un%20pedido%20(web%3A%20pie)" class="hover:text-white">315 596 4247</a></li>
           <li>Instagram: <a href="https://instagram.com/marasporfit_" target="_blank" rel="noopener" class="hover:text-white">@marasporfit_</a></li>
         </ul>
       </div>
@@ -240,6 +249,24 @@
         return palabras.every(t => texto.includes(' ' + t));
       }
       let query = (params.get('q') || '').slice(0, 60);
+      // Orden por precio: «Destacadas» (vacío) conserva el orden del catálogo.
+      const ordenar = document.getElementById('ordenar');
+      const ORDENES = ['precio-asc', 'precio-desc'];
+      let orden = ORDENES.includes(params.get('orden')) ? params.get('orden') : '';
+      if (ordenar) ordenar.value = orden;
+      function ordenarLista(lista, modo){
+        if (!ORDENES.includes(modo)) return lista;
+        const signo = modo === 'precio-asc' ? 1 : -1;
+        const precio = p => (typeof p.price === 'number' && p.price > 0 ? p.price : Infinity);
+        // Las prendas sin precio van al final en ambos sentidos; a igual precio se respeta el orden del catálogo.
+        return lista.map((p, i) => ({ p, i })).sort((a, b) => {
+          const pa = precio(a.p), pb = precio(b.p);
+          if (pa === pb) return a.i - b.i;
+          if (pa === Infinity) return 1;
+          if (pb === Infinity) return -1;
+          return (pa - pb) * signo;
+        }).map(x => x.p);
+      }
       if (buscar) buscar.value = query;
 
       // Normalización de rutas problemáticas (casos puntuales)
@@ -340,6 +367,7 @@
         const consulta = query.trim();
         if (consulta) list = list.filter(p => { const n = normalizeProduct(p); return n && coincide(n, consulta); });
         // Sin resultados de búsqueda: mensaje claro y botón para volver a ver todo.
+        list = ordenarLista(list, orden);
         const vacio = !!consulta && list.length === 0 && antesDeBuscar > 0;
         if (sinResultados) {
           sinResultados.classList.toggle('hidden', !vacio);
@@ -349,6 +377,7 @@
         updatePager(list.length);
         const url = new URL(location.href);
         if (consulta) url.searchParams.set('q', consulta); else url.searchParams.delete('q');
+        if (orden) url.searchParams.set('orden', orden); else url.searchParams.delete('orden');
         catBtn.childNodes[0].nodeValue = cat === ALL || favoritesOnly ? 'Categorías ' : pretty(cat) + ' ';
         if (cat === ALL) url.searchParams.delete('cat');
         else url.searchParams.set('cat', cat);
@@ -499,6 +528,11 @@
         buscar.addEventListener('input', ()=>{ query = buscar.value.slice(0, 60); currentPage = 1; render(currentCat); });
         buscar.addEventListener('keydown', (e)=>{ if (e.key === 'Enter') { e.preventDefault(); buscar.blur(); } });
       }
+      if (ordenar) ordenar.addEventListener('change', ()=>{
+        orden = ORDENES.includes(ordenar.value) ? ordenar.value : '';
+        currentPage = 1;
+        render(currentCat);
+      });
       if (verTodas) verTodas.addEventListener('click', ()=>{
         query = ''; if (buscar) buscar.value = '';
         currentCat = ALL; currentPage = 1;
