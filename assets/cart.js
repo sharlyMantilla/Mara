@@ -7,8 +7,8 @@
   const PAGO_NUMERO = '315 596 4247'; // Número para pagar por Nequi. No es el WhatsApp.
   // Llave Bre-B confirmada por Sharly. Vacía = la página no muestra ninguna llave y la clienta la pide por WhatsApp.
   const BREB_LLAVE = '';
-  const MEDIOS_PAGO = { nequi: 'Nequi', breb: 'Bre-B' };
-  let medioPago = 'nequi';
+  const MEDIOS_PAGO = { recibir: 'al recibir', nequi: 'Nequi', breb: 'Bre-B' };
+  let medioPago = 'recibir'; // Forma de pago elegida en el carrito
   const SIZES = ['S','M','L'];
 
   function cleanSize(size){
@@ -181,28 +181,31 @@
     ];
     if (envioGratis()?.alcanzado) lineas.push('Envío gratis');
     if (extra) lineas.push(extra);
-    lineas.push(originTag('carrito'));
+    lineas.push('', lineaPago('recibir'), originTag('carrito'));
     return waLink(lineas.join('\n'));
   }
-  // Pago por Nequi o Bre-B: el pedido se envía por WhatsApp al número de la tienda y el mensaje dice
-  // con qué medio va a pagar la clienta y a qué número. El pago no se hace desde la página.
-  function setMedioPago(m){ medioPago = Object.prototype.hasOwnProperty.call(MEDIOS_PAGO, m) ? m : 'nequi'; return medioPago; }
+  // Forma de pago: el pedido siempre se envía por WhatsApp al número de la tienda y lleva una línea «Pago: …».
+  // El pago no se hace desde la página. whatsappHref es el pedido con pago al recibir; nequiHref, con Nequi o Bre-B.
+  function setMedioPago(m){ medioPago = Object.prototype.hasOwnProperty.call(MEDIOS_PAGO, m) ? m : 'recibir'; return medioPago; }
   function getMedioPago(){ return medioPago; }
-  function lineaPago(){
-    return medioPago === 'breb'
-      ? (BREB_LLAVE ? `Pagaré por Bre-B a la llave ${BREB_LLAVE} y te envío el comprobante por aquí.` : '¿Me envías la llave Bre-B para hacer el pago? Te mando el comprobante por aquí.')
-      : `Pagaré por Nequi al ${PAGO_NUMERO} y te envío el comprobante por aquí.`;
+  function lineaPago(medio){
+    if (medio === 'nequi') return `Pago: Nequi al ${PAGO_NUMERO}. Te envío el comprobante por aquí.`;
+    if (medio === 'breb') return BREB_LLAVE
+      ? `Pago: Bre-B a la llave ${BREB_LLAVE}. Te envío el comprobante por aquí.`
+      : 'Pago: Bre-B. ¿Me envías la llave para hacer el pago?';
+    return 'Pago: al recibir (contraentrega), si está habilitado en mi ciudad.';
   }
   function nequiHref(extra){
+    const medio = medioPago === 'breb' ? 'breb' : 'nequi';
     const lineas = [
-      `Hola, quiero pagar este pedido por ${MEDIOS_PAGO[medioPago]}:`,
+      `Hola, quiero pagar este pedido por ${MEDIOS_PAGO[medio]}:`,
       cartToText(),
       '',
       `Total: ${totalTexto()}`
     ];
     if (envioGratis()?.alcanzado) lineas.push('Envío gratis');
     if (extra) lineas.push(extra);
-    lineas.push('', lineaPago(), originTag('nequi'));
+    lineas.push('', lineaPago(medio), originTag('nequi'));
     return waLink(lineas.join('\n'));
   }
   function productMessage(o){

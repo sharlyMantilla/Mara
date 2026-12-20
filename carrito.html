@@ -26,7 +26,8 @@
     .pago-medios label{display:inline-flex;align-items:center;gap:.35rem}
     .pago-nota{font-size:.75rem;color:#71717a}
     .pago-nota:empty{display:none}
-    .pago-box [hidden]{display:none}
+    .pago-box [hidden], #btnWhatsapp[hidden], #btnNequi[hidden]{display:none}
+    .pago-leyenda{font-weight:600;font-size:.95rem;color:#18181b;margin-bottom:.35rem;padding:0}
     #envioProgreso { background: #fff5ed; color: #452519; border-radius: 1rem; padding: .85rem 1rem; font-size: .95rem; font-weight: 600; }
     #envioProgreso progress { display: block; width: 100%; height: .6rem; margin-top: .5rem; accent-color: #ac4827; }
     #envioProgreso.completo { background: #e8f8ed; color: #14532d; }
@@ -141,20 +142,21 @@
               <span class="text-zinc-600">Total</span>
               <strong id="cartTotal" class="text-lg">$0</strong>
             </div>
-            <a id="btnWhatsapp" target="_blank" rel="noopener" class="block text-center rounded-xl px-6 py-3 font-semibold btn-primary">Confirmar por WhatsApp</a>
+            <fieldset class="pago-medios">
+              <legend class="pago-leyenda">¿Cómo vas a pagar?</legend>
+              <label><input type="radio" name="medioPago" value="recibir" checked> Al recibir</label>
+              <label><input type="radio" name="medioPago" value="nequi"> Nequi</label>
+              <label><input type="radio" name="medioPago" value="breb"> Bre-B</label>
+            </fieldset>
             <div id="pagoInfo" class="pago-box">
-              <p id="pagoTitulo" class="pago-titulo">Paga por Nequi al</p>
-              <p id="pagoFila" class="pago-fila"><strong id="pagoNumero">315 596 4247</strong> <button type="button" id="pagoCopiar" class="pago-copiar">Copiar número</button></p>
-              <p id="pagoBreb" class="pago-nota" hidden>Te enviamos la llave Bre-B por WhatsApp al confirmar tu pedido.</p>
+              <p id="pagoTitulo" class="pago-titulo">Pagas al recibir</p>
+              <p id="pagoFila" class="pago-fila" hidden><strong id="pagoNumero">315 596 4247</strong> <button type="button" id="pagoCopiar" class="pago-copiar">Copiar número</button></p>
+              <p id="pagoDetalle" class="pago-nota">En destinos habilitados pagas cuando recibes tu pedido. Antes de despachar te confirmamos cobertura y valor del envío.</p>
               <p id="pagoCopiado" class="pago-nota" role="status" aria-live="polite"></p>
-              <fieldset class="pago-medios">
-                <legend class="sr-only">Medio de pago</legend>
-                <label><input type="radio" name="medioPago" value="nequi" checked> Nequi</label>
-                <label><input type="radio" name="medioPago" value="breb"> Bre-B</label>
-              </fieldset>
-              <a id="btnNequi" target="_blank" rel="noopener" class="block text-center rounded-xl px-6 py-3 font-semibold btn-outline" href="https://wa.me/573177653770?text=">Enviar pedido y pagar por Nequi</a>
-              <p class="pago-nota">El pedido se envía por WhatsApp al 317 765 3770, que no recibe pagos. Mándanos el comprobante por ese mismo chat.</p>
             </div>
+            <a id="btnWhatsapp" target="_blank" rel="noopener" class="block text-center rounded-xl px-6 py-3 font-semibold btn-primary">Confirmar por WhatsApp</a>
+            <a id="btnNequi" target="_blank" rel="noopener" class="block text-center rounded-xl px-6 py-3 font-semibold btn-primary" href="https://wa.me/573177653770?text=" hidden>Enviar pedido y pagar por Nequi</a>
+            <p class="pago-nota">El pedido se envía por WhatsApp al 317 765 3770. Ese número no recibe pagos.</p>
             <p id="datosWarn" class="hidden text-sm font-semibold text-red-600" role="alert"></p>
 <p id="precioWarn" class="hidden text-sm font-semibold text-red-600" aria-live="polite"></p>
 <p id="sizeWarn" class="hidden text-sm font-semibold text-red-600" aria-live="polite">Elige la talla de cada prenda para enviar el pedido.</p>
@@ -606,31 +608,39 @@ for(const link of [btnWa,btnNequi])if(link){
     })();
   </script>
   <script>
-    // Medio de pago (Nequi o Bre-B): cambia el texto del pedido, del botón y del recuadro. Copiar número al portapapeles.
+    // Forma de pago (al recibir, Nequi o Bre-B): cambia el recuadro, el botón visible y la línea «Pago» del pedido.
     (function(){
+      var DETALLE = {
+        recibir: 'En destinos habilitados pagas cuando recibes tu pedido. Antes de despachar te confirmamos cobertura y valor del envío.',
+        nequi: 'Envíanos el comprobante por el mismo chat del pedido.',
+        breb: 'Envíanos el comprobante por el mismo chat del pedido.',
+        brebSinLlave: 'Te enviamos la llave Bre-B por WhatsApp al confirmar tu pedido.'
+      };
       function listo(){
-        var btn = document.getElementById('btnNequi'), notas = document.getElementById('fNotes');
+        var el = function(id){ return document.getElementById(id); };
+        var btnWa = el('btnWhatsapp'), btnPago = el('btnNequi'), notas = el('fNotes');
         var radios = document.querySelectorAll('input[name="medioPago"]');
         function aplicar(){
           var elegido = Array.prototype.find.call(radios, function(r){ return r.checked; });
-          var medio = window.MaraCart && window.MaraCart.setMedioPago ? window.MaraCart.setMedioPago(elegido ? elegido.value : 'nequi') : 'nequi';
-          if (btn) btn.textContent = medio === 'breb' ? 'Enviar pedido y pagar por Bre-B' : 'Enviar pedido y pagar por Nequi';
-          // Nequi muestra su número. Bre-B solo muestra una llave si está confirmada (MaraCart.BREB_LLAVE); si no, se pide por WhatsApp.
-          var llave = medio === 'breb' ? String((window.MaraCart && window.MaraCart.BREB_LLAVE) || '').trim() : String((window.MaraCart && window.MaraCart.PAGO_NUMERO) || '315 596 4247');
-          var titulo = document.getElementById('pagoTitulo'), fila = document.getElementById('pagoFila'), sinLlave = document.getElementById('pagoBreb'), copiado = document.getElementById('pagoCopiado');
-          if (titulo) titulo.textContent = medio === 'breb' ? (llave ? 'Paga por Bre-B a la llave' : 'Paga por Bre-B') : 'Paga por Nequi al';
-          if (fila) fila.hidden = !llave;
-          if (llave) document.getElementById('pagoNumero').textContent = llave;
-          if (sinLlave) sinLlave.hidden = !(medio === 'breb' && !llave);
-          if (copiado) copiado.textContent = '';
+          var cart = window.MaraCart || {};
+          var medio = cart.setMedioPago ? cart.setMedioPago(elegido ? elegido.value : 'recibir') : 'recibir';
+          // Nequi muestra su número. Bre-B solo muestra una llave si está confirmada (MaraCart.BREB_LLAVE).
+          var dato = medio === 'nequi' ? String(cart.PAGO_NUMERO || '315 596 4247') : (medio === 'breb' ? String(cart.BREB_LLAVE || '').trim() : '');
+          el('pagoTitulo').textContent = medio === 'nequi' ? 'Paga por Nequi al' : (medio === 'breb' ? (dato ? 'Paga por Bre-B a la llave' : 'Paga por Bre-B') : 'Pagas al recibir');
+          el('pagoFila').hidden = !dato;
+          if (dato) el('pagoNumero').textContent = dato;
+          el('pagoDetalle').textContent = medio === 'breb' && !dato ? DETALLE.brebSinLlave : DETALLE[medio];
+          el('pagoCopiado').textContent = '';
+          if (btnWa) btnWa.hidden = medio !== 'recibir';
+          if (btnPago) { btnPago.hidden = medio === 'recibir'; btnPago.textContent = medio === 'breb' ? 'Enviar pedido y pagar por Bre-B' : 'Enviar pedido y pagar por Nequi'; }
           // El carrito recalcula sus enlaces cuando cambia cualquier campo del formulario.
           if (notas) notas.dispatchEvent(new Event('input', { bubbles: true }));
         }
         radios.forEach(function(r){ r.addEventListener('change', aplicar); });
         aplicar();
-        var copiar = document.getElementById('pagoCopiar'), aviso = document.getElementById('pagoCopiado');
+        var copiar = el('pagoCopiar'), aviso = el('pagoCopiado');
         if (copiar) copiar.addEventListener('click', function(){
-          var visto = (document.getElementById('pagoNumero').textContent || '').trim();
+          var visto = (el('pagoNumero').textContent || '').trim();
           var numero = /^[\d\s]+$/.test(visto) ? visto.replace(/\D/g, '') : visto;
           function dicho(ok){ if (aviso) aviso.textContent = ok ? 'Número copiado: ' + numero : 'No se pudo copiar. Escríbelo: ' + numero; }
           try { navigator.clipboard.writeText(numero).then(function(){ dicho(true); }, function(){ dicho(false); }); }
