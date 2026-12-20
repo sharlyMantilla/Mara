@@ -7,6 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/site.css" />
+  <script src="assets/products.auto.js"></script>
   <script src="assets/products.js"></script>
   <script src="assets/cart.js"></script>
   <script src="assets/brand-cta.js" defer></script>
@@ -91,7 +92,7 @@
               <div class="field"><label>Dirección</label><input id="fAddr" type="text" placeholder="Calle/Carrera, número, referencia" autocomplete="street-address"></div>
             </div>
             <!-- Envío a domicilio implícito -->
-            <div class="field"><label>Observaciones (talla, color)</label><textarea id="fNotes" rows="3" placeholder="Ej: set oversize Talla M, color negro"></textarea></div>
+            <div class="field"><label>Observaciones (color, detalles)</label><textarea id="fNotes" rows="3" placeholder="Ej: set oversize en color negro"></textarea></div>
             <p class="text-xs text-zinc-500">Enviamos a todo Colombia con Interrapidísimo.</p>
           </div>
 
@@ -101,7 +102,9 @@
               <strong id="cartTotal" class="text-lg">$0</strong>
             </div>
             <a id="btnWhatsapp" target="_blank" rel="noopener" class="block text-center rounded-xl px-6 py-3 font-semibold btn-primary">Confirmar por WhatsApp</a>
-            <a id="btnNequi" href="https://tu-link-de-cobro-nequi" target="_blank" rel="noopener" class="block text-center rounded-xl px-6 py-3 font-semibold btn-outline">Pagar con Nequi</a>
+            <a id="btnNequi" href="https://wa.me/573155964247?text=Hola%2C%20quiero%20pagar%20mi%20pedido%20con%20Nequi.%20%C2%BFMe%20env%C3%ADas%20el%20n%C3%BAmero%20o%20el%20QR%3F" target="_blank" rel="noopener" class="block text-center rounded-xl px-6 py-3 font-semibold btn-outline">Pagar con Nequi</a>
+            <p class="text-xs text-zinc-500">Nequi: te enviamos el número o el QR por WhatsApp con tu pedido ya escrito.</p>
+            <p id="sizeWarn" class="hidden text-sm font-semibold text-red-600" aria-live="polite">Elige la talla de cada prenda para enviar el pedido.</p>
             <button id="btnClear" class="w-full rounded-xl px-6 py-2 text-sm text-zinc-600 border border-zinc-200 hover:bg-zinc-50">Vaciar carrito</button>
           </div>
         </aside>
@@ -231,6 +234,8 @@
       const listEl = document.getElementById('cartList');
       const totalEl = document.getElementById('cartTotal');
       const btnWa = document.getElementById('btnWhatsapp');
+      const btnNequi = document.getElementById('btnNequi');
+      const sizeWarn = document.getElementById('sizeWarn');
       const btnClear = document.getElementById('btnClear');
       const fmt = window.priceToCOP || ((n)=>`$${n}`);
 
@@ -299,29 +304,35 @@
         if (!cart.length){
           listEl.innerHTML = '<div class="rounded-2xl border border-zinc-200 bg-white p-6 text-center text-zinc-600">Tu carrito está vacío.</div>';
           totalEl.textContent = fmt(0);
-          btnWa.classList.add('pointer-events-none','opacity-50');
+          [btnWa, btnNequi].forEach(b => b && b.classList.add('pointer-events-none','opacity-50'));
+          if (sizeWarn) sizeWarn.classList.add('hidden');
           return;
         }
-        btnWa.classList.remove('pointer-events-none','opacity-50');
+        [btnWa, btnNequi].forEach(b => b && b.classList.remove('pointer-events-none','opacity-50'));
+        if (sizeWarn && !window.MaraCart.missingSize()) sizeWarn.classList.add('hidden');
         totalEl.textContent = fmt(window.MaraCart.total());
         listEl.innerHTML = cart.map(item => {
           const img = productImg(item.id);
           const sub = (item.price||0)*(item.qty||1);
+          const key = window.MaraCart.keyOf(item);
+          const opts = (item.size ? '' : '<option value="" selected>Elige talla</option>')
+            + window.MaraCart.SIZES.map(s => `<option value="${s}"${item.size===s?' selected':''}>Talla ${s}</option>`).join('');
           return `
           <div class="rounded-2xl border border-zinc-200 bg-white p-4 flex items-center gap-4">
             <div class="h-20 w-24 rounded-lg border border-zinc-200 bg-zinc-50" style="background:url('${img}') center/cover"></div>
             <div class="flex-1">
               <div class="font-semibold">${item.name}</div>
               <div class="text-sm text-zinc-500">${fmt(item.price)}</div>
-              <div class="mt-2 flex items-center gap-2">
-                <button data-dec="${item.id}" class="h-8 w-8 rounded-lg border border-zinc-200">-</button>
-                <input data-qty="${item.id}" class="w-14 text-center rounded-lg border border-zinc-200" value="${item.qty}" />
-                <button data-inc="${item.id}" class="h-8 w-8 rounded-lg border border-zinc-200">+</button>
+              <div class="mt-2 flex flex-wrap items-center gap-2">
+                <select data-size="${key}" aria-label="Talla de ${item.name}" class="h-8 rounded-lg border px-2 text-sm bg-white ${item.size ? 'border-zinc-200' : 'border-red-500 text-red-600 font-semibold'}">${opts}</select>
+                <button data-dec="${key}" class="h-8 w-8 rounded-lg border border-zinc-200">-</button>
+                <input data-qty="${key}" class="w-14 text-center rounded-lg border border-zinc-200" value="${item.qty}" />
+                <button data-inc="${key}" class="h-8 w-8 rounded-lg border border-zinc-200">+</button>
               </div>
             </div>
             <div class="text-right">
               <div class="font-semibold">${fmt(sub)}</div>
-              <button data-del="${item.id}" class="mt-2 text-sm text-red-600 hover:underline">Quitar</button>
+              <button data-del="${key}" class="mt-2 text-sm text-red-600 hover:underline">Quitar</button>
             </div>
           </div>`;
         }).join('');
@@ -333,6 +344,7 @@
         listEl.querySelectorAll('[data-dec]').forEach(b=> b.addEventListener('click',()=>{ window.MaraCart.inc(b.getAttribute('data-dec'), -1); render(); }));
         listEl.querySelectorAll('[data-inc]').forEach(b=> b.addEventListener('click',()=>{ window.MaraCart.inc(b.getAttribute('data-inc'), +1); render(); }));
         listEl.querySelectorAll('[data-del]').forEach(b=> b.addEventListener('click',()=>{ window.MaraCart.remove(b.getAttribute('data-del')); render(); }));
+        listEl.querySelectorAll('[data-size]').forEach(sel=> sel.addEventListener('change',()=>{ window.MaraCart.setSize(sel.getAttribute('data-size'), sel.value); render(); }));
         listEl.querySelectorAll('[data-qty]').forEach(inp=> inp.addEventListener('change',()=>{ const id=inp.getAttribute('data-qty'); const v=parseInt(inp.value||'1',10); window.MaraCart.setQty(id, isNaN(v)?1:v); render(); }));
       }
 
@@ -356,11 +368,20 @@
           `Obs: ${notes}`
         ].join('\n');
         btnWa.href = window.MaraCart.whatsappHref(extra);
+        if (btnNequi) btnNequi.href = window.MaraCart.nequiHref(extra);
       }
 
       ['fName','fPhone','fDepto','fCity','fCityOther','fBarrio','fAddr','fNotes'].forEach(id => {
         const el = document.getElementById(id); if (el) el.addEventListener('input', updateWA);
       });
+      // Sin talla no se envía: se avisa y se marca la prenda que falta
+      [btnWa, btnNequi].forEach(b => b && b.addEventListener('click', (e)=>{
+        if (!window.MaraCart.missingSize()) return;
+        e.preventDefault();
+        if (sizeWarn) sizeWarn.classList.remove('hidden');
+        const falta = Array.from(listEl.querySelectorAll('[data-size]')).find(s => !s.value);
+        if (falta) { try { falta.scrollIntoView({behavior:'smooth', block:'center'}); falta.focus(); } catch {} }
+      }));
       if (btnClear) btnClear.addEventListener('click', ()=>{ window.MaraCart.clear(); render(); });
 
       // Inicializar selects de ubicación

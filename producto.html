@@ -13,6 +13,7 @@
   <script src="assets/products.auto.js" defer></script>
   <script src="assets/products.js" defer></script>
   <script src="assets/cart.js" defer></script>
+  <script src="assets/producto-pedido.js" defer></script>
   <script src="assets/brand-cta.js" defer></script>
   <script src="assets/favorites.js" defer></script>
   <!-- Mobile UI colors -->
@@ -35,6 +36,11 @@
   <meta name="twitter:description" content="Prendas cómodas y versátiles: descubre detalles, fotos y precio." />
   <meta name="twitter:image" content="https://marasporfit.netlify.app/MARA/link_imagen.jpg" />
   <link rel="icon" type="image/svg+xml" href="icono.svg" />
+  <style>
+    .size-btn[aria-pressed="true"]{background:var(--brand-primary);border-color:var(--brand-primary);color:#0b0b0c;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
+    #sizeOptions.size-missing .size-btn{border-color:#f87171;box-shadow:0 0 0 2px rgba(248,113,113,.55)}
+    #sizeHint.size-hint-warn{color:#f87171;font-weight:600}
+  </style>
 </head>
 <body class="bg-[var(--brand-bg)] text-[var(--brand-text)] overflow-x-hidden">
   <!-- Header -->
@@ -105,12 +111,13 @@
         </div>
         <p id="pPrice" class="text-lg text-zinc-400">$0</p>
         <div class="space-y-2">
-          <label class="block text-sm text-zinc-400">Talla</label>
-          <div class="flex gap-2">
-            <button class="px-3 py-2 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-zinc-900 bg-white">S</button>
-            <button class="px-3 py-2 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-zinc-900 bg-white">M</button>
-            <button class="px-3 py-2 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-zinc-900 bg-white">L</button>
+          <span id="sizeLabel" class="block text-sm text-zinc-400">Talla</span>
+          <div id="sizeOptions" role="group" aria-labelledby="sizeLabel" class="flex gap-2">
+            <button type="button" data-size="S" aria-pressed="false" aria-label="Talla S" class="size-btn px-4 py-2 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-zinc-900 bg-white font-semibold">S</button>
+            <button type="button" data-size="M" aria-pressed="false" aria-label="Talla M" class="size-btn px-4 py-2 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-zinc-900 bg-white font-semibold">M</button>
+            <button type="button" data-size="L" aria-pressed="false" aria-label="Talla L" class="size-btn px-4 py-2 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-zinc-900 bg-white font-semibold">L</button>
           </div>
+          <p id="sizeHint" class="text-sm text-zinc-400" aria-live="polite">Elige tu talla para hacer el pedido.</p>
         </div>
         <div class="flex flex-wrap gap-3 actions-wrap">
           <a id="buyWhats" href="https://wa.me/573155964247?text=Hola%20Dariela%2C%20quiero%20comprar%20este%20producto" class="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold btn-primary btn-intro btn-pulse" target="_blank" rel="noopener">
@@ -562,63 +569,6 @@
        });
      })();
 
-     // Enlazar WhatsApp con link del producto (robusto y con fallback API)
-     (function () {
-       const anchor = document.getElementById('buyWhats');
-       if (!anchor) return;
-       const PHONE = '573155964247';
-       function buildMsg(){
-         const title = (document.getElementById('pTitle')?.textContent || 'este producto').trim();
-         const url = location.href;
-         return `Hola Dariela, quiero comprar ${title}. Link: ${url}`;
-       }
-       function buildHref(){
-         const msg = buildMsg();
-         const waMe = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
-         const api = `https://api.whatsapp.com/send?phone=${PHONE}&text=${encodeURIComponent(msg)}`;
-         // Móvil: wa.me; Desktop: API (más compatible)
-         return (/Mobi|Android|iPhone/i.test(navigator.userAgent)) ? waMe : api;
-       }
-       function ensure(){
-         try { anchor.setAttribute('href', buildHref()); } catch {}
-         anchor.setAttribute('target','_blank');
-         anchor.setAttribute('rel','noopener noreferrer');
-       }
-       // Inicial y en click
-       ensure();
-       anchor.addEventListener('click', (e)=>{
-         ensure();
-         // Si por alguna razn el href no qued bien, forzar navegacin directa
-         const href = anchor.getAttribute('href') || '';
-         if (!/^https?:\/\//i.test(href)) {
-           e.preventDefault();
-           location.assign(buildHref());
-         }
-       });
-       // Reforzar tras el primer pintado
-       setTimeout(ensure, 50);
-       window.addEventListener('pageshow', ensure);
-     })();
-
-     // Agregar al carrito (robusto a tiempos y sin id en URL)
-     (function(){
-       const btn = document.getElementById('addToCart');
-       if (!btn) return;
-       btn.addEventListener('click', () => {
-         const id = (window.CURRENT_PRODUCT && window.CURRENT_PRODUCT.id)
-           || new URLSearchParams(location.search).get('id')
-           || (Array.isArray(window.PRODUCTS) && window.PRODUCTS[0] && window.PRODUCTS[0].id);
-         if (!id) return;
-         if (window.MaraCart) {
-           window.MaraCart.addById(id, 1);
-         } else {
-           // Si MaraCart aún no está, intenta de nuevo en breve
-           setTimeout(() => { if (window.MaraCart) window.MaraCart.addById(id, 1); }, 120);
-         }
-         const old = btn.textContent; btn.textContent = 'Agregado'; btn.disabled = true; setTimeout(()=>{ btn.textContent = old; btn.disabled = false; }, 900);
-       });
-     })();
-
      // Lightbox de producto: al hacer click en imagen principal
      (function(){
        const lbHtml = `\
@@ -759,48 +709,6 @@
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
       setTimeout(render, 220);
       window.addEventListener('pageshow', render);
-    })();
-  </script>
-  <script>
-    // Captura robusta para "Agregar" que evita dobles y espera el catálogo/carrito
-    (function(){
-      const btn = document.getElementById('addToCart');
-      if (!btn || btn.dataset.cartCapture) return;
-      function getId(){
-        return (window.CURRENT_PRODUCT && window.CURRENT_PRODUCT.id)
-          || new URLSearchParams(location.search).get('id')
-          || (Array.isArray(window.PRODUCTS) && window.PRODUCTS[0] && window.PRODUCTS[0].id);
-      }
-      function onClick(e){
-        // Evita que el listener original dispare y duplique
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        const id = getId();
-        if (!id) return;
-        let tries = 0;
-        const tryAdd = () => {
-          const hasCatalog = Array.isArray(window.PRODUCTS) && window.PRODUCTS.some(p => p && p.id === id);
-          if (window.MaraCart && hasCatalog) {
-            window.MaraCart.addById(id, 1);
-            try { window.MaraCart.renderCount && window.MaraCart.renderCount(); } catch {}
-            const label = btn.querySelector('span');
-            const old = label ? label.textContent : btn.textContent;
-            if (label) label.textContent = 'Agregado'; else btn.textContent = 'Agregado';
-            btn.disabled = true;
-            setTimeout(() => {
-              if (label) label.textContent = old; else btn.textContent = old;
-              btn.disabled = false;
-              try { window.MaraCart.renderCount && window.MaraCart.renderCount(); } catch {}
-            }, 900);
-          } else if (tries < 20) {
-            tries += 1;
-            setTimeout(tryAdd, 120);
-          }
-        };
-        tryAdd();
-      }
-      btn.addEventListener('click', onClick, { capture: true });
-      btn.dataset.cartCapture = '1';
     })();
   </script>
   <script>
