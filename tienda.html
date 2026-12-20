@@ -80,7 +80,11 @@
     <section class="bg-white text-zinc-900">
       <div class="max-w-7xl mx-auto px-6 pb-16">
         <div class="mb-4 flex items-center justify-between">
-          <div id="favoritesFilterContainer"></div>
+          <div id="favoritesFilterContainer">
+            <button id="showFavorites" type="button" aria-pressed="false" aria-controls="grid" class="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50">
+              <span aria-hidden="true">♡</span><span>Mis favoritas</span>
+            </button>
+          </div>
           <div class="relative">
             <button id="catBtn" class="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50">
               Categorías
@@ -89,6 +93,7 @@
             <div id="catMenu" class="absolute right-0 mt-2 w-44 bg-white border border-zinc-200 rounded-xl shadow-lg p-1 hidden z-10"></div>
           </div>
         </div>
+        <p id="favoritesStatus" role="status" class="mb-4 text-sm hidden"></p>
         <div id="grid" class="grid gap-6 sm:grid-cols-2 md:grid-cols-3"></div>
         <div id="pager" class="mt-8 flex items-center justify-center gap-3 select-none">
           <button type="button" id="prevPage" aria-label="Página anterior" class="inline-flex items-center justify-center h-10 w-10 rounded-full border border-zinc-200 text-zinc-700 hover:bg-zinc-50 disabled:opacity-40 disabled:hover:bg-transparent">
@@ -159,6 +164,15 @@
     // Grid + filtro por categoría (dropdown)
     window.addEventListener('DOMContentLoaded', function(){
       const ALL = '__all__';
+      const FAV = '__favoritas__';
+      const likedKey = 'mara_liked_flags';
+      const favoritesBtn = document.getElementById('showFavorites');
+      const status = document.getElementById('favoritesStatus');
+      function savedFavorites(){
+        const value = JSON.parse(localStorage.getItem(likedKey) || '{}');
+        if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Favoritas ilegibles');
+        return value;
+      }
       const products = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
       const grid = document.getElementById('grid');
       const pager = document.getElementById('pager');
@@ -180,8 +194,9 @@
       const catList = [ALL, ...Array.from(setCats)];
 
       // Estado para paginación
-      let currentCat = ALL;
-      let currentPage = 1;
+      const params = new URLSearchParams(location.search);
+      let currentCat = params.get('cat') === FAV ? FAV : ALL;
+      let currentPage = currentCat === FAV ? Math.max(1, parseInt(params.get('page'),10) || 1) : 1;
       let totalPages = 1;
 
       // Normalización de rutas problemáticas (casos puntuales)
@@ -258,8 +273,36 @@
       }
 
       function render(cat = currentCat){
-        const list = (cat===ALL) ? products : products.filter(p => (p.cats||[]).map(slug).includes(cat));
+        const favoritesOnly = cat === FAV;
+        let list = products;
+        favoritesBtn.setAttribute('aria-pressed', String(favoritesOnly));
+        favoritesBtn.firstElementChild.textContent = favoritesOnly ? '♥' : '♡';
+        favoritesBtn.lastElementChild.textContent = favoritesOnly ? 'Ver todas' : 'Mis favoritas';
+        status.classList.toggle('hidden', !favoritesOnly);
+        if (favoritesOnly) {
+          try {
+            const saved = savedFavorites();
+            list = products.filter(p => saved[p.id] || saved[encodeURIComponent(p.id)]);
+            status.textContent = list.length
+              ? 'Mis favoritas en este dispositivo (' + list.length + ')'
+              : 'Aún no tienes favoritas. Pulsa «Ver todas» y toca el corazón de las prendas que quieras guardar.';
+          } catch {
+            list = [];
+            status.textContent = 'No se pudieron leer las favoritas. Revisa el almacenamiento de tu navegador o pulsa «Ver todas».';
+          }
+        } else if (cat !== ALL) {
+          list = products.filter(p => (p.cats||[]).map(slug).includes(cat));
+        }
         updatePager(list.length);
+        const url = new URL(location.href);
+        if (favoritesOnly) {
+          url.searchParams.set('cat', FAV);
+          url.searchParams.set('page', currentPage);
+        } else if (url.searchParams.get('cat') === FAV) {
+          url.searchParams.delete('cat');
+          url.searchParams.delete('page');
+        }
+        if (url.href !== location.href) history.replaceState(history.state, '', url);
         if (pageInput) { pageInput.min = 1; pageInput.max = totalPages; pageInput.value = currentPage; }
         if (pageTotal) { pageTotal.textContent = totalPages; }
         const start = (currentPage - 1) * itemsPerPage();
@@ -300,7 +343,32 @@
             `</div>`
           ].join('');
           grid.appendChild(a);
-          try { window.MaraFav && window.MaraFav.bind(a); } catch {}
+          const heart = a.querySelector('[data-fav]');
+          heart.setAttribute('aria-label', 'Favorita · ' + name);
+          if (favoritesOnly) {
+            // Esta vista solo modifica la selección del dispositivo.
+            heart.dataset.favReady = '1';
+            heart.setAttribute('aria-label', 'Quitar de mis favoritas · ' + name);
+            heart.setAttribute('aria-pressed', 'true');
+            heart.querySelector('.love-outline').classList.add('hidden');
+            heart.querySelector('.love-fill').classList.remove('hidden');
+            a.querySelector('.js-fav-count').classList.add('hidden');
+            heart.addEventListener('click', () => {
+              try {
+                const saved = savedFavorites();
+                delete saved[id];
+                delete saved[encodeURIComponent(id)];
+                localStorage.setItem(likedKey, JSON.stringify(saved));
+              } catch {
+                status.textContent = 'No se pudo quitar la prenda. Revisa el almacenamiento del navegador.';
+                return;
+              }
+              favoritesBtn.focus();
+              render(FAV);
+            });
+          } else {
+            try { window.MaraFav && window.MaraFav.bind(a); } catch {}
+          }
           // Rotador al hover: cambia preview entre imágenes del producto
           try{
             const imgDiv = a.querySelector('.img-ph');
@@ -334,17 +402,19 @@
       function closeMenu(){ catMenu.classList.add('hidden'); }
       document.addEventListener('click', (e)=>{ if (!e.target.closest('#catMenu') && !e.target.closest('#catBtn')) closeMenu(); });
       catBtn.addEventListener('click', (e)=>{ e.stopPropagation(); toggleMenu(); });
-      catMenu.addEventListener('click', (e)=>{
-        const btn = e.target.closest('button[data-cat]');
-        if (!btn) return;
-        const c = btn.dataset.cat;
-        catBtn.childNodes[0].nodeValue = (c===ALL ? 'Categorías' : pretty(c) + ' ');
+      favoritesBtn.addEventListener('click', ()=>{
+        currentCat = currentCat === FAV ? ALL : FAV;
+        currentPage = 1;
+        catBtn.childNodes[0].nodeValue = 'Categorías ';
         closeMenu();
-        render(c);
+        render();
       });
+      window.addEventListener('storage', e=>{
+        if (currentCat === FAV && (e.key === likedKey || e.key === null)) render();
+      });
+      window.addEventListener('pageshow', e=>{ if (e.persisted && currentCat === FAV) render(); });
 
       buildMenu();
-      render(ALL);
       if (window.MaraCardSizePicker) window.MaraCardSizePicker.bind(grid);
 
       grid.addEventListener('click', (e)=>{
@@ -356,12 +426,12 @@
         }
       });
 
-      // Override de selección de categoría para integrar paginación
+      // Selección de categoría y paginación
       catMenu.addEventListener('click', (e)=>{
         const btn = e.target.closest('button[data-cat]');
         if (!btn) return;
         e.preventDefault();
-        e.stopImmediatePropagation();
+        closeMenu();
         const c = btn.dataset.cat;
         catBtn.childNodes[0].nodeValue = (c===ALL ? 'Categorías' : pretty(c) + ' ');
         currentCat = c;
@@ -385,8 +455,6 @@
       pageInput && pageInput.addEventListener('change', gotoInputPage);
       pageInput && pageInput.addEventListener('keydown', (e)=>{ if (e.key === 'Enter') { e.preventDefault(); gotoInputPage(); } });
 
-      // Inicializar estado y render (vuelve a pintar con control de paginación)
-      currentCat = ALL;
       render(currentCat);
 
       // Re-render al redimensionar (cambia elementos por página)
