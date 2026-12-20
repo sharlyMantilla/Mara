@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, follow" />
   <title>Carrito y Checkout | Mara</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -15,6 +16,7 @@
   <link rel="icon" type="image/svg+xml" href="icono.svg" />
   <style>
     .btn-outline { border: 1px solid #e5e7eb; }
+    .field [aria-invalid="true"]{ border-color:#dc2626; box-shadow:0 0 0 2px rgba(220,38,38,.25); }
     .field label { display:block; font-size:12px; color:#6b7280; margin-bottom:4px; }
     .field input, .field textarea, .field select { width:100%; border:1px solid #e5e7eb; border-radius:0.5rem; padding:0.5rem 0.75rem; color:#0b0b0c; background:#fff; }
   </style>
@@ -92,7 +94,8 @@
               <div class="field"><label>Dirección</label><input id="fAddr" type="text" placeholder="Calle/Carrera, número, referencia" autocomplete="street-address"></div>
             </div>
             <!-- Envío a domicilio implícito -->
-            <div class="field"><label>Observaciones (color, detalles)</label><textarea id="fNotes" rows="3" placeholder="Ej: set oversize en color negro"></textarea></div>
+            <label class="flex items-start gap-2 text-sm"><input id="fRemember" type="checkbox"> Recordar datos de envío 30 días en este dispositivo. Desmarca para borrarlos.</label>
+<div class="field"><label>Observaciones</label><textarea id="fNotes" rows="3" placeholder="Ej: set oversize en color negro"></textarea></div>
             <p class="text-xs text-zinc-500">Enviamos a todo Colombia con Interrapidísimo.</p>
           </div>
 
@@ -102,9 +105,10 @@
               <strong id="cartTotal" class="text-lg">$0</strong>
             </div>
             <a id="btnWhatsapp" target="_blank" rel="noopener" class="block text-center rounded-xl px-6 py-3 font-semibold btn-primary">Confirmar por WhatsApp</a>
-            <a id="btnNequi" href="https://wa.me/573155964247?text=Hola%2C%20quiero%20pagar%20mi%20pedido%20con%20Nequi.%20%C2%BFMe%20env%C3%ADas%20el%20n%C3%BAmero%20o%20el%20QR%3F" target="_blank" rel="noopener" class="block text-center rounded-xl px-6 py-3 font-semibold btn-outline">Pagar con Nequi</a>
+            <a id="btnNequi" target="_blank" rel="noopener" class="block text-center rounded-xl px-6 py-3 font-semibold btn-outline" href="https://wa.me/573155964247?text=">Pagar con Nequi</a>
             <p class="text-xs text-zinc-500">Nequi: te enviamos el número o el QR por WhatsApp con tu pedido ya escrito.</p>
-            <p id="sizeWarn" class="hidden text-sm font-semibold text-red-600" aria-live="polite">Elige la talla de cada prenda para enviar el pedido.</p>
+            <p id="datosWarn" class="hidden text-sm font-semibold text-red-600" role="alert"></p>
+<p id="sizeWarn" class="hidden text-sm font-semibold text-red-600" aria-live="polite">Elige la talla de cada prenda para enviar el pedido.</p>
             <button id="btnClear" class="w-full rounded-xl px-6 py-2 text-sm text-zinc-600 border border-zinc-200 hover:bg-zinc-50">Vaciar carrito</button>
           </div>
         </aside>
@@ -348,40 +352,34 @@
         listEl.querySelectorAll('[data-qty]').forEach(inp=> inp.addEventListener('change',()=>{ const id=inp.getAttribute('data-qty'); const v=parseInt(inp.value||'1',10); window.MaraCart.setQty(id, isNaN(v)?1:v); render(); }));
       }
 
-      function updateWA(){
-        const name = document.getElementById('fName').value.trim() || '—';
-        const phone = document.getElementById('fPhone').value.trim() || '—';
-        const depto = document.getElementById('fDepto')?.value || '—';
-        const citySel = document.getElementById('fCity')?.value || '';
-        const cityOtherEl = document.getElementById('fCityOther');
-        const city = citySel === OTHER ? (cityOtherEl?.value.trim() || '—') : (citySel || '—');
-        const barrio = document.getElementById('fBarrio')?.value.trim() || '—';
-        const addr = document.getElementById('fAddr').value.trim() || '—';
-        const notes = document.getElementById('fNotes').value.trim() || '—';
-        const extra = [
-          `Nombre: ${name}`,
-          `WhatsApp: ${phone}`,
-          `Departamento: ${depto}`,
-          `Ciudad: ${city}`,
-          `Barrio: ${barrio}`,
-          `Dirección: ${addr}`,
-          `Obs: ${notes}`
-        ].join('\n');
-        btnWa.href = window.MaraCart.whatsappHref(extra);
-        if (btnNequi) btnNequi.href = window.MaraCart.nequiHref(extra);
-      }
-
-      ['fName','fPhone','fDepto','fCity','fCityOther','fBarrio','fAddr','fNotes'].forEach(id => {
-        const el = document.getElementById(id); if (el) el.addEventListener('input', updateWA);
-      });
-      // Sin talla no se envía: se avisa y se marca la prenda que falta
-      [btnWa, btnNequi].forEach(b => b && b.addEventListener('click', (e)=>{
-        if (!window.MaraCart.missingSize()) return;
-        e.preventDefault();
-        if (sizeWarn) sizeWarn.classList.remove('hidden');
-        const falta = Array.from(listEl.querySelectorAll('[data-size]')).find(s => !s.value);
-        if (falta) { try { falta.scrollIntoView({behavior:'smooth', block:'center'}); falta.focus(); } catch {} }
-      }));
+const el=id=>document.getElementById(id), remember=el('fRemember'), warning=el('datosWarn');
+const ids=['fName','fPhone','fDepto','fCity','fCityOther','fBarrio','fAddr'], key='mara_checkout_optin_v1';
+const val=id=>(el(id)?.value||'').trim().replace(/[\r\n]+/g,' ');
+function payload(){
+ const cityId=val('fCity')===OTHER?'fCityOther':'fCity', phone=val('fPhone');
+ const missing=[['fName','nombre'],['fPhone','WhatsApp válido'],['fDepto','departamento'],[cityId,'ciudad'],['fAddr','dirección']].filter(([id])=>id==='fPhone'?!/^\+?[\d\s().-]+$/.test(phone)||!/^\d{7,15}$/.test(phone.replace(/\D/g,'')):!val(id));
+ const extra=[['Nombre','fName'],['WhatsApp','fPhone'],['Departamento','fDepto'],['Ciudad',cityId],['Barrio','fBarrio'],['Dirección','fAddr'],['Obs','fNotes']].map(([k,id])=>[k,val(id)]).filter(([,v])=>v&&v!=='—').map(([k,v])=>k+': '+v).join('\n');
+ return {missing,extra};
+}
+function warn(missing,focus=false){
+ ids.forEach(id=>el(id)?.removeAttribute('aria-invalid'));missing.forEach(([id])=>el(id)?.setAttribute('aria-invalid','true'));
+ warning.textContent=missing.length?'Completa: '+missing.map(([,label])=>label).join(', ')+'.':'';warning.classList.toggle('hidden',!missing.length);
+ if(focus&&missing.length)el(missing[0][0])?.focus();
+}
+function updateWA(){
+ const {missing,extra}=payload(), ok=!missing.length&&window.MaraCart.load().length&&!window.MaraCart.missingSize();
+ for(const [link,kind] of [[btnWa,'whatsappHref'],[btnNequi,'nequiHref']]){if(!link)continue;if(ok){link.href=window.MaraCart[kind](extra);link.removeAttribute('tabindex');link.removeAttribute('role');}else{link.removeAttribute('href');link.setAttribute('tabindex','0');link.setAttribute('role','button');}}
+ if(!warning.classList.contains('hidden'))warn(missing);
+}
+function saveDelivery(){try{if(!remember.checked){localStorage.removeItem(key);return;}localStorage.setItem(key,JSON.stringify({until:Date.now()+2592000000,data:Object.fromEntries(ids.map(id=>[id,val(id).slice(0,320)]))}));}catch{}}
+function readDelivery(){try{const s=JSON.parse(localStorage.getItem(key)||'null');if(s?.until>Date.now()&&s.data)return s.data;localStorage.removeItem(key);}catch{}return null;}
+const previous=readDelivery();if(previous){remember.checked=true;ids.filter(id=>!['fDepto','fCity'].includes(id)).forEach(id=>{if(typeof previous[id]==='string')el(id).value=previous[id];});}
+remember.addEventListener('change',saveDelivery);
+for(const id of [...ids,'fNotes'])el(id)?.addEventListener('input',()=>{updateWA();if(id!=='fNotes')saveDelivery();});
+for(const link of [btnWa,btnNequi])if(link){
+ const click=e=>{if(!window.MaraCart.load().length){e.preventDefault();return;}if(window.MaraCart.missingSize()){e.preventDefault();sizeWarn?.classList.remove('hidden');Array.from(listEl.querySelectorAll('[data-size]')).find(x=>!x.value)?.focus();return;}const {missing}=payload();if(missing.length){e.preventDefault();warn(missing,true);return;}updateWA();saveDelivery();};
+ link.addEventListener('click',click);link.addEventListener('keydown',e=>{if(!link.hasAttribute('href')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();click(e);}});
+}
       if (btnClear) btnClear.addEventListener('click', ()=>{ window.MaraCart.clear(); render(); });
 
       // Inicializar selects de ubicación
@@ -404,10 +402,13 @@
           if (isOther){ otherWrap.classList.remove('hidden'); otherInput?.focus(); }
           else { otherWrap.classList.add('hidden'); }
         }
-        d.addEventListener('change', ()=>{ renderCities(); updateWA(); });
-        c.addEventListener('change', ()=>{ toggleOther(); updateWA(); });
+        d.addEventListener('change', ()=>{ renderCities(); updateWA(); saveDelivery(); });
+        c.addEventListener('change', ()=>{ toggleOther(); updateWA(); saveDelivery(); });
         otherInput?.addEventListener('input', updateWA);
+        if(previous?.fDepto&&Array.from(d.options).some(o=>o.value===previous.fDepto))d.value=previous.fDepto;
         renderCities();
+        if(previous?.fCity&&Array.from(c.options).some(o=>o.value===previous.fCity))c.value=previous.fCity;
+        toggleOther(); updateWA();
       })();
 
       render();
