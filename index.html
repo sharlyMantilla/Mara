@@ -227,7 +227,7 @@
           <div class="p-4 space-y-2">
             <h3 class="font-semibold">Set Oversize + Push Up + Medias</h3>
             <p class="text-zinc-600">$90.000</p>
-            <a href="producto.html?id=set-oversize" class="inline-flex items-center justify-center rounded-lg px-4 py-2 border border-zinc-200 hover:bg-zinc-50">Ver detalle</a>
+            <a href="p/set-oversize.html" class="inline-flex items-center justify-center rounded-lg px-4 py-2 border border-zinc-200 hover:bg-zinc-50">Ver detalle</a>
           </div>
         </article>
         <article class="rounded-2xl overflow-hidden border border-zinc-200 bg-white shadow-sm card-hover" data-id="set-short-top">
@@ -235,15 +235,15 @@
           <div class="p-4 space-y-2">
             <h3 class="font-semibold">Set Short + Top</h3>
             <p class="text-zinc-600">$60.000</p>
-            <a href="producto.html?id=set-short-top" class="inline-flex items-center justify-center rounded-lg px-4 py-2 border border-zinc-200 hover:bg-zinc-50">Ver detalle</a>
+            <a href="p/set-short-top.html" class="inline-flex items-center justify-center rounded-lg px-4 py-2 border border-zinc-200 hover:bg-zinc-50">Ver detalle</a>
           </div>
         </article>
-        <article class="rounded-2xl overflow-hidden border border-zinc-200 bg-white shadow-sm card-hover" style="display:none" data-id="leggings-largos">
+        <article class="rounded-2xl overflow-hidden border border-zinc-200 bg-white shadow-sm card-hover" style="display:none">
           <div class="aspect-[4/3] img-ph"><span class="text-zinc-600">imagen aquí</span></div>
           <div class="p-4 space-y-2">
             <h3 class="font-semibold">Leggings Largos</h3>
             <p class="text-zinc-600">$60.000</p>
-            <a href="producto.html?id=leggings-largos" class="inline-flex items-center justify-center rounded-lg px-4 py-2 border border-zinc-200 hover:bg-zinc-50">Ver detalle</a>
+            <a href="tienda.html" class="inline-flex items-center justify-center rounded-lg px-4 py-2 border border-zinc-200 hover:bg-zinc-50">Ver detalle</a>
           </div>
         </article>
       </div>
@@ -269,14 +269,15 @@
           const art = document.createElement('article');
           art.className = 'ti-card rounded-2xl overflow-hidden border border-zinc-200 bg-white shadow-sm card-hover shrink-0 w-[80%] sm:w-[55%] md:w-[33%] lg:w-[25%] max-w-[360px]';
           art.setAttribute('data-id', id);
+          const href = `p/${encodeURIComponent(id)}.html`;
           art.innerHTML = [
-            `<a href="producto.html?id=${encodeURIComponent(id)}" class="block">`+
+            `<a href="${href}" class="block">`+
             `<div class="aspect-[4/3] img-ph" style="background:url('${img}') center/cover"></div>`+
             `</a>`,
             `<div class="p-4 space-y-2">`,
             `<h3 class="font-semibold">${name}</h3>`,
             `<p class="text-zinc-600">${price}</p>`,
-            `<a href="producto.html?id=${encodeURIComponent(id)}" class="inline-flex items-center justify-center rounded-lg px-4 py-2 border border-zinc-200 hover:bg-zinc-50">Ver detalle</a>`,
+            `<a href="${href}" class="inline-flex items-center justify-center rounded-lg px-4 py-2 border border-zinc-200 hover:bg-zinc-50">Ver detalle</a>`,
             `</div>`
           ].join('');
           track.appendChild(art);
@@ -415,26 +416,28 @@
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.classList.contains('hidden')) closeMenu(); });
 
       // Hacer tarjetas de Colección Destacada clicables (imagen, contenido y Enter)
-      try {
-        const cards = document.querySelectorAll('#tienda .ti-carousel-track > article');
-        cards.forEach(card => {
-          const id = card.getAttribute('data-id');
-          const href = id ? `producto.html?id=${id}` : 'producto.html';
-          card.classList.add('click-card');
-          const img = card.querySelector('.img-ph');
-          if (img) {
-            img.style.cursor = 'pointer';
-            img.addEventListener('click', () => { window.location.href = href; });
-          }
-          card.setAttribute('role','link');
-          card.setAttribute('tabindex','0');
-          card.addEventListener('click', (ev) => {
-            if (ev.target.closest('a')) return; // no interferir con links internos
-            window.location.href = href;
+      window.addEventListener('DOMContentLoaded', function(){
+        try {
+          const cards = document.querySelectorAll('#tienda .ti-carousel-track > article');
+          cards.forEach(card => {
+            const id = card.getAttribute('data-id');
+            const href = id ? `p/${encodeURIComponent(id)}.html` : 'tienda.html';
+            card.classList.add('click-card');
+            const img = card.querySelector('.img-ph');
+            if (img) {
+              img.style.cursor = 'pointer';
+              img.addEventListener('click', (ev) => { if (!ev.target.closest('a')) window.location.href = href; });
+            }
+            card.setAttribute('role','link');
+            card.setAttribute('tabindex','0');
+            card.addEventListener('click', (ev) => {
+              if (ev.target.closest('a')) return; // no interferir con links internos
+              window.location.href = href;
+            });
+            card.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') window.location.href = href; });
           });
-          card.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') window.location.href = href; });
-        });
-      } catch {}
+        } catch {}
+      });
     })();
 
     // Lightbox: amplía imágenes del lookbook con navegación
