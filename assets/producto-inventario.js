@@ -1,5 +1,5 @@
 // Ficha de producto según el inventario real (assets/inventario.js).
-// Disponible: avisa que es pieza única y, si se conoce, deja solo la talla que existe.
+// Disponible: avisa que está disponible y, si se conoce, deja solo la talla que existe.
 // Vendido o por llegar: quita talla y botones de compra y ofrece «Avísame» por WhatsApp.
 (function(){
   function idActual(){

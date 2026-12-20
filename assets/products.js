@@ -12,28 +12,6 @@ window.MARA_PRICES = Object.freeze({
 window.PRODUCTS = [
   // --- Sets del banco de fotos (inventario real: una unidad de cada uno). Precios del catálogo de mayo. ---
   {
-    id: 'set-camiseta-gris-licra-negra',
-    piezas: ['camiseta gris con estampado de caricatura', 'licra larga negra'],
-    name: 'Set camiseta gris + licra negra',
-    price: 95000,
-    cats: ['sets'],
-    tipo: 'licra larga',
-    images: [
-      'productos/banco/look-01-1.webp'
-    ]
-  },
-  {
-    id: 'set-camiseta-naranja-licra-negra',
-    piezas: ['camiseta naranja con estampado de gato', 'licra larga negra'],
-    name: 'Set camiseta naranja + licra negra',
-    price: 95000,
-    cats: ['sets'],
-    tipo: 'licra larga',
-    images: [
-      'productos/banco/look-02-1.webp'
-    ]
-  },
-  {
     id: 'set-gym-mode-licra-negra',
     piezas: ['camiseta blanca con estampado «Gym Mode»', 'licra larga negra'],
     name: 'Set Gym Mode + licra negra',
@@ -81,29 +59,6 @@ window.PRODUCTS = [
     tipo: 'falda deportiva',
     images: [
       'productos/banco/look-06-1.webp'
-    ]
-  },
-  {
-    id: 'set-new-york-falda-short-negra',
-    piezas: ['camiseta blanca con estampado «New York»', 'falda short negra'],
-    name: 'Set New York + falda short negra',
-    price: 85000,
-    cats: ['sets'],
-    tipo: 'falda deportiva',
-    images: [
-      'productos/banco/look-07-1.webp'
-    ]
-  },
-  {
-    id: 'set-gym-mode-falda-short-negra',
-    piezas: ['camiseta blanca con estampado «Gym Mode»', 'falda short negra'],
-    name: 'Set Gym Mode + falda short negra',
-    price: 85000,
-    cats: ['sets'],
-    tipo: 'falda deportiva',
-    images: [
-      'productos/banco/look-08-1.webp',
-      'productos/banco/look-08-2.webp'
     ]
   },
   {
@@ -814,11 +769,11 @@ window.fichaDeProducto = function(p){
     const z = p.piezas, una = z.length === 1;
     const lista = z.length > 1 ? z.slice(0, -1).join(', ') + ' y ' + z[z.length - 1] : z[0];
     const descripcion = una
-      ? `${z[0].charAt(0).toUpperCase() + z[0].slice(1)}, de una sola pieza y ajustado al cuerpo. Es la prenda que ves en las fotos y solo tenemos esta unidad.`
-      : `Set de ${z.length === 2 ? 'dos' : 'tres'} piezas: ${lista}. Es el mismo que ves en las fotos y solo tenemos esta unidad.`;
+      ? `${z[0].charAt(0).toUpperCase() + z[0].slice(1)}, de una sola pieza y ajustado al cuerpo. Es la prenda que ves en las fotos.`
+      : `Set de ${z.length === 2 ? 'dos' : 'tres'} piezas: ${lista}. Es el mismo que ves en las fotos.`;
     const puntos = una
-      ? ['Una sola pieza, lista para ponerte', 'Se ajusta al cuerpo y acompaña el movimiento', 'Pieza única: una sola unidad']
-      : z.map(x => x.charAt(0).toUpperCase() + x.slice(1)).concat(z.length < 3 ? ['Pieza única: una sola unidad'] : []);
+      ? ['Una sola pieza, lista para ponerte', 'Se ajusta al cuerpo y acompaña el movimiento', 'Listo para enviar']
+      : z.map(x => x.charAt(0).toUpperCase() + x.slice(1)).concat(z.length < 3 ? ['Listo para enviar'] : []);
     return { descripcion, puntos, talla: una ? 'Guíate por tu medida de cadera; el busto desempata. Te confirmamos la talla por WhatsApp.' : 'Guíate por tu medida de cadera para la parte de abajo y de busto para la de arriba. Te confirmamos la talla por WhatsApp.' };
   }
   const base = F.porId[p.id] || F.porCategoria[cats.find(c => F.porCategoria[c])] || null;

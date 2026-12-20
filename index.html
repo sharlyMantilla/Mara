@@ -324,7 +324,7 @@
         const inv = window.MaraInventario;
         const recent = inv ? inv.disponibles() : all.slice(-5).reverse();
         const cuenta = document.getElementById('mtCuenta');
-        if (inv && cuenta) cuenta.textContent = recent.length === 1 ? 'Queda 1 set disponible' : recent.length + ' sets disponibles hoy';
+
         if (inv && recent.length === 0) { track.innerHTML = '<p class="mt-vacio">Hoy no quedan sets disponibles. Escríbenos por WhatsApp y te avisamos apenas llegue mercancía.</p>'; return; }
         const fmt = window.priceToCOP || ((n)=>`$${n}`);
         track.innerHTML = '';
