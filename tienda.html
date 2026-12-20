@@ -12,20 +12,21 @@
   <script src="assets/products.auto.js" defer></script>
   <script src="assets/products.js" defer></script>
   <script src="assets/cart.js" defer></script>
+  <script src="assets/card-size-picker.js" defer></script>
   <script src="assets/brand-cta.js" defer></script>
   <script src="assets/favorites.js" defer></script>
   <meta name="theme-color" content="#0b0b0c" />
   <meta name="msapplication-TileColor" content="#0b0b0c" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="description" content="Explora la colección completa de Mara: sets, leggings y más." />
-  <link rel="canonical" href="https://marasporfit.netlify.app/MARA/tienda.html" />
+  <link rel="canonical" href="https://marasport.netlify.app/tienda.html" />
   <meta property="og:locale" content="es_CO" />
   <meta property="og:site_name" content="Mara" />
   <meta property="og:title" content="Tienda | Mara" />
   <meta property="og:description" content="Explora la colección completa de ropa deportiva femenina." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://marasporfit.netlify.app/MARA/tienda.html" />
-  <meta property="og:image" content="https://marasporfit.netlify.app/MARA/link_imagen.jpg" />
+  <meta property="og:url" content="https://marasport.netlify.app/tienda.html" />
+  <meta property="og:image" content="https://marasport.netlify.app/assets/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -33,7 +34,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tienda | Mara" />
   <meta name="twitter:description" content="Explora la colección completa de ropa deportiva femenina." />
-  <meta name="twitter:image" content="https://marasporfit.netlify.app/MARA/link_imagen.jpg" />
+  <meta name="twitter:image" content="https://marasport.netlify.app/assets/og-image.jpg" />
   <link rel="icon" type="image/svg+xml" href="icono.svg" />
   <style>.btn-outline{border:1px solid #e5e7eb;}</style>
 </head>
@@ -260,7 +261,7 @@
             `</button>`+
             `<span class=\"js-fav-count text-xs text-zinc-500 select-none\">0</span>`+
             `<a href="producto.html?id=${encodeURIComponent(id)}" class="inline-flex items-center justify-center rounded-lg px-4 py-2 btn-outline hover:bg-zinc-50">Ver detalle</a>`+
-            `<button data-add="${encodeURIComponent(id)}" class="inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-semibold btn-primary">`+
+            `<button type="button" data-add="${encodeURIComponent(id)}" aria-expanded="false" class="inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-semibold btn-primary">`+
               `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\" class=\"h-4 w-4\">`+
                 `<path d=\"M3 3h2l.4 2H21l-2 8H7L5 5H3z\"/>`+
                 `<circle cx=\"9\" cy=\"19\" r=\"2\"/>`+
@@ -316,6 +317,7 @@
 
       buildMenu();
       render(ALL);
+      if (window.MaraCardSizePicker) window.MaraCardSizePicker.bind(grid);
 
       grid.addEventListener('click', (e)=>{
         // Guardar estado antes de ir al detalle
@@ -324,12 +326,6 @@
           try { sessionStorage.setItem('mara:lastShop', JSON.stringify({ cat: currentCat, page: currentPage })); } catch {}
           return; // permitir navegación normal
         }
-        const btn = e.target.closest('button[data-add]');
-        if (!btn) return;
-        const id = btn.getAttribute('data-add');
-        if (!id || !window.MaraCart) return;
-        window.MaraCart.addById(id, 1);
-        const old = btn.textContent; btn.textContent = 'Agregado'; btn.disabled = true; setTimeout(()=>{ btn.textContent = old; btn.disabled = false; }, 800);
       });
 
       // Override de selección de categoría para integrar paginación
