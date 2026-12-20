@@ -14,7 +14,7 @@ collections:
   - name: catalogo
     label: Catálogo
     files:
-      - file: "data/products.json"
+      - file: "Data/products.json"
         format: json
         label: Productos
         name: products
