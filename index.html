@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mara Ropa deportiva femenina</title>
 
 <!-- FUENTES / CSS -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
-<script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="assets/site.css" />
 <link rel="stylesheet" href="assets/anim.css" />
 <script src="assets/products.auto.js" defer></script>
 <script src="assets/products.js" defer></script>
+<script src="assets/inventario.js" defer></script>
 <script src="assets/cart.js" defer></script>
+  <script src="assets/cart-reminder.js" defer></script>
 <script src="assets/brand-cta.js" defer></script>
 
 <!-- THEME -->
@@ -25,19 +24,18 @@
 <!-- SEO BASE -->
 <title>Mara — Ropa deportiva femenina</title>
 <meta name="description" content="Ropa deportiva femenina para entrenar con confianza. Descubre sets, leggings y más." />
-<link rel="canonical" href="https://marasporfit.netlify.app/" />
+<link rel="canonical" href="https://marasport.netlify.app/" />
 
 <!-- OPEN GRAPH -->
 <meta property="og:locale" content="es_CO" />
 <meta property="og:site_name" content="Mara" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://marasporfit.netlify.app/" />
+<meta property="og:url" content="https://marasport.netlify.app/" />
 <meta property="og:title" content="Mara — Ropa deportiva femenina" />
 <meta property="og:description" content="Ropa deportiva femenina para entrenar con confianza. Descubre sets, leggings y más." />
 
-<!-- Asegúrate que ESTA ruta existe y devuelve 200 OK -->
-<meta property="og:image" content="https://marasportfit.netlify.app/assets/og-image.jpg" />
-<meta property="og:image:secure_url" content="https://marasportfit.netlify.app/assets/og-image.jpg" />
+<meta property="og:image" content="https://marasport.netlify.app/assets/og-image.jpg" />
+<meta property="og:image:secure_url" content="https://marasport.netlify.app/assets/og-image.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:type" content="image/jpeg" />
@@ -47,7 +45,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Mara — Ropa deportiva femenina" />
 <meta name="twitter:description" content="Ropa deportiva femenina para entrenar con confianza. Descubre sets, leggings y más." />
-<meta name="twitter:image" content="https://marasportfit.netlify.app/assets/og-image.jpg" />
+<meta name="twitter:image" content="https://marasport.netlify.app/assets/og-image.jpg" />
 
 <!-- FAVICON -->
 <link rel="icon" type="image/svg+xml" href="icono.svg" />
@@ -73,10 +71,6 @@
     .btn-primary:hover { filter: brightness(0.95); }
     .btn-primary:active { transform: scale(0.98); }
     /* Hero responsive background */
-      .hero-bg { background-image: url('Bg_Movil.jpg'); }
-      @media (min-width: 768px) {
-        .hero-bg { background-image: url('Bg_Desktop.jpg'); }
-      }
       /* Altura del hero: móvil cubre pantalla real (dvh) tras header fijo; en desktop 100vh completo */
       .hero-min { min-height: calc(100dvh - 4rem); }
       @media (min-width: 768px) { .hero-min { min-height: 100vh; } }
@@ -100,25 +94,21 @@
 
     /* Imágenes lookbook "Inspírate con Mara" */
     #lookbook .img-ph span { display: none; }
-    #lookbook .grid > div:nth-child(1) { background-image: url('productos/ig a.webp'); background-size: cover; background-position: center; }
-    #lookbook .grid > div:nth-child(2) { background-image: url('productos/ig b.webp'); background-size: cover; background-position: center; }
+    #lookbook.fotos-on .grid > div:nth-child(1) { background-image: url('productos/ig a.webp'); background-size: cover; background-position: center; }
+    #lookbook.fotos-on .grid > div:nth-child(2) { background-image: url('productos/ig b.webp'); background-size: cover; background-position: center; }
     /* En móvil, reemplaza la segunda imagen por 'ig e' para que aparezca dentro del top-4 */
     @media (max-width: 767.98px) {
-      #lookbook .grid > div:nth-child(2) { background-image: url('productos/ig e.jpeg'); }
+      #lookbook.fotos-on .grid > div:nth-child(2) { background-image: url('productos/ig e.jpeg'); }
     }
-    #lookbook .grid > div:nth-child(3) { background-image: url('productos/ig c.jpeg'); background-size: cover; background-position: center; }
-    #lookbook .grid > div:nth-child(4) { background-image: url('productos/ig d.jpg');  background-size: cover; background-position: center; }
-    #lookbook .grid > div:nth-child(5) { background-image: url('productos/ig e.jpeg'); background-size: cover; background-position: center; }
-    #lookbook .grid > div:nth-child(6) { background-image: url('productos/ig f.jpeg'); background-size: cover; background-position: center; }
+    #lookbook.fotos-on .grid > div:nth-child(3) { background-image: url('productos/ig c.jpeg'); background-size: cover; background-position: center; }
+    #lookbook.fotos-on .grid > div:nth-child(4) { background-image: url('productos/banco/look-05-1.webp');  background-size: cover; background-position: center; }
+    #lookbook.fotos-on .grid > div:nth-child(5) { background-image: url('productos/ig e.jpeg'); background-size: cover; background-position: center; }
+    #lookbook.fotos-on .grid > div:nth-child(6) { background-image: url('productos/banco/look-21-1.webp'); background-size: cover; background-position: center; }
 
     /* Imagen BN lifestyle en sección Sobre Mara */
     #sobre .img-ph span { display: none; }
-    #sobre .img-ph {
-      background-image: url('productos/life style.jpg');
-      background-size: cover;
-      background-position: center;
-      transform: scaleX(-1);
-    }
+    #sobre .img-ph { background-size: cover; background-position: center; transform: scaleX(-1); }
+    #sobre.fotos-on .img-ph { background-image: url('productos/life style.jpg'); }
 
     /* Footer con alto contraste */
     #contacto {
@@ -131,9 +121,24 @@
 
     /* Overrides para colección destacada dinámica */
     #tienda .grid > article { display: block !important; }
+    /* Atajos de categoría de la portada: solo texto, sin fotos que carguen al abrir */
+    .atajos-cat{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+    @media (min-width:768px){ .atajos-cat{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
+    .atajo-cat{ display:flex; flex-direction:column; gap:.15rem; border:1px solid #e4e4e7; border-radius:1rem; padding:.9rem 1rem; background:#fafafa; color:#18181b; transition:border-color .15s, background .15s; }
+    .atajo-cat:hover, .atajo-cat:focus-visible{ border-color:var(--brand-primary); background:#fff; }
+    .atajo-cat-t{ font-weight:600; }
+    .atajo-cat-t::after{ content:" →"; color:var(--brand-primary); }
+    .atajo-cat-s{ font-size:.8rem; color:#52525b; }
   </style>
+  <link rel="stylesheet" href="assets/tailwind.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Allura&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/mara-tema.css" />
+  <script src="assets/procedencia.js"></script>
 </head>
-<body class="bg-[var(--brand-bg)] text-[var(--brand-text)] overflow-x-hidden">
+<body class="mt-con-cinta bg-[var(--brand-bg)] text-[var(--brand-text)] overflow-x-hidden">
+  <div class="mt-cinta" aria-label="Condiciones de compra"><div class="mt-cinta-pista"><span>Envíos a toda Colombia</span><span>Pagas al recibir en destinos habilitados</span><span>También Nequi y Bre-B</span><span>Sets completos listos para enviar</span><span>Pide por WhatsApp al 317 765 3770</span><span aria-hidden="true">Envíos a toda Colombia</span><span aria-hidden="true">Pagas al recibir en destinos habilitados</span><span aria-hidden="true">También Nequi y Bre-B</span><span aria-hidden="true">Sets completos listos para enviar</span><span aria-hidden="true">Pide por WhatsApp al 317 765 3770</span></div></div>
 
   <!-- Header -->
   <header class="fixed top-0 inset-x-0 z-40 bg-black/50 backdrop-blur border-b border-white/10">
@@ -176,44 +181,50 @@
 
   <!-- espacio eliminado para que el hero ocupe toda la altura tras el header -->
 
-  <!-- Hero -->
-  <section id="hero" class="relative">
-    <div class="w-full hero-min bg-cover hero-bg" style="background-position:center;"></div>
-    <div class="absolute inset-0 flex items-start md:items-center pt-28 md:pt-0">
-      <div class="w-full max-w-7xl mx-auto px-6">
-        <div class="w-7/12 sm:w-6/12 ml-auto text-right pr-2 sm:pr-4 md:text-left md:w-5/12 md:pr-24 lg:pr-32 md:translate-x-[150px] md:translate-y-[120px]">
-          <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-zinc-900 leading-tight">
-  <!-- Escritorio: salto después de "estilo" -->
-  <span class="hidden md:inline">
-    Tu estilo<br>es tu elección
-  </span>
-  <!-- Móvil: salto después de "es" -->
-  <span class="block md:hidden">
-    Tu estilo es<br>tu elección
-  </span>
-</h1>
-          <a href="#tienda" class="mt-6 inline-flex items-center justify-center rounded-xl px-6 py-3 font-semibold btn-primary">Ver colección</a>
+  <!-- Portada -->
+  <section id="hero" class="mt-hero">
+    <div class="mt-wrap mt-hero-rejilla">
+      <div>
+        <span class="mt-ojo">Ropa deportiva femenina · Desde Bucaramanga</span>
+        <h1>Tu set completo,<br><em class="mt-acento">listo</em> para entrenar.</h1>
+        <p class="mt-hero-sub">Sets deportivos completos, listos para ponerte y salir a entrenar. Ya vienen combinados: eliges el tuyo, lo pides por WhatsApp y te llega a cualquier ciudad de Colombia.</p>
+        <div class="mt-hero-acciones">
+          <a href="#tienda" class="mt-btn">Ver los sets disponibles</a>
+          <a href="https://wa.me/573177653770?text=Hola%20Mara%2C%20quiero%20que%20me%20ayudes%20a%20elegir%20un%20set.%20(web%3A%20portada)" target="_blank" rel="noopener noreferrer" class="mt-btn mt-btn--linea">¿Te ayudo a elegir?</a>
         </div>
+        <p class="mt-hero-nota"><span class="mt-nota-fuerte">Sets listos para enviar</span> · Envío a toda Colombia · Pagas al recibir en destinos habilitados</p>
+      </div>
+      <div class="mt-collage" aria-hidden="true">
+        <img class="mt-foto mt-foto--a" src="productos/banco/look-15-1.webp" alt="" width="600" height="800" fetchpriority="high" decoding="async" />
+        <img class="mt-foto mt-foto--b" src="productos/banco/look-11-1.webp" alt="" width="450" height="600" loading="lazy" decoding="async" />
+        <img class="mt-foto mt-foto--c" src="productos/banco/look-21-1.webp" alt="" width="450" height="600" loading="lazy" decoding="async" />
+        <span class="mt-sello"><span>sets<b>nuevos</b></span></span>
       </div>
     </div>
   </section>
 
-  <!-- Cinta animada -->
-  <section class="ticker">
-    <div class="track">
-      <div class="item"><span class="dot"></span><span>Mara</span><span>•</span><span>Ropa deportiva femenina</span><span>•</span><span>Sets</span><span>•</span><span>Leggings</span></div>
-      <div class="item"><span class="dot"></span><span>Entrena con confianza</span><span>•</span><span>Calidad</span><span>•</span><span>Estilo</span><span>•</span><span>Comodidad</span></div>
-      <div class="item"><span class="dot"></span><span>Mara</span><span>•</span><span>Ropa deportiva femenina</span><span>•</span><span>Sets</span><span>•</span><span>Leggings</span></div>
-      <div class="item"><span class="dot"></span><span>Entrena con confianza</span><span>•</span><span>Calidad</span><span>•</span><span>Estilo</span><span>•</span><span>Comodidad</span></div>
-      <div class="item"><span class="dot"></span><span>Mara</span><span>•</span><span>Ropa deportiva femenina</span><span>•</span><span>Sets</span><span>•</span><span>Leggings</span></div>
-      <div class="item"><span class="dot"></span><span>Entrena con confianza</span><span>•</span><span>Calidad</span><span>•</span><span>Estilo</span><span>•</span><span>Comodidad</span></div>
+  <!-- Condiciones de compra, siempre a la vista -->
+  <section class="mt-franja" aria-label="Cómo compras en Mara">
+    <div class="mt-wrap">
+      <ul>
+        <li><span class="mt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7.5" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/></svg></span><span><strong>Envío a toda Colombia</strong><small>Te confirmamos el valor antes de despachar.</small></span></li>
+        <li><span class="mt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9.5 20v-6h5v6"/></svg></span><span><strong>Pagas al recibir</strong><small>Contraentrega en destinos habilitados.</small></span></li>
+        <li><span class="mt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg></span><span><strong>Nequi o Bre-B</strong><small>Si prefieres pagar antes del envío.</small></span></li>
+        <li><span class="mt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg></span><span><strong>Cambios acompañados</strong><small>Si la talla no te queda, lo resolvemos contigo.</small></span></li>
+      </ul>
     </div>
   </section>
 
   <!-- Colección destacada -->
   <section id="tienda" class="bg-white text-zinc-900">
     <div class="max-w-7xl mx-auto px-6 py-16">
-      <h2 class="text-2xl md:text-3xl font-bold mb-8">Colección Destacada</h2>
+      <div class="mt-cabeza">
+        <div>
+          <span class="mt-ojo">En inventario</span>
+          <h2>Disponibles <em class="mt-acento">hoy</em></h2>
+        </div>
+        <p>Estos sets están listos para enviar hoy. Toca el que te guste para ver sus fotos y pedirlo por WhatsApp.</p>
+      </div>
       <div class="relative mb-8">
         <button id="tiPrevFloat" aria-label="Anterior" class="hidden md:flex items-center justify-center absolute left-0 top-1/2 -translate-y-1/2 z-10 rounded-full p-2 bg-white/80 shadow ring-1 ring-zinc-200 text-zinc-700 hover:bg-white">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
@@ -223,13 +234,37 @@
         </button>
         <div class="ti-carousel-track flex gap-6 overflow-x-auto md:overflow-x-hidden snap-x snap-mandatory scroll-smooth" id="tiTrack" aria-label="Productos destacados"></div>
       </div>
+      <nav id="atajosCat" aria-label="Comprar por categoría" class="mb-8">
+        <h3 class="font-semibold mb-3">Explora por categoría</h3>
+        <div class="atajos-cat">
+          <a class="atajo-cat" href="tienda.html?cat=sets"><span class="atajo-cat-t">Sets</span><span class="atajo-cat-s">Ver prendas</span></a>
+          <a class="atajo-cat" href="tienda.html?cat=licras+largas"><span class="atajo-cat-t">Licras largas</span><span class="atajo-cat-s">Ver prendas</span></a>
+          <a class="atajo-cat" href="tienda.html?cat=licras+cortas"><span class="atajo-cat-t">Licras cortas</span><span class="atajo-cat-s">Ver prendas</span></a>
+          <a class="atajo-cat" href="tienda.html?cat=camisetas+oversize"><span class="atajo-cat-t">Camisetas oversize</span><span class="atajo-cat-s">Ver prendas</span></a>
+        </div>
+      </nav>
+      <script>
+        // Cuenta real de prendas por categoría, tomada del catálogo cuando ya cargó.
+        window.addEventListener('DOMContentLoaded', function(){
+          try {
+            const lista = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
+            document.querySelectorAll('#atajosCat a.atajo-cat').forEach(function(a){
+              const cat = new URL(a.href).searchParams.get('cat');
+              const n = lista.filter(function(p){ return (p.cats || []).some(function(c){ return String(c).toLowerCase() === cat; }); }).length;
+              const inv = window.MaraInventario;
+              const hay = inv ? lista.filter(function(p){ return (p.cats || []).some(function(c){ return String(c).toLowerCase() === cat; }) && inv.disponible(p); }).length : n;
+              if (n > 0) a.querySelector('.atajo-cat-s').textContent = !inv ? n + (n === 1 ? ' prenda' : ' prendas') : (hay > 0 ? 'Disponibles hoy' : 'Próximamente');
+            });
+          } catch (e) {}
+        });
+      </script>
       <div class="grid gap-6 md:grid-cols-3">
         <article class="rounded-2xl overflow-hidden border border-zinc-200 bg-white shadow-sm card-hover" data-id="set-oversize">
           <div class="aspect-[4/3] img-ph"><span class="text-zinc-600">imagen aquí</span></div>
           <div class="p-4 space-y-2">
             <h3 class="font-semibold">Set Oversize + Push Up + Medias</h3>
             <p class="text-zinc-600">$90.000</p>
-            <a href="producto.html?id=set-oversize" class="inline-flex items-center justify-center rounded-lg px-4 py-2 border border-zinc-200 hover:bg-zinc-50">Ver detalle</a>
+            <a href="p/set-oversize.html" class="inline-flex items-center justify-center rounded-lg px-4 py-2 border border-zinc-200 hover:bg-zinc-50">Ver detalle</a>
           </div>
         </article>
         <article class="rounded-2xl overflow-hidden border border-zinc-200 bg-white shadow-sm card-hover" data-id="set-short-top">
@@ -237,15 +272,15 @@
           <div class="p-4 space-y-2">
             <h3 class="font-semibold">Set Short + Top</h3>
             <p class="text-zinc-600">$60.000</p>
-            <a href="producto.html?id=set-short-top" class="inline-flex items-center justify-center rounded-lg px-4 py-2 border border-zinc-200 hover:bg-zinc-50">Ver detalle</a>
+            <a href="p/set-short-top.html" class="inline-flex items-center justify-center rounded-lg px-4 py-2 border border-zinc-200 hover:bg-zinc-50">Ver detalle</a>
           </div>
         </article>
-        <article class="rounded-2xl overflow-hidden border border-zinc-200 bg-white shadow-sm card-hover" style="display:none" data-id="leggings-largos">
+        <article class="rounded-2xl overflow-hidden border border-zinc-200 bg-white shadow-sm card-hover" style="display:none">
           <div class="aspect-[4/3] img-ph"><span class="text-zinc-600">imagen aquí</span></div>
           <div class="p-4 space-y-2">
             <h3 class="font-semibold">Leggings Largos</h3>
             <p class="text-zinc-600">$60.000</p>
-            <a href="producto.html?id=leggings-largos" class="inline-flex items-center justify-center rounded-lg px-4 py-2 border border-zinc-200 hover:bg-zinc-50">Ver detalle</a>
+            <a href="tienda.html" class="inline-flex items-center justify-center rounded-lg px-4 py-2 border border-zinc-200 hover:bg-zinc-50">Ver detalle</a>
           </div>
         </article>
       </div>
@@ -253,13 +288,44 @@
   </section>
   <script>
     // Rellenar dinámicamente "Colección Destacada" con los 3 productos más recientes
+    // Carga diferida de la portada: nada que esté fuera de la primera pantalla se pide hasta acercarse.
+    window.MaraFotos = (function(){
+      // 120 px hacia abajo (la primera tarjeta del carrusel queda a unos 206 px del borde al abrir y no debe pedirse) y 300 px hacia los lados
+      const MARGEN = '120px 300px';
+      // Ejecuta fn una sola vez cuando el elemento está por entrar en pantalla (o de inmediato sin IntersectionObserver).
+      function alAcercarse(el, fn){
+        if (!el) return;
+        if (!('IntersectionObserver' in window)) { fn(el); return; }
+        const obs = new IntersectionObserver((entradas)=>{
+          if (entradas.some(e => e.isIntersecting)) { obs.disconnect(); fn(el); }
+        }, { rootMargin: MARGEN });
+        obs.observe(el);
+      }
+      function cargar(div){
+        const u = div && div.dataset.bg;
+        if (!u) return;
+        div.style.background = "url('" + decodeURI(u) + "') center/cover";
+        delete div.dataset.bg;
+      }
+      function tarjetas(cont){ if (cont) cont.querySelectorAll('[data-bg]').forEach(d => alAcercarse(d, cargar)); }
+      // Secciones cuyas fotos de fondo están en el CSS: se activan con la clase fotos-on.
+      function secciones(){ ['lookbook','sobre'].forEach(id => alAcercarse(document.getElementById(id), el => el.classList.add('fotos-on'))); }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', secciones); else secciones();
+      return { alAcercarse, cargar, tarjetas };
+    })();
+
     window.addEventListener('DOMContentLoaded', function(){
       try{
         const all = Array.isArray(window.PRODUCTS) ? window.PRODUCTS.slice() : [];
         const track = document.getElementById('tiTrack');
         if (!track || all.length === 0) return;
         // Tomar los 3 últimos (más recientes) y mostrar el más nuevo primero
-        const recent = all.slice(-5).reverse();
+        // Con inventario (assets/inventario.js) se muestran los sets que sí hay; sin él, las prendas más recientes.
+        const inv = window.MaraInventario;
+        const recent = inv ? inv.disponibles() : all.slice(-5).reverse();
+        const cuenta = document.getElementById('mtCuenta');
+
+        if (inv && recent.length === 0) { track.innerHTML = '<p class="mt-vacio">Hoy no quedan sets disponibles. Escríbenos por WhatsApp y te avisamos apenas llegue mercancía.</p>'; return; }
         const fmt = window.priceToCOP || ((n)=>`$${n}`);
         track.innerHTML = '';
         recent.forEach(p => {
@@ -271,18 +337,22 @@
           const art = document.createElement('article');
           art.className = 'ti-card rounded-2xl overflow-hidden border border-zinc-200 bg-white shadow-sm card-hover shrink-0 w-[80%] sm:w-[55%] md:w-[33%] lg:w-[25%] max-w-[360px]';
           art.setAttribute('data-id', id);
+          const href = `p/${encodeURIComponent(id)}.html`;
           art.innerHTML = [
-            `<a href="producto.html?id=${encodeURIComponent(id)}" class="block">`+
-            `<div class="aspect-[4/3] img-ph" style="background:url('${img}') center/cover"></div>`+
+            `<a href="${href}" class="block">`+
+            `<div class="aspect-[4/3] img-ph" data-bg="${encodeURI(img)}"></div>`+
+            (inv ? `<span class="mt-etq mt-etq--unica mt-etq-flota">${inv.etiqueta(p)}</span>` : '')+
             `</a>`,
             `<div class="p-4 space-y-2">`,
             `<h3 class="font-semibold">${name}</h3>`,
             `<p class="text-zinc-600">${price}</p>`,
-            `<a href="producto.html?id=${encodeURIComponent(id)}" class="inline-flex items-center justify-center rounded-lg px-4 py-2 border border-zinc-200 hover:bg-zinc-50">Ver detalle</a>`,
+            `<a href="${href}" class="inline-flex items-center justify-center rounded-lg px-4 py-2 border border-zinc-200 hover:bg-zinc-50">Ver detalle</a>`,
             `</div>`
           ].join('');
           track.appendChild(art);
         });
+        // Las fotos del carrusel se piden cuando la tarjeta está por entrar en pantalla
+        window.MaraFotos && window.MaraFotos.tarjetas(track);
         // Controles del carrusel (superior y flotantes laterales)
         const prevBtns = [document.getElementById('tiPrev'), document.getElementById('tiPrevFloat')].filter(Boolean);
         const nextBtns = [document.getElementById('tiNext'), document.getElementById('tiNextFloat')].filter(Boolean);
@@ -302,6 +372,52 @@
       }catch{}
     });
   </script>
+
+  <!-- Palabras de marca -->
+  <div class="mt-palabras" aria-hidden="true">
+    <div class="mt-palabras-pista">
+      <span>Listos para enviar</span><b>✦</b><i>hecha para moverte</i><b>✦</b><span>Sets completos</span><b>✦</b><i>si te gusta, es tuyo</i><b>✦</b>
+      <span>Listos para enviar</span><b>✦</b><i>hecha para moverte</i><b>✦</b><span>Sets completos</span><b>✦</b><i>si te gusta, es tuyo</i><b>✦</b>
+    </div>
+  </div>
+
+  <!-- Cómo comprar -->
+  <section id="como-comprar" class="mt-seccion">
+    <div class="mt-wrap">
+      <div class="mt-cabeza">
+        <div>
+          <span class="mt-ojo">Así de fácil</span>
+          <h2>Tu pedido en <em class="mt-acento">tres pasos</em></h2>
+        </div>
+        <p>Sin registros ni contraseñas. Eliges en la página y cerramos el pedido contigo por WhatsApp.</p>
+      </div>
+      <div class="mt-pasos">
+        <div class="mt-paso"><h3>Elige tu set</h3><p>Mira las fotos, revisa la guía de tallas y agrégalo.</p></div>
+        <div class="mt-paso"><h3>Envíanos el pedido</h3><p>El mensaje de WhatsApp sale listo, con la prenda, la talla, el total y tus datos de entrega.</p></div>
+        <div class="mt-paso"><h3>Recibe y paga</h3><p>Pagas al recibir en destinos habilitados, o por Nequi o Bre-B si lo prefieres. Te confirmamos todo antes de despachar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lo que viene -->
+  <section id="proximamente" class="mt-seccion" style="padding-top:0">
+    <div class="mt-wrap">
+      <div class="mt-oscuro">
+        <div class="mt-cabeza">
+          <div>
+            <span class="mt-ojo">Próximamente</span>
+            <h2>Lo que viene <em class="mt-acento">en camino</em></h2>
+          </div>
+          <p>Estas prendas todavía no están en inventario. Dinos cuál te interesa y te escribimos apenas llegue.</p>
+        </div>
+        <div class="mt-pronto">
+          <div class="mt-pronto-tarjeta"><h3>Licras largas</h3><p>Pretina alta y colores para combinar con tu set.</p><a class="mt-btn mt-btn--durazno mt-btn--chico" target="_blank" rel="noopener noreferrer" href="https://wa.me/573177653770?text=Hola%20Mara%2C%20me%20interesan%20las%20licras%20largas.%20Av%C3%ADsame%20cuando%20lleguen.%20(web%3A%20avisame)">Avísame</a><a class="mt-enlace" href="tienda.html?cat=licras+largas">Ver modelos</a></div>
+          <div class="mt-pronto-tarjeta"><h3>Licras cortas</h3><p>Para entrenar con libertad en clima cálido.</p><a class="mt-btn mt-btn--durazno mt-btn--chico" target="_blank" rel="noopener noreferrer" href="https://wa.me/573177653770?text=Hola%20Mara%2C%20me%20interesan%20las%20licras%20cortas.%20Av%C3%ADsame%20cuando%20lleguen.%20(web%3A%20avisame)">Avísame</a><a class="mt-enlace" href="tienda.html?cat=licras+cortas">Ver modelos</a></div>
+          <div class="mt-pronto-tarjeta"><h3>Camisetas oversize</h3><p>Holgadas y ligeras, para el gym y para el día a día.</p><a class="mt-btn mt-btn--durazno mt-btn--chico" target="_blank" rel="noopener noreferrer" href="https://wa.me/573177653770?text=Hola%20Mara%2C%20me%20interesan%20las%20camisetas%20oversize.%20Av%C3%ADsame%20cuando%20lleguen.%20(web%3A%20avisame)">Avísame</a><a class="mt-enlace" href="tienda.html?cat=camisetas+oversize">Ver modelos</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Transición de 3 imágenes en "Sobre Mara" -->
   <script>
@@ -324,8 +440,11 @@
           overlay.style.opacity = '1';
           setTimeout(()=>{ box.style.background = `url('${nextUrl}') center/cover`; overlay.remove(); }, 480);
         }
-        box.style.background = `url('${pics[0]}') center/cover`;
-        setInterval(()=>{ idx = (idx+1) % pics.length; fadeTo(pics[idx]); }, 3000);
+        const arrancar = ()=>{
+          box.style.background = `url('${pics[0]}') center/cover`;
+          setInterval(()=>{ idx = (idx+1) % pics.length; fadeTo(pics[idx]); }, 3000);
+        };
+        if (window.MaraFotos) window.MaraFotos.alAcercarse(document.getElementById('sobre'), arrancar); else arrancar();
       }catch{}
     });
   </script>
@@ -334,7 +453,8 @@
   <section id="sobre" class="bg-white text-zinc-900">
     <div class="max-w-7xl mx-auto px-6 py-16 grid gap-8 md:grid-cols-2 md:items-center">
       <div class="space-y-4 slide-in-left">
-        <h2 class="text-2xl md:text-3xl font-bold">Más que ropa, una forma de expresarte.</h2>
+        <span class="mt-ojo">Sobre Mara</span>
+        <h2 class="text-2xl md:text-3xl font-bold mt-h2">Más que ropa, una forma de <em class="mt-acento">expresarte</em>.</h2>
         <blockquote class="text-zinc-600">“Mara es el reflejo de mujeres que combinan fuerza y feminidad en cada paso. eligen prendas activas,  listas para superar retos dentro y fuera del gimnasio. Apostamos por la calidad, porque creemos que vestirse también es una manera de mostrar quién eres y hacia dónde vas.”</blockquote>
       </div>
       <div class="aspect-[4/3] img-ph rounded-2xl border border-zinc-200 bg-zinc-50 slide-in-right">
@@ -346,7 +466,7 @@
   <!-- Lookbook -->
   <section id="lookbook" class="bg-white text-zinc-900">
     <div class="max-w-7xl mx-auto px-6 py-16">
-      <h2 class="text-2xl md:text-3xl font-bold mb-8">Inspírate con Mara</h2>
+      <div class="mt-cabeza"><div><span class="mt-ojo">@marasporfit_</span><h2>Inspírate <em class="mt-acento">con Mara</em></h2></div><p>Ideas para combinar tu set dentro y fuera del gimnasio.</p></div>
       <div class="grid gap-4 grid-cols-2 md:grid-cols-3">
         <div class="aspect-[4/5] img-ph rounded-xl"><span class="text-zinc-600">foto</span></div>
         <div class="aspect-[4/5] img-ph rounded-xl"><span class="text-zinc-600">foto</span></div>
@@ -362,10 +482,10 @@
   </section>
 
   <!-- CTA -->
-  <section class="py-16" style="background: color-mix(in oklab, var(--brand-primary) 20%, black)">
-    <div class="max-w-7xl mx-auto px-6 text-center space-y-5">
-      <p class="text-2xl md:text-3xl font-extrabold text-white">Vístete de confianza. Entrena con Mara.</p>
-      <a href="tienda.html" class="inline-flex items-center justify-center rounded-xl px-6 py-3 font-semibold bg-black/30 text-white ring-1 ring-white/10 hover:bg-black/40">Ir a la tienda</a>
+  <section class="mt-cierre">
+    <div class="mt-wrap">
+      <p class="mt-cierre-t">Vístete de confianza. <em class="mt-acento">Entrena con Mara.</em></p>
+      <a href="tienda.html" class="mt-btn">Ir a la tienda</a>
     </div>
   </section>
 
@@ -389,8 +509,8 @@
       </nav>
       <div class="space-y-3">
         <h4 class="text-sm font-semibold">Contacto</h4>
-        <ul class="space-y-2 textwa.me/573155964247-sm text-[var(--brand-muted)]">
-          <li>WhatsApp: <a href="https://wa.me/573155964247?text=Hola%20Dariela,%20quiero%20hacer%20un%20pedido" class="hover:text-white">315 596 4247</a></li>
+        <ul class="space-y-2 text-sm text-[var(--brand-muted)]">
+          <li>WhatsApp: <a href="https://wa.me/573177653770?text=Hola%20Mara,%20quiero%20hacer%20un%20pedido%20(web%3A%20pie)" class="hover:text-white">317 765 3770</a></li>
           <li>Instagram: <a href="https://instagram.com/marasporfit_" target="_blank" rel="noopener" class="hover:text-white">@marasporfit_</a></li>
         </ul>
       </div>
@@ -417,37 +537,41 @@
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.classList.contains('hidden')) closeMenu(); });
 
       // Hacer tarjetas de Colección Destacada clicables (imagen, contenido y Enter)
-      try {
-        const cards = document.querySelectorAll('#tienda .ti-carousel-track > article');
-        cards.forEach(card => {
-          const id = card.getAttribute('data-id');
-          const href = id ? `producto.html?id=${id}` : 'producto.html';
-          card.classList.add('click-card');
-          const img = card.querySelector('.img-ph');
-          if (img) {
-            img.style.cursor = 'pointer';
-            img.addEventListener('click', () => { window.location.href = href; });
-          }
-          card.setAttribute('role','link');
-          card.setAttribute('tabindex','0');
-          card.addEventListener('click', (ev) => {
-            if (ev.target.closest('a')) return; // no interferir con links internos
-            window.location.href = href;
+      window.addEventListener('DOMContentLoaded', function(){
+        try {
+          const cards = document.querySelectorAll('#tienda .ti-carousel-track > article');
+          cards.forEach(card => {
+            const id = card.getAttribute('data-id');
+            const href = id ? `p/${encodeURIComponent(id)}.html` : 'tienda.html';
+            card.classList.add('click-card');
+            const img = card.querySelector('.img-ph');
+            if (img) {
+              img.style.cursor = 'pointer';
+              img.addEventListener('click', (ev) => { if (!ev.target.closest('a')) window.location.href = href; });
+            }
+            card.setAttribute('role','link');
+            card.setAttribute('tabindex','0');
+            card.addEventListener('click', (ev) => {
+              if (ev.target.closest('a')) return; // no interferir con links internos
+              window.location.href = href;
+            });
+            card.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') window.location.href = href; });
           });
-          card.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') window.location.href = href; });
-        });
-      } catch {}
+        } catch {}
+      });
     })();
 
     // Lightbox: amplía imágenes del lookbook con navegación
     window.addEventListener('load', function(){
       const tiles = document.querySelectorAll('#lookbook .grid > div');
       if (!tiles.length) return;
-      const urls = Array.from(tiles).map(el => {
+      // Las fotos llegan al acercarse a la sección: las direcciones se leen al abrir, no al cargar la página.
+      let urls = [];
+      const leerUrls = () => { urls = Array.from(tiles).map(el => {
         const bg = getComputedStyle(el).backgroundImage || '';
         const m = bg.match(/url\(["']?(.*?)["']?\)/);
         return m ? m[1] : null;
-      }).filter(Boolean);
+      }).filter(Boolean); };
       const lb = document.getElementById('lightbox');
       const img = document.getElementById('lbImg');
       const prev = document.getElementById('lbPrev');
@@ -455,7 +579,7 @@
       const close = document.getElementById('lbClose');
       if (!lb || !img || !prev || !next || !close) return;
       let index = 0;
-      function open(i){ index = i; update(); lb.classList.remove('hidden'); lb.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open'); close.focus(); }
+      function open(i){ leerUrls(); index = i; update(); lb.classList.remove('hidden'); lb.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open'); close.focus(); }
       function closeLb(){ lb.classList.add('hidden'); lb.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-open'); }
       function update(){ if (!urls.length) return; if (index<0) index=0; if (index>urls.length-1) index=urls.length-1; img && (img.src = urls[index]); }
       tiles.forEach((t,i)=>{ t.style.cursor='zoom-in'; t.addEventListener('click',()=>open(i)); });
@@ -506,8 +630,8 @@
           const p = byId.get(id);
           const imgDiv = card.querySelector('.img-ph');
           if (!p || !imgDiv || !Array.isArray(p.images) || p.images.length === 0) return;
-          // Inicial: primera imagen del catálogo
-          imgDiv.style.background = `url('${p.images[0]}') center/cover`;
+          // La primera foto la pone la carga diferida (MaraFotos) cuando la tarjeta se acerca a la pantalla
+          if (!window.MaraFotos) imgDiv.style.background = `url('${p.images[0]}') center/cover`;
           if (p.images.length < 2) return;
           let idx = 0, to = null;
           const base = p.images[0];
@@ -521,8 +645,8 @@
             setTimeout(()=>{ imgDiv.style.background = `url('${nextUrl}') center/cover`; overlay.remove(); }, 280);
           }
           function step(){ idx = (idx+1) % p.images.length; fadeTo(p.images[idx]); }
-          function start(){ if (to) return; to = setInterval(step, 1100); }
-          function stop(){ if (to) { clearInterval(to); to = null; } imgDiv.style.background = `url('${base}') center/cover`; idx = 0; }
+          function start(){ if (to) return; window.MaraFotos && window.MaraFotos.cargar(imgDiv); to = setInterval(step, 1100); }
+          function stop(){ if (!to && imgDiv.dataset.bg) return; if (to) { clearInterval(to); to = null; } imgDiv.style.background = `url('${base}') center/cover`; idx = 0; }
           card.addEventListener('mouseenter', start);
           card.addEventListener('mouseleave', stop);
           card.addEventListener('focusin', start);
@@ -535,16 +659,6 @@
   <!-- Header dinámico + WhatsApp flotante -->
   <script src="assets/header-scroll.js" defer></script>
   <script src="assets/whatsapp.js" defer></script>
-
-  <!-- Actualiza título y aria-label de la sección de destacados a "Nueva Colección" -->
-  <script>
-    (function(){
-      const h2 = document.querySelector('#tienda h2');
-      if (h2) h2.textContent = 'Nueva Colección';
-      const track = document.getElementById('tiTrack');
-      if (track) track.setAttribute('aria-label','Nueva colección');
-    })();
-  </script>
 
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   <script>

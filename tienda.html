@@ -6,26 +6,27 @@
   <title>Tienda | Mara</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/products.auto.js" defer></script>
   <script src="assets/products.js" defer></script>
+<script src="assets/inventario.js" defer></script>
   <script src="assets/cart.js" defer></script>
+  <script src="assets/cart-reminder.js" defer></script>
+  <script src="assets/card-size-picker.js" defer></script>
   <script src="assets/brand-cta.js" defer></script>
   <script src="assets/favorites.js" defer></script>
   <meta name="theme-color" content="#0b0b0c" />
   <meta name="msapplication-TileColor" content="#0b0b0c" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="description" content="Explora la colección completa de Mara: sets, leggings y más." />
-  <link rel="canonical" href="https://marasporfit.netlify.app/MARA/tienda.html" />
+  <link rel="canonical" href="https://marasport.netlify.app/tienda.html" />
   <meta property="og:locale" content="es_CO" />
   <meta property="og:site_name" content="Mara" />
   <meta property="og:title" content="Tienda | Mara" />
   <meta property="og:description" content="Explora la colección completa de ropa deportiva femenina." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://marasporfit.netlify.app/MARA/tienda.html" />
-  <meta property="og:image" content="https://marasporfit.netlify.app/MARA/link_imagen.jpg" />
+  <meta property="og:url" content="https://marasport.netlify.app/tienda.html" />
+  <meta property="og:image" content="https://marasport.netlify.app/assets/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -33,11 +34,27 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Tienda | Mara" />
   <meta name="twitter:description" content="Explora la colección completa de ropa deportiva femenina." />
-  <meta name="twitter:image" content="https://marasporfit.netlify.app/MARA/link_imagen.jpg" />
+  <meta name="twitter:image" content="https://marasport.netlify.app/assets/og-image.jpg" />
   <link rel="icon" type="image/svg+xml" href="icono.svg" />
-  <style>.btn-outline{border:1px solid #e5e7eb;}</style>
+  <style>.btn-outline{border:1px solid #e5e7eb;}  /* Buscador y botones de categoría de la tienda */
+    .chip-cat{ border:1px solid #e4e4e7; border-radius:9999px; padding:.4rem .9rem; font-size:.875rem; background:#fff; color:#3f3f46; white-space:nowrap; }
+    .chip-cat:hover{ background:#fafafa; }
+    .chip-cat[aria-pressed="true"]{ background:#111; border-color:#111; color:#fff; font-weight:600; }
+    .orden-sel{ border:1px solid #e4e4e7; border-radius:.5rem; padding:.5rem .6rem; font-size:.875rem; background:#fff; color:#3f3f46; max-width:100%; }
+    .chips-cat{ display:flex; gap:.5rem; overflow-x:auto; padding-bottom:.25rem; scrollbar-width:none; }
+    .chips-cat::-webkit-scrollbar{ display:none; }
+    .sin-resultados{ border:1px dashed #d4d4d8; border-radius:1rem; padding:2rem 1rem; text-align:center; color:#52525b; }
+    .sin-resultados button{ margin-top:.9rem; border-radius:.75rem; padding:.55rem 1.1rem; font-weight:600; }
+  </style>
+  <link rel="stylesheet" href="assets/tailwind.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Allura&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/mara-tema.css" />
+  <script src="assets/procedencia.js"></script>
 </head>
-<body class="bg-[var(--brand-bg)] text-[var(--brand-text)] overflow-x-hidden">
+<body class="mt-con-cinta bg-[var(--brand-bg)] text-[var(--brand-text)] overflow-x-hidden">
+  <div class="mt-cinta" aria-label="Condiciones de compra"><div class="mt-cinta-pista"><span>Envíos a toda Colombia</span><span>Pagas al recibir en destinos habilitados</span><span>También Nequi y Bre-B</span><span>Sets completos listos para enviar</span><span>Pide por WhatsApp al 317 765 3770</span><span aria-hidden="true">Envíos a toda Colombia</span><span aria-hidden="true">Pagas al recibir en destinos habilitados</span><span aria-hidden="true">También Nequi y Bre-B</span><span aria-hidden="true">Sets completos listos para enviar</span><span aria-hidden="true">Pide por WhatsApp al 317 765 3770</span></div></div>
   <header class="fixed top-0 inset-x-0 z-40 bg-black/50 backdrop-blur border-b border-white/10">
     <div class="max-w-7xl mx-auto h-16 px-6 flex items-center justify-between">
       <a href="index.html" class="inline-flex items-center gap-3 font-extrabold tracking-tight">
@@ -72,21 +89,46 @@
   <main class="pt-20">
     <section class="bg-white text-zinc-900">
       <div class="max-w-7xl mx-auto px-6 py-10">
-        <h1 class="text-2xl md:text-3xl font-bold">Tienda</h1>
-        <p class="text-zinc-600 mt-2">Explora la colección completa.</p>
+        <span class="mt-ojo">Tienda</span>
+        <h1 class="text-2xl md:text-3xl font-bold">Elige tu <em class="mt-acento">set</em></h1>
+        <p class="text-zinc-600 mt-2 mt-intro">Los que dicen <strong>Disponible</strong> están listos para enviar. Lo demás llega pronto; toca <strong>Avísame</strong> y te escribimos.</p>
       </div>
     </section>
     <section class="bg-white text-zinc-900">
       <div class="max-w-7xl mx-auto px-6 pb-16">
-        <div class="mb-4 flex items-center justify-between">
-          <div></div>
-          <div class="relative">
+        <div class="mb-4 space-y-3">
+          <div>
+            <label for="buscar" class="sr-only">Buscar prenda o color</label>
+            <input id="buscar" type="search" inputmode="search" autocomplete="off" placeholder="Busca por prenda o color: set arequipe, licra fucsia…" class="w-full h-10 rounded-lg border border-zinc-200 bg-white px-3 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-300" />
+          </div>
+          <div id="chips" class="chips-cat" role="group" aria-label="Categorías"></div>
+        </div>
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div id="favoritesFilterContainer">
+            <button id="showFavorites" type="button" aria-pressed="false" aria-controls="grid" class="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50">
+              <span aria-hidden="true">♡</span><span>Mis favoritas</span>
+            </button>
+          </div>
+          <div>
+            <label for="ordenar" class="sr-only">Ordenar prendas</label>
+            <select id="ordenar" class="orden-sel">
+              <option value="">Ordenar: Destacadas</option>
+              <option value="precio-asc">Menor precio</option>
+              <option value="precio-desc">Mayor precio</option>
+            </select>
+          </div>
+          <div class="relative ml-auto">
             <button id="catBtn" class="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50">
               Categorías
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4"><path d="M6 9l6 6 6-6"/></svg>
             </button>
             <div id="catMenu" class="absolute right-0 mt-2 w-44 bg-white border border-zinc-200 rounded-xl shadow-lg p-1 hidden z-10"></div>
           </div>
+        </div>
+        <p id="favoritesStatus" role="status" class="mb-4 text-sm hidden"></p>
+        <div id="sinResultados" class="sin-resultados hidden" role="status">
+          <p id="sinResultadosTexto"></p>
+          <button type="button" id="verTodas" class="btn-primary">Ver todas</button>
         </div>
         <div id="grid" class="grid gap-6 sm:grid-cols-2 md:grid-cols-3"></div>
         <div id="pager" class="mt-8 flex items-center justify-center gap-3 select-none">
@@ -124,7 +166,7 @@
       <div class="space-y-3">
         <h4 class="text-sm font-semibold">Contacto</h4>
         <ul class="space-y-2 text-sm text-[var(--brand-muted)]">
-          <li>WhatsApp: <a href="https://wa.me/573155964247?text=Hola%20Dariela,%20quiero%20hacer%20un%20pedido" class="hover:text-white">315 596 4247</a></li>
+          <li>WhatsApp: <a href="https://wa.me/573177653770?text=Hola%20Mara,%20quiero%20hacer%20un%20pedido%20(web%3A%20pie)" class="hover:text-white">317 765 3770</a></li>
           <li>Instagram: <a href="https://instagram.com/marasporfit_" target="_blank" rel="noopener" class="hover:text-white">@marasporfit_</a></li>
         </ul>
       </div>
@@ -158,6 +200,15 @@
     // Grid + filtro por categoría (dropdown)
     window.addEventListener('DOMContentLoaded', function(){
       const ALL = '__all__';
+      const FAV = '__favoritas__';
+      const likedKey = 'mara_liked_flags';
+      const favoritesBtn = document.getElementById('showFavorites');
+      const status = document.getElementById('favoritesStatus');
+      function savedFavorites(){
+        const value = JSON.parse(localStorage.getItem(likedKey) || '{}');
+        if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Favoritas ilegibles');
+        return value;
+      }
       const products = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
       const grid = document.getElementById('grid');
       const pager = document.getElementById('pager');
@@ -179,20 +230,62 @@
       const catList = [ALL, ...Array.from(setCats)];
 
       // Estado para paginación
-      let currentCat = ALL;
-      let currentPage = 1;
+      const params = new URLSearchParams(location.search);
+      const requestedCat = slug((params.get('cat') || ALL).trim());
+      const validCat = requestedCat === FAV || catList.includes(requestedCat);
+      const requestedPage = params.get('page') || '1';
+      let currentCat = validCat ? requestedCat : ALL;
+      let currentPage = validCat && /^[1-9]\d*$/.test(requestedPage) &&
+        Number.isSafeInteger(Number(requestedPage)) ? Number(requestedPage) : 1;
       let totalPages = 1;
+
+      // Buscador: compara sin mayúsculas ni tildes y acepta plurales simples («licras fucsias»).
+      const buscar = document.getElementById('buscar');
+      const chips = document.getElementById('chips');
+      const sinResultados = document.getElementById('sinResultados');
+      const sinResultadosTexto = document.getElementById('sinResultadosTexto');
+      const verTodas = document.getElementById('verTodas');
+      const CHIPS = [ALL, 'sets', 'licras largas', 'licras cortas', 'camisetas oversize'].filter(c => c === ALL || setCats.has(c));
+      const sinTildes = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+      const raiz = t => (t.length > 3 ? t.replace(/e?s$/, '') : t);
+      function textoDe(p){ return sinTildes([p.name, p.id, (p.cats || []).join(' ')].join(' ')).split(' ').map(raiz).join(' '); }
+      function coincide(p, consulta){
+        const palabras = sinTildes(consulta).split(' ').filter(Boolean).map(raiz);
+        if (!palabras.length) return true;
+        const texto = ' ' + textoDe(p);
+        return palabras.every(t => texto.includes(' ' + t));
+      }
+      let query = (params.get('q') || '').slice(0, 60);
+      // Orden por precio: «Destacadas» (vacío) conserva el orden del catálogo.
+      const ordenar = document.getElementById('ordenar');
+      const ORDENES = ['precio-asc', 'precio-desc'];
+      let orden = ORDENES.includes(params.get('orden')) ? params.get('orden') : '';
+      if (ordenar) ordenar.value = orden;
+      function ordenarLista(lista, modo){
+        if (!ORDENES.includes(modo)) return lista;
+        const signo = modo === 'precio-asc' ? 1 : -1;
+        const precio = p => (typeof p.price === 'number' && p.price > 0 ? p.price : Infinity);
+        // Las prendas sin precio van al final en ambos sentidos; a igual precio se respeta el orden del catálogo.
+        return lista.map((p, i) => ({ p, i })).sort((a, b) => {
+          const pa = precio(a.p), pb = precio(b.p);
+          if (pa === pb) return a.i - b.i;
+          if (pa === Infinity) return 1;
+          if (pb === Infinity) return -1;
+          return (pa - pb) * signo;
+        }).map(x => x.p);
+      }
+      if (buscar) buscar.value = query;
 
       // Normalización de rutas problemáticas (casos puntuales)
       function normalizeProduct(p){
         if (!p) return p;
         if (p.id === 'camiseta-oversize-marron'){
-          const base = 'productos/Camiseta oversize - marron ';
+          const base = 'productos/camiseta oversize - marron ';
           return { ...p, name: 'Camiseta Oversize - Marrón', images: [1,2,3,4,5,6].map(n => `${base}${n}.webp`) };
         }
         if (p.id === 'camiseta-oversize-negra'){
           const imgs = Array.isArray(p.images) ? p.images.slice() : [];
-          if (imgs.length >= 4) imgs[3] = 'productos/Camiseta oversize - negra 4.webp';
+          if (imgs.length >= 4) imgs[3] = 'productos/camiseta oversize - negra 4.webp';
           return { ...p, images: imgs };
         }
         if (p.id === 'camiseta-oversize-negra-4') return null;
@@ -229,9 +322,89 @@
         });
       }
 
+      // Fotos a medida que se baja: las primeras visibles cargan de inmediato y las demás cuando
+      // están cerca de la pantalla. La caja ya tiene su proporción 4/3, así que nada salta.
+      let fotoObs = null;
+      function cargarFoto(div){
+        const u = div && div.dataset ? div.dataset.bg : '';
+        if (!u) return;
+        div.style.background = `url('${decodeURI(u)}') center/cover`;
+        delete div.dataset.bg;
+        if (fotoObs) fotoObs.unobserve(div);
+      }
+      function fotosInmediatas(){
+        const w = window.innerWidth;
+        if (w < 640) return 2;   // 1 columna: las dos primeras tarjetas
+        if (w < 768) return 2;   // 2 columnas: primera fila
+        if (w < 1024) return 3;  // 3 columnas: primera fila
+        return 4;
+      }
+      function prepararFotos(){
+        if (fotoObs) { fotoObs.disconnect(); fotoObs = null; }
+        const cajas = Array.from(grid.querySelectorAll('.img-ph[data-bg]'));
+        if (!('IntersectionObserver' in window)) { cajas.forEach(cargarFoto); return; }
+        fotoObs = new IntersectionObserver((entradas) => {
+          entradas.forEach(en => { if (en.isIntersecting) cargarFoto(en.target); });
+        }, { rootMargin: '300px 0px' });
+        cajas.forEach((div, i) => { if (i < fotosInmediatas()) cargarFoto(div); else fotoObs.observe(div); });
+      }
+
+      // Última selección de la tienda en esta pestaña (solo datos de catálogo), para volver a ella
+      // desde el carrito u otra página. Se actualiza en cada cambio de filtro, búsqueda, orden o página.
+      function recordarSeleccion(){
+        try { sessionStorage.setItem('mara:lastShop', JSON.stringify({ cat: currentCat, page: currentPage, q: query.trim(), orden: orden })); } catch {}
+      }
+
       function render(cat = currentCat){
-        const list = (cat===ALL) ? products : products.filter(p => (p.cats||[]).map(slug).includes(cat));
+        const favoritesOnly = cat === FAV;
+        let list = products;
+        favoritesBtn.setAttribute('aria-pressed', String(favoritesOnly));
+        favoritesBtn.firstElementChild.textContent = favoritesOnly ? '♥' : '♡';
+        favoritesBtn.lastElementChild.textContent = favoritesOnly ? 'Ver todas' : 'Mis favoritas';
+        status.classList.toggle('hidden', !favoritesOnly);
+        if (favoritesOnly) {
+          try {
+            const saved = savedFavorites();
+            list = products.filter(p => saved[p.id] || saved[encodeURIComponent(p.id)]);
+            status.textContent = list.length
+              ? 'Mis favoritas en este dispositivo (' + list.length + ')'
+              : 'Aún no tienes favoritas. Pulsa «Ver todas» y toca el corazón de las prendas que quieras guardar.';
+          } catch {
+            list = [];
+            status.textContent = 'No se pudieron leer las favoritas. Revisa el almacenamiento de tu navegador o pulsa «Ver todas».';
+          }
+        } else if (cat !== ALL) {
+          list = products.filter(p => (p.cats||[]).map(slug).includes(cat));
+        }
+        const antesDeBuscar = list.length;
+        const consulta = query.trim();
+        if (consulta) list = list.filter(p => { const n = normalizeProduct(p); return n && coincide(n, consulta); });
+        // Sin resultados de búsqueda: mensaje claro y botón para volver a ver todo.
+        list = ordenarLista(list, orden);
+        // Sin orden por precio, primero lo que sí se puede comprar hoy (assets/inventario.js).
+        if (!orden && window.MaraInventario) list = window.MaraInventario.ordenar(list);
+        const vacio = !!consulta && list.length === 0 && antesDeBuscar > 0;
+        if (sinResultados) {
+          sinResultados.classList.toggle('hidden', !vacio);
+          if (vacio) sinResultadosTexto.textContent = 'No encontramos prendas para «' + consulta + '»' + (favoritesOnly ? ' entre tus favoritas' : cat !== ALL ? ' en ' + pretty(cat) : '') + '. Prueba con otra palabra o mira toda la colección.';
+        }
+        if (chips) chips.querySelectorAll('button[data-chip]').forEach(b => b.setAttribute('aria-pressed', String(!favoritesOnly && b.dataset.chip === cat)));
         updatePager(list.length);
+        const url = new URL(location.href);
+        if (consulta) url.searchParams.set('q', consulta); else url.searchParams.delete('q');
+        if (orden) url.searchParams.set('orden', orden); else url.searchParams.delete('orden');
+        catBtn.childNodes[0].nodeValue = cat === ALL || favoritesOnly ? 'Categorías ' : pretty(cat) + ' ';
+        if (cat === ALL) url.searchParams.delete('cat');
+        else url.searchParams.set('cat', cat);
+        if (currentPage > 1) url.searchParams.set('page', currentPage);
+        else url.searchParams.delete('page');
+        if (url.href !== location.href) history.replaceState(history.state, '', url);
+        recordarSeleccion();
+        // También se conserva la selección al copiar un enlace o abrirlo en otra pestaña.
+        const returnParams = new URLSearchParams(url.search);
+        returnParams.delete('id');
+        returnParams.set('cat', cat);
+        returnParams.set('page', currentPage);
         if (pageInput) { pageInput.min = 1; pageInput.max = totalPages; pageInput.value = currentPage; }
         if (pageTotal) { pageTotal.textContent = totalPages; }
         const start = (currentPage - 1) * itemsPerPage();
@@ -247,8 +420,8 @@
           const a = document.createElement('article');
           a.className = 'rounded-2xl overflow-hidden border border-zinc-200 bg-white shadow-sm card-hover';
           a.innerHTML = [
-            `<a href="producto.html?id=${encodeURIComponent(id)}" class="block">`+
-            `<div class="aspect-[4/3] img-ph" style="background:url('${img}') center/cover"></div>`+
+            `<a href="p/${encodeURIComponent(id)}.html" class="block">`+
+            `<div class="aspect-[4/3] img-ph" data-bg="${encodeURI(img)}"></div>`+
             `</a>`,
             `<div class="p-4 space-y-2">`,
             `<h3 class="font-semibold">${name}</h3>`,
@@ -259,8 +432,8 @@
               `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" class=\"love-fill h-4 w-4 hidden\" fill=\"currentColor\"><path d=\"M11.645 20.91l-.007-.003-.022-.01a15.247 15.247 0 01-.383-.173 25.18 25.18 0 01-4.244-2.582C4.688 16.36 2.25 13.95 2.25 10.5 2.25 8.014 4.235 6 6.75 6c1.54 0 2.736.71 3.487 1.575a5.777 5.777 0 01.737 1.027 5.777 5.777 0 01.737-1.027C12.199 6.71 13.395 6 14.936 6c2.514 0 4.5 2.014 4.5 4.5 0 3.45-2.438 5.86-4.739 7.642a25.175 25.175 0 01-4.244 2.582 15.247 15.247 0 01-.383.173l-.022.01-.007.003-.003.001a.75.75 0 01-.56 0l-.003-.001z\"/></svg>`+
             `</button>`+
             `<span class=\"js-fav-count text-xs text-zinc-500 select-none\">0</span>`+
-            `<a href="producto.html?id=${encodeURIComponent(id)}" class="inline-flex items-center justify-center rounded-lg px-4 py-2 btn-outline hover:bg-zinc-50">Ver detalle</a>`+
-            `<button data-add="${encodeURIComponent(id)}" class="inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-semibold btn-primary">`+
+            `<a href="p/${encodeURIComponent(id)}.html" class="inline-flex items-center justify-center rounded-lg px-4 py-2 btn-outline hover:bg-zinc-50">Ver detalle</a>`+
+            `<button type="button" data-add="${encodeURIComponent(id)}" aria-expanded="false" class="inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-semibold btn-primary">`+
               `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\" class=\"h-4 w-4\">`+
                 `<path d=\"M3 3h2l.4 2H21l-2 8H7L5 5H3z\"/>`+
                 `<circle cx=\"9\" cy=\"19\" r=\"2\"/>`+
@@ -271,8 +444,55 @@
             `</div>`,
             `</div>`
           ].join('');
+          // Inventario real: etiqueta sobre la foto y, si no hay existencias, «Avísame» en lugar de «Agregar».
+          const inv = window.MaraInventario;
+          if (inv) {
+            const est = inv.estado(p);
+            const etq = document.createElement('span');
+            etq.className = 'mt-etq mt-etq-flota mt-etq--' + (est === 'disponible' ? 'unica' : est);
+            etq.textContent = inv.etiqueta(p);
+            a.querySelector('a.block').appendChild(etq);
+            if (est !== 'disponible') {
+              a.classList.add('mt-no-disp');
+              const btn = a.querySelector('[data-add]');
+              const aviso = document.createElement('a');
+              aviso.className = 'mt-btn mt-btn--linea mt-btn--chico';
+              aviso.href = inv.avisoHref(p); aviso.target = '_blank'; aviso.rel = 'noopener noreferrer';
+              aviso.setAttribute('data-avisame', id);
+              aviso.textContent = 'Avísame';
+              if (btn) btn.replaceWith(aviso);
+            }
+          }
+          a.querySelectorAll('a[href^="p/"]').forEach(link => {
+            link.setAttribute('href', link.getAttribute('href') + '?' + returnParams.toString());
+          });
           grid.appendChild(a);
-          try { window.MaraFav && window.MaraFav.bind(a); } catch {}
+          const heart = a.querySelector('[data-fav]');
+          heart.setAttribute('aria-label', 'Favorita · ' + name);
+          if (favoritesOnly) {
+            // Esta vista solo modifica la selección del dispositivo.
+            heart.dataset.favReady = '1';
+            heart.setAttribute('aria-label', 'Quitar de mis favoritas · ' + name);
+            heart.setAttribute('aria-pressed', 'true');
+            heart.querySelector('.love-outline').classList.add('hidden');
+            heart.querySelector('.love-fill').classList.remove('hidden');
+            a.querySelector('.js-fav-count').classList.add('hidden');
+            heart.addEventListener('click', () => {
+              try {
+                const saved = savedFavorites();
+                delete saved[id];
+                delete saved[encodeURIComponent(id)];
+                localStorage.setItem(likedKey, JSON.stringify(saved));
+              } catch {
+                status.textContent = 'No se pudo quitar la prenda. Revisa el almacenamiento del navegador.';
+                return;
+              }
+              favoritesBtn.focus();
+              render(FAV);
+            });
+          } else {
+            try { window.MaraFav && window.MaraFav.bind(a); } catch {}
+          }
           // Rotador al hover: cambia preview entre imágenes del producto
           try{
             const imgDiv = a.querySelector('.img-ph');
@@ -290,8 +510,8 @@
                 setTimeout(()=>{ imgDiv.style.background = `url('${nextUrl}') center/cover`; overlay.remove(); }, 280);
               }
               function step(){ idx = (idx+1) % pics.length; fadeTo(pics[idx]); }
-              function start(){ if (to) return; to = setInterval(step, 1100); }
-              function stop(){ if (to) { clearInterval(to); to = null; } imgDiv.style.background = `url('${base}') center/cover`; idx = 0; const o = imgDiv.querySelector('.img-fade'); o && o.remove(); }
+              function start(){ if (to) return; cargarFoto(imgDiv); to = setInterval(step, 1100); }
+              function stop(){ if (!to && imgDiv.dataset.bg) return; if (to) { clearInterval(to); to = null; } imgDiv.style.background = `url('${base}') center/cover`; idx = 0; const o = imgDiv.querySelector('.img-fade'); o && o.remove(); }
               a.addEventListener('mouseenter', start);
               a.addEventListener('mouseleave', stop);
               a.addEventListener('focusin', start);
@@ -299,47 +519,79 @@
             }
           }catch{}
         });
+        prepararFotos();
       }
 
       function toggleMenu(){ catMenu.classList.toggle('hidden'); }
       function closeMenu(){ catMenu.classList.add('hidden'); }
       document.addEventListener('click', (e)=>{ if (!e.target.closest('#catMenu') && !e.target.closest('#catBtn')) closeMenu(); });
       catBtn.addEventListener('click', (e)=>{ e.stopPropagation(); toggleMenu(); });
-      catMenu.addEventListener('click', (e)=>{
-        const btn = e.target.closest('button[data-cat]');
-        if (!btn) return;
-        const c = btn.dataset.cat;
-        catBtn.childNodes[0].nodeValue = (c===ALL ? 'Categorías' : pretty(c) + ' ');
+      favoritesBtn.addEventListener('click', ()=>{
+        currentCat = currentCat === FAV ? ALL : FAV;
+        currentPage = 1;
         closeMenu();
-        render(c);
+        render();
       });
+      window.addEventListener('storage', e=>{
+        if (currentCat === FAV && (e.key === likedKey || e.key === null)) render();
+      });
+      window.addEventListener('pageshow', e=>{ if (e.persisted && currentCat === FAV) render(); });
 
       buildMenu();
-      render(ALL);
+      // Botones visibles de categoría, sincronizados con el desplegable
+      if (chips) {
+        chips.innerHTML = '';
+        CHIPS.forEach(c => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.chip = c;
+          b.className = 'chip-cat';
+          b.setAttribute('aria-pressed', 'false');
+          b.textContent = c === ALL ? 'Todas' : pretty(c);
+          chips.appendChild(b);
+        });
+        chips.addEventListener('click', (e)=>{
+          const b = e.target.closest('button[data-chip]');
+          if (!b) return;
+          currentCat = b.dataset.chip;
+          currentPage = 1;
+          closeMenu();
+          render(currentCat);
+        });
+      }
+      if (buscar) {
+        buscar.addEventListener('input', ()=>{ query = buscar.value.slice(0, 60); currentPage = 1; render(currentCat); });
+        buscar.addEventListener('keydown', (e)=>{ if (e.key === 'Enter') { e.preventDefault(); buscar.blur(); } });
+      }
+      if (ordenar) ordenar.addEventListener('change', ()=>{
+        orden = ORDENES.includes(ordenar.value) ? ordenar.value : '';
+        currentPage = 1;
+        render(currentCat);
+      });
+      if (verTodas) verTodas.addEventListener('click', ()=>{
+        query = ''; if (buscar) buscar.value = '';
+        currentCat = ALL; currentPage = 1;
+        render(currentCat);
+        try { buscar && buscar.focus(); } catch {}
+      });
+      if (window.MaraCardSizePicker) window.MaraCardSizePicker.bind(grid);
 
       grid.addEventListener('click', (e)=>{
         // Guardar estado antes de ir al detalle
-        const link = e.target.closest('a[href*="producto.html"]');
+        const link = e.target.closest('a[href*="producto.html"], a[href^="p/"]');
         if (link) {
-          try { sessionStorage.setItem('mara:lastShop', JSON.stringify({ cat: currentCat, page: currentPage })); } catch {}
+          recordarSeleccion();
           return; // permitir navegación normal
         }
-        const btn = e.target.closest('button[data-add]');
-        if (!btn) return;
-        const id = btn.getAttribute('data-add');
-        if (!id || !window.MaraCart) return;
-        window.MaraCart.addById(id, 1);
-        const old = btn.textContent; btn.textContent = 'Agregado'; btn.disabled = true; setTimeout(()=>{ btn.textContent = old; btn.disabled = false; }, 800);
       });
 
-      // Override de selección de categoría para integrar paginación
+      // Selección de categoría y paginación
       catMenu.addEventListener('click', (e)=>{
         const btn = e.target.closest('button[data-cat]');
         if (!btn) return;
         e.preventDefault();
-        e.stopImmediatePropagation();
+        closeMenu();
         const c = btn.dataset.cat;
-        catBtn.childNodes[0].nodeValue = (c===ALL ? 'Categorías' : pretty(c) + ' ');
         currentCat = c;
         currentPage = 1;
         render(currentCat);
@@ -361,8 +613,6 @@
       pageInput && pageInput.addEventListener('change', gotoInputPage);
       pageInput && pageInput.addEventListener('keydown', (e)=>{ if (e.key === 'Enter') { e.preventDefault(); gotoInputPage(); } });
 
-      // Inicializar estado y render (vuelve a pintar con control de paginación)
-      currentCat = ALL;
       render(currentCat);
 
       // Re-render al redimensionar (cambia elementos por página)

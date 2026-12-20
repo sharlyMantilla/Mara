@@ -6,13 +6,19 @@
   <title>Producto | Mara</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/site.css" />
   <link rel="stylesheet" href="assets/anim.css" />
   <script src="assets/products.auto.js" defer></script>
   <script src="assets/products.js" defer></script>
+<script src="assets/inventario.js" defer></script>
   <script src="assets/cart.js" defer></script>
+  <script src="assets/producto-pedido.js" defer></script>
+  <script src="assets/producto-barra-movil.js" defer></script>
+  <script src="assets/card-size-picker.js" defer></script>
+  <script src="assets/producto-seo.js" defer></script>
+  <script src="assets/producto-ficha.js" defer></script>
+  <script src="assets/resenas.js" defer></script>
+  <script src="assets/producto-compartir.js" defer></script>
   <script src="assets/brand-cta.js" defer></script>
   <script src="assets/favorites.js" defer></script>
   <!-- Mobile UI colors -->
@@ -21,22 +27,81 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <!-- SEO / Social (genérico; ver nota en README) -->
   <meta name="description" content="Detalle de producto Mara: ropa deportiva femenina para entrenar con confianza." />
-  <link rel="canonical" href="https://marasporfit.netlify.app/MARA/producto.html" />
+  <link rel="canonical" href="https://marasport.netlify.app/producto.html" />
   <meta property="og:locale" content="es_CO" />
   <meta property="og:site_name" content="Mara" />
   <meta property="og:title" content="Producto | Mara" />
   <meta property="og:description" content="Prendas cómodas y versátiles: descubre detalles, fotos y precio." />
   <meta property="og:type" content="product" />
-  <meta property="og:url" content="https://marasporfit.netlify.app/MARA/producto.html" />
-  <meta property="og:image" content="https://marasporfit.netlify.app/MARA/link_imagen.jpg" />`n  <meta property="og:image:width" content="1200" />`n  <meta property="og:image:height" content="630" />`n  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:url" content="https://marasport.netlify.app/producto.html" />
+  <meta property="og:image" content="https://marasport.netlify.app/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="Producto Mara" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Producto | Mara" />
   <meta name="twitter:description" content="Prendas cómodas y versátiles: descubre detalles, fotos y precio." />
-  <meta name="twitter:image" content="https://marasporfit.netlify.app/MARA/link_imagen.jpg" />
+  <meta name="twitter:image" content="https://marasport.netlify.app/assets/og-image.jpg" />
   <link rel="icon" type="image/svg+xml" href="icono.svg" />
+  <style>
+    .size-btn[aria-pressed="true"]{background:var(--brand-primary);border-color:var(--brand-primary);color:#0b0b0c;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
+    #sizeOptions.size-missing .size-btn{border-color:#f87171;box-shadow:0 0 0 2px rgba(248,113,113,.55)}
+    #sizeHint.size-hint-warn{color:#f87171;font-weight:600}
+    .guia-link{background:none;border:0;padding:0;color:var(--brand-primary);font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer;text-align:left}
+    .politicas{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);border-radius:16px;padding:16px 18px}
+    .politicas h2{font-size:16px;font-weight:700;margin:0 0 8px}
+    .politicas ul{margin:0 0 10px;padding-left:18px;list-style:disc;display:grid;gap:6px;font-size:14px;line-height:1.45;color:#d4d4d8}
+    .politicas strong{color:#fff}
+    .politicas a{font-size:14px;color:var(--brand-primary);text-decoration:underline}
+    .ficha-puntos{margin:10px 0 0;padding-left:18px;list-style:disc;display:grid;gap:4px;font-size:15px;color:#d4d4d8}
+    .guia{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+    .guia.hidden{display:none}
+    .guia-fondo{position:absolute;inset:0;background:rgba(0,0,0,.7)}
+    .guia-caja{position:relative;width:100%;max-width:520px;max-height:90vh;overflow:auto;background:#fff;color:#18181b;border-radius:20px 20px 0 0;padding:22px 20px 24px;box-sizing:border-box}
+    @media (min-width:640px){.guia{align-items:center;padding:24px}.guia-caja{border-radius:20px}}
+    .guia-caja h2{font-size:20px;font-weight:800;margin:0 32px 2px 0}
+    .guia-caja h3{font-size:15px;font-weight:700;margin:16px 0 6px}
+    .guia-sub{font-size:14px;color:#52525b;margin:0 0 12px}
+    .guia-x{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;background:none;font-size:28px;line-height:1;color:#3f3f46;cursor:pointer}
+    .guia-tabla-wrap{overflow-x:auto}
+    .guia-tabla{width:100%;border-collapse:collapse;font-size:15px;text-align:center}
+    .guia-tabla th,.guia-tabla td{padding:9px 6px;border-bottom:1px solid #e4e4e7;white-space:nowrap}
+    .guia-tabla thead th{font-size:13px;color:#52525b;font-weight:600}
+    .guia-tabla tbody th{font-weight:800}
+    .guia-consejo{font-size:14px;font-weight:600;margin:12px 0 0}
+    .guia-pasos{margin:0;padding-left:20px;list-style:decimal;display:grid;gap:4px;font-size:14px;color:#3f3f46}
+    .guia-nota{font-size:13px;color:#52525b;margin:14px 0}
+    .guia-wa{display:block;text-align:center;background:var(--brand-primary);color:#0b0b0c;font-weight:700;border-radius:12px;padding:13px 16px;text-decoration:none}
+    .not-found-wrap{max-width:80rem;margin:0 auto;padding:24px 24px 64px}
+    .not-found-wrap[hidden]{display:none}
+    .not-found-box{max-width:560px;margin:0 auto;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);border-radius:20px;padding:28px 24px;text-align:center}
+    .not-found-box h1{font-size:24px;font-weight:800;margin:0 0 10px;color:#fff}
+    .not-found-box p{font-size:15px;line-height:1.5;color:#d4d4d8;margin:0 0 22px}
+    .not-found-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+    .not-found-btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:12px 20px;font-weight:700;text-decoration:none}
+    .not-found-btn-sec{border:1px solid rgba(255,255,255,.22);color:#fff;background:transparent}
+    .not-found-btn-sec:hover{background:rgba(255,255,255,.08)}
+    .share-btn{display:inline-flex;align-items:center;gap:.4rem;margin-left:auto;padding:.45rem .8rem;border:1px solid #ffffff26;border-radius:9999px;font-size:.875rem;color:#e4e4e7;white-space:nowrap}
+    .share-btn:hover,.share-btn:focus-visible{color:var(--brand-primary);border-color:var(--brand-primary)}
+    .share-btn svg{width:1rem;height:1rem}
+    .share-btn[hidden]{display:none}
+    #resenas[hidden]{display:none}
+    #resenasLista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin-top:1rem}
+    #resenasLista figure{padding:1.25rem;background:#ffffff0d;border:1px solid #ffffff20;border-radius:1rem;overflow-wrap:anywhere}
+    #resenasLista blockquote{white-space:pre-line;line-height:1.65;color:#fafafa}
+    #resenasLista figcaption{font-size:.875rem;color:var(--brand-primary);margin-top:.75rem}
+    #resenasLista img{max-height:20rem;margin-top:1rem;border-radius:.75rem;object-fit:contain}
+  </style>
+  <link rel="stylesheet" href="assets/tailwind.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Allura&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/mara-tema.css" />
+  <script src="assets/procedencia.js"></script>
 </head>
-<body class="bg-[var(--brand-bg)] text-[var(--brand-text)] overflow-x-hidden">
+<body class="mt-con-cinta bg-[var(--brand-bg)] text-[var(--brand-text)] overflow-x-hidden">
+  <div class="mt-cinta" aria-label="Condiciones de compra"><div class="mt-cinta-pista"><span>Envíos a toda Colombia</span><span>Pagas al recibir en destinos habilitados</span><span>También Nequi y Bre-B</span><span>Sets completos listos para enviar</span><span>Pide por WhatsApp al 317 765 3770</span><span aria-hidden="true">Envíos a toda Colombia</span><span aria-hidden="true">Pagas al recibir en destinos habilitados</span><span aria-hidden="true">También Nequi y Bre-B</span><span aria-hidden="true">Sets completos listos para enviar</span><span aria-hidden="true">Pide por WhatsApp al 317 765 3770</span></div></div>
   <!-- Header -->
   <header class="fixed top-0 inset-x-0 z-40 bg-black/50 backdrop-blur border-b border-white/10">
     <div class="max-w-7xl mx-auto h-16 px-6 flex items-center justify-between">
@@ -83,7 +148,18 @@
       <span class="text-zinc-200">Producto</span>
     </nav>
 
-    <section class="max-w-7xl mx-auto px-4 md:px-6 pb-16 grid gap-8 md:grid-cols-2 md:items-stretch">
+    <div id="productNotFound" class="not-found-wrap" hidden role="region" aria-label="Prenda no disponible" aria-live="polite">
+      <div class="not-found-box">
+        <h1>Esta prenda no está disponible</h1>
+        <p>El enlace puede estar incompleto o corresponder a una referencia que ya no figura en el catálogo. Explora la tienda para ver las prendas actuales o escríbenos por WhatsApp y te ayudamos.</p>
+        <div class="not-found-actions">
+          <a id="notFoundShop" href="tienda.html" class="not-found-btn btn-primary">Volver a la tienda</a>
+          <a id="notFoundWhats" href="https://wa.me/573177653770?text=Hola%20Mara%2C%20entr%C3%A9%20a%20un%20enlace%20de%20prenda%20que%20no%20est%C3%A1%20disponible%20y%20quiero%20consultar%20opciones%20en%20Mara.%20(web%3A%20no%20disponible)" target="_blank" rel="noopener noreferrer" class="not-found-btn not-found-btn-sec">Consultar por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="productDetail" class="max-w-7xl mx-auto px-4 md:px-6 pb-16 grid gap-8 md:grid-cols-2 md:items-stretch">
       <div class="space-y-3">
         <div id="pMain" class="w-full overflow-hidden aspect-[4/3] rounded-2xl border border-zinc-200 img-ph shine cursor-zoom-in" style="background:url('productos/set oversize mas push up mas medias 1.jpg') center/cover" role="button" tabindex="0" aria-label="Ampliar imagen del producto"></div>
         <div id="pThumbs" class="grid grid-cols-4 gap-3"></div>
@@ -102,18 +178,24 @@
             </svg>
           </button>
           <span id="loveCount" class="text-sm text-zinc-400 select-none">0</span>
+          <a id="shareBtn" hidden target="_blank" rel="noopener noreferrer" class="share-btn" aria-label="Compartir esta prenda con una amiga">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/></svg>
+            <span>Compartir</span>
+          </a>
         </div>
         <p id="pPrice" class="text-lg text-zinc-400">$0</p>
         <div class="space-y-2">
-          <label class="block text-sm text-zinc-400">Talla</label>
-          <div class="flex gap-2">
-            <button class="px-3 py-2 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-zinc-900 bg-white">S</button>
-            <button class="px-3 py-2 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-zinc-900 bg-white">M</button>
-            <button class="px-3 py-2 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-zinc-900 bg-white">L</button>
+          <span id="sizeLabel" class="block text-sm text-zinc-400">Talla</span>
+          <div id="sizeOptions" role="group" aria-labelledby="sizeLabel" class="flex gap-2">
+            <button type="button" data-size="S" aria-pressed="false" aria-label="Talla S" class="size-btn px-4 py-2 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-zinc-900 bg-white font-semibold">S</button>
+            <button type="button" data-size="M" aria-pressed="false" aria-label="Talla M" class="size-btn px-4 py-2 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-zinc-900 bg-white font-semibold">M</button>
+            <button type="button" data-size="L" aria-pressed="false" aria-label="Talla L" class="size-btn px-4 py-2 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-zinc-900 bg-white font-semibold">L</button>
           </div>
+          <p id="sizeHint" class="text-sm text-zinc-400" aria-live="polite">Elige tu talla para hacer el pedido.</p>
+          <button type="button" id="guiaAbrir" class="guia-link" aria-haspopup="dialog" aria-controls="guiaTallas">¿Cuál es mi talla? Ver guía de tallas</button>
         </div>
         <div class="flex flex-wrap gap-3 actions-wrap">
-          <a id="buyWhats" href="https://wa.me/573155964247?text=Hola%20Dariela%2C%20quiero%20comprar%20este%20producto" class="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold btn-primary btn-intro btn-pulse" target="_blank" rel="noopener">
+          <a id="buyWhats" href="https://wa.me/573177653770?text=Hola%20Mara%2C%20quiero%20comprar%20este%20producto%20(web%3A%20ficha)" class="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold btn-primary btn-intro btn-pulse" target="_blank" rel="noopener">
             <span>Pedido</span>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-5 w-5">
               <path d="M16.62 13.75c-.27-.13-1.61-.79-1.86-.88-.25-.09-.43-.13-.61.13s-.7.88-.85 1.06c-.15.18-.31.2-.58.07a7.39 7.39 0 0 1-2.18-1.35 8.18 8.18 0 0 1-1.51-1.87c-.16-.27-.02-.42.12-.55.12-.12.27-.31.41-.46.13-.15.18-.26.27-.44.09-.18.04-.33-.02-.46-.07-.13-.61-1.47-.84-2-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.46.07-.7.33s-.92.9-.92 2.2.94 2.55 1.07 2.73c.13.18 1.85 2.88 4.49 4.04.63.27 1.12.43 1.5.55.63.2 1.2.17 1.65.1.5-.08 1.54-.63 1.76-1.24.22-.61.22-1.13.15-1.24-.06-.11-.24-.18-.5-.31z"/>
@@ -135,9 +217,20 @@
             <span>Tienda</span>
           </a>
         </div>
+        <!-- Envío, pago y cambios: a la vista junto a los botones de compra -->
+        <div id="politicas" class="politicas">
+          <h2>Envío, pago y cambios</h2>
+          <ul>
+            <li><strong>Envío a toda Colombia</strong> con Interrapidísimo: 1 a 3 días hábiles en ciudades principales y 3 a 5 en otros destinos. El valor depende de tu ciudad y te lo confirmamos antes de despachar.</li>
+            <li><strong>Pagas al recibir</strong> (contraentrega) en destinos habilitados, o por Nequi o Bre-B si lo prefieres: lo coordinamos por WhatsApp.</li>
+            <li><strong>Cambios:</strong> si tu prenda llega con un defecto de fábrica o la talla no te queda, escríbenos en los primeros días de recibida y lo resolvemos contigo.</li>
+          </ul>
+          <a id="linkPreguntas" href="preguntas.html">¿Dudas de envío, pago o cambios? Mira las preguntas frecuentes</a>
+        </div>
         <div class="prose prose-invert max-w-none">
           <h2 class="text-lg font-semibold">Descripción</h2>
-          <p>Prenda cómoda y versátil para entrenar y usar en calle. Tela suave, ajuste funcional y diseño que estiliza.</p>
+          <p id="pDesc">Prenda cómoda y versátil para entrenar y usar en calle.</p>
+          <ul id="pPuntos" class="ficha-puntos"></ul>
         </div>
         <!-- Cuidado de la prenda (lado derecho) -->
         <div class="mt-4 md:mt-auto rounded-2xl border border-white/10 bg-white/5 p-5 md:p-6">
@@ -171,69 +264,13 @@
       </div>
     </section>
 
-    <!-- Beneficios de compra -->
-    <section class="max-w-7xl mx-auto px-4 md:px-6 pb-20 hidden">
-      <div class="rounded-2xl border border-white/10 bg-white/5 p-6 md:p-8">
-        <h2 class="text-xl md:text-2xl font-bold mb-6 inline-flex items-center gap-2">
-          <span class="text-[var(--brand-primary)]">👉</span>
-          <span>Compra con tranquilidad, elige Mara.</span>
-        </h2>
-        <div class="grid gap-6 md:grid-cols-2">
-          <!-- 1. Envíos rápidos -->
-          <div class="flex items-start gap-4">
-            <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] text-black">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true">
-                <path d="M2 7.5h10v6H2zM12 7.5h4l3 3v3h-7zM6 17.5a2 2 0 110 4 2 2 0 010-4zm9 0a2 2 0 110 4 2 2 0 010-4z"/>
-              </svg>
-            </span>
-            <div>
-              <h3 class="font-semibold">Envíos rápidos a todo el país</h3>
-              <p class="text-sm text-zinc-400">Trabajamos con Interrapidísimo para que recibas tus prendas sin complicaciones.</p>
-            </div>
-          </div>
-          <!-- 2. Pago contraentrega -->
-          <div class="flex items-start gap-4">
-            <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] text-black">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true">
-                <path d="M3 6h18v12H3zM6 9h12M6 15h5"/>
-              </svg>
-            </span>
-            <div>
-              <h3 class="font-semibold">Pago contraentrega seguro</h3>
-              <p class="text-sm text-zinc-400">Pagas cuando recibes tu pedido, sin anticipos ni riesgos.</p>
-            </div>
-          </div>
-          <!-- 3. Compra garantizada -->
-          <div class="flex items-start gap-4">
-            <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] text-black">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true">
-                <path d="M12 2l7 4v5c0 5-3.4 9.1-7 11-3.6-1.9-7-6-7-11V6l7-4z"/>
-                <path d="M9.5 12.5l1.8 1.8L15 10.4" stroke="#0b0b0c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <div>
-              <h3 class="font-semibold">Compra garantizada</h3>
-              <p class="text-sm text-zinc-400">Interrapidísimo custodia el dinero y solo lo libera cuando confirmas satisfacción.</p>
-            </div>
-          </div>
-          <!-- 4. Prendas seleccionadas -->
-          <div class="flex items-start gap-4">
-            <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)] text-black">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true">
-                <path d="M5 12l2-6 2 6-2 6zM11 10l2-6 2 6-2 6zM17 12l2-6 2 6-2 6z"/>
-              </svg>
-            </span>
-            <div>
-              <h3 class="font-semibold">Prendas seleccionadas para ti</h3>
-              <p class="text-sm text-zinc-400">Escogemos lo mejor en ropa deportiva femenina para que entrenes con estilo y confianza.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div id="resenas" role="region" class="max-w-7xl mx-auto px-4 md:px-6 pb-20" aria-labelledby="resenasTitulo" hidden>
+      <h2 id="resenasTitulo" class="text-xl md:text-2xl font-bold">Lo que dicen las clientas</h2>
+      <div id="resenasLista"></div>
+    </div>
 
     <!-- Productos relacionados (Carrusel) -->
-    <section class="max-w-7xl mx-auto px-4 md:px-6 pb-20">
+    <section id="relatedSection" class="max-w-7xl mx-auto px-4 md:px-6 pb-20">
       <div class="flex items-center justify-between mb-3">
         <h2 class="text-xl md:text-2xl font-bold">Productos relacionados</h2>
         <div class="flex gap-2">
@@ -276,8 +313,8 @@
               </svg>
             </span>
             <div>
-              <h3 class="font-semibold">Pago contraentrega seguro</h3>
-              <p class="text-sm text-zinc-400">Pagas cuando recibes tu pedido, sin anticipos ni riesgos.</p>
+              <h3 class="font-semibold">Pago al recibir</h3>
+              <p class="text-sm text-zinc-400">En destinos habilitados pagas cuando recibes tu pedido. Antes de despachar te confirmamos cobertura y valor del envío.</p>
             </div>
           </div>
           <div class="flex items-start gap-4">
@@ -288,8 +325,8 @@
               </svg>
             </span>
             <div>
-              <h3 class="font-semibold">Compra garantizada</h3>
-              <p class="text-sm text-zinc-400">Interrapidísimo custodia el dinero y solo lo libera cuando confirmas satisfacción.</p>
+              <h3 class="font-semibold">Cambios acompañados</h3>
+              <p class="text-sm text-zinc-400">Si tu prenda llega con un defecto de fábrica o la talla no te queda, escríbenos en los primeros días de recibida y lo resolvemos contigo.</p>
             </div>
           </div>
           <div class="flex items-start gap-4">
@@ -307,6 +344,31 @@
       </div>
     </section>
   </main>
+
+  <!-- Guía de tallas -->
+  <div id="guiaTallas" class="guia hidden" role="dialog" aria-modal="true" aria-labelledby="guiaTitulo" aria-hidden="true">
+    <div class="guia-fondo" data-guia-cerrar></div>
+    <div class="guia-caja">
+      <button type="button" class="guia-x" data-guia-cerrar aria-label="Cerrar guía de tallas">×</button>
+      <h2 id="guiaTitulo">Guía de tallas</h2>
+      <p class="guia-sub">Medidas de referencia del cuerpo, en centímetros.</p>
+      <div class="guia-tabla-wrap">
+        <table class="guia-tabla">
+          <thead><tr><th scope="col">Talla</th><th scope="col">Busto</th><th scope="col">Cintura</th><th scope="col">Cadera</th></tr></thead>
+          <tbody id="guiaFilas"></tbody>
+        </table>
+      </div>
+      <p id="guiaConsejo" class="guia-consejo"></p>
+      <h3>Cómo medirte</h3>
+      <ol class="guia-pasos">
+        <li><strong>Busto:</strong> rodea la parte más ancha del pecho, sin apretar.</li>
+        <li><strong>Cintura:</strong> rodea la parte más angosta, dos dedos arriba del ombligo.</li>
+        <li><strong>Cadera:</strong> rodea la parte más ancha de la cola, con los pies juntos.</li>
+      </ol>
+      <p id="guiaNota" class="guia-nota">Es una guía orientativa: el ajuste puede variar según la prenda. Si estás entre dos tallas o tienes dudas, te asesoramos antes de comprar.</p>
+      <a id="guiaWhats" class="guia-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/573177653770?text=Hola%20Mara%2C%20necesito%20ayuda%20con%20mi%20talla%20(web%3A%20ficha)">Asesoría de talla por WhatsApp</a>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer id="contacto" class="border-t border-white/10">
@@ -329,7 +391,7 @@
       <div class="space-y-3">
         <h4 class="text-sm font-semibold">Contacto</h4>
         <ul class="space-y-2 text-sm text-[var(--brand-muted)]">
-          <li>WhatsApp: <a href="https://wa.me/573155964247?text=Hola%20Dariela,%20quiero%20hacer%20un%20pedido" class="hover:text-white">315 596 4247</a></li>
+          <li>WhatsApp: <a href="https://wa.me/573177653770?text=Hola%20Mara,%20quiero%20hacer%20un%20pedido%20(web%3A%20pie)" class="hover:text-white">317 765 3770</a></li>
           <li>Instagram: <a href="https://instagram.com/marasporfit_" target="_blank" rel="noopener" class="hover:text-white">@marasporfit_</a></li>
         </ul>
       </div>
@@ -365,12 +427,14 @@
         (function(){
           function buildBackHref(){
             try{
-              const saved = JSON.parse(sessionStorage.getItem('mara:lastShop') || 'null');
-              const cat = new URLSearchParams(location.search).get('cat') || (saved && saved.cat) || '';
-              const page = new URLSearchParams(location.search).get('page') || (saved && saved.page) || '';
-              const sp = new URLSearchParams();
-              if (cat) sp.set('cat', cat);
-              if (page) sp.set('page', page);
+              const sp = new URLSearchParams(location.search);
+              sp.delete('id');
+              if (!sp.has('cat') && !sp.has('page')) {
+                let saved;
+                try { saved = JSON.parse(sessionStorage.getItem('mara:lastShop')); } catch {}
+                if (saved?.cat) sp.set('cat', saved.cat);
+                if (saved?.page) sp.set('page', saved.page);
+              }
               const href = 'tienda.html' + (sp.toString() ? ('?' + sp.toString()) : '');
               document.querySelectorAll('a[href$="tienda.html"], a.js-back-shop').forEach(a => { a.setAttribute('href', href); });
             }catch{}
@@ -387,27 +451,52 @@
         })();
 
        const params = new URLSearchParams(location.search);
-       const id = params.get('id') || 'set-oversize';
+       const pathIdMatch = (location.pathname || '').match(/\/p\/([^/]+)\.html$/i);
+       const rawId = (window.STATIC_PRODUCT_ID || params.get('id') || (pathIdMatch ? decodeURIComponent(pathIdMatch[1]) : '') || '').trim();
+       const idUnico = window.maraIdCanonico ? window.maraIdCanonico(rawId) : rawId;
+       const id = idUnico === 'camiseta-oversize-negra-4' ? 'camiseta-oversize-negra' : idUnico;
        const list = window.PRODUCTS || [];
        // Normalizar rutas problemáticas puntuales
        function normalizeProduct(p){
          if (!p) return p;
          if (p.id === 'camiseta-oversize-marron'){
-           const base = 'productos/Camiseta oversize - marron ';
+           const base = 'productos/camiseta oversize - marron ';
            return { ...p, name: 'Camiseta Oversize - Marrón', images: [1,2,3,4,5,6].map(n => `${base}${n}.webp`) };
          }
          if (p.id === 'camiseta-oversize-negra'){
            const imgs = Array.isArray(p.images) ? p.images.slice() : [];
-           if (imgs.length >= 4) imgs[3] = 'productos/Camiseta oversize - negra 4.webp';
+           if (imgs.length >= 4) imgs[3] = 'productos/camiseta oversize - negra 4.webp';
            return { ...p, images: imgs };
          }
          return p;
        }
-       let product = normalizeProduct(list.find(p => p.id === id) || list[0]);
-       if (!product || product.id === 'camiseta-oversize-negra-4') {
-         product = normalizeProduct(list.find(p => p.id === 'camiseta-oversize-negra') || list[0]);
+       const found = id ? list.find(p => p && p.id === id) : null;
+       let product = found ? normalizeProduct(found) : null;
+       if (!product) {
+         window.CURRENT_PRODUCT = null;
+         window.PRODUCT_NOT_FOUND = true;
+         document.title = 'Prenda no disponible | Mara';
+         const detail = document.getElementById('productDetail');
+         const relatedSec = document.getElementById('relatedSection');
+         const notFound = document.getElementById('productNotFound');
+         if (detail) detail.classList.add('hidden');
+         if (relatedSec) relatedSec.classList.add('hidden');
+         if (notFound) notFound.hidden = false;
+         const mainEl = document.getElementById('pMain');
+         if (mainEl) mainEl.style.background = '';
+         const titleEl = document.getElementById('pTitle');
+         if (titleEl) titleEl.textContent = 'Prenda no disponible';
+         const priceEl = document.getElementById('pPrice');
+         if (priceEl) priceEl.textContent = '';
+         const buyEl = document.getElementById('buyWhats');
+         if (buyEl) { buyEl.hidden = true; buyEl.setAttribute('aria-disabled', 'true'); buyEl.removeAttribute('href'); }
+         const addEl = document.getElementById('addToCart');
+         if (addEl) addEl.disabled = true;
+         const loveEl = document.getElementById('loveBtn');
+         if (loveEl) loveEl.disabled = true;
+         return;
        }
-       if (!product) return;
+       window.PRODUCT_NOT_FOUND = false;
        window.CURRENT_PRODUCT = product; // disponible para otras funciones
        document.title = `${product.name} | Mara`;
        const $ = (s) => document.querySelector(s);
@@ -447,6 +536,8 @@
               const filler = scored.filter(x => x.score === 0).map(x=>x.p);
               related = related.concat(filler);
             }
+            // Primero lo que sí hay en inventario.
+            if (window.MaraInventario) related = window.MaraInventario.ordenar(related);
             related = related.slice(0, 10);
             track.innerHTML = '';
             related.forEach(p => {
@@ -456,7 +547,7 @@
               const img = (Array.isArray(p.images) && p.images.length) ? p.images[0] : '';
               const art = document.createElement('article');
               art.className = 'flex-none w-[72%] sm:w-[56%] md:w-[40%] lg:w-[30%] xl:w-[22%] snap-start rounded-2xl overflow-hidden border border-zinc-200 bg-white shadow-sm text-zinc-900 card-hover';
-              const href = `producto.html?id=${encodeURIComponent(id)}&cat=${encodeURIComponent(cats[0]||'')}`;
+              const href = `p/${encodeURIComponent(id)}.html${cats[0] ? `?cat=${encodeURIComponent(cats[0])}` : ''}`;
               art.innerHTML = [
                 `<a href="${href}" class="block">`+
                   `<div class=\"aspect-[4/3] img-ph\" style=\"background:url('${img}') center/cover\"></div>`+
@@ -470,7 +561,7 @@
                       `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" class=\"love-fill h-4 w-4 hidden\" fill=\"currentColor\"><path d=\"M11.645 20.91l-.007-.003-.022-.01a15.247 15.247 0 01-.383-.173 25.18 25.18 0 01-4.244-2.582C4.688 16.36 2.25 13.95 2.25 10.5 2.25 8.014 4.235 6 6.75 6c1.54 0 2.736.71 3.487 1.575a5.777 5.777 0 01.737 1.027 5.777 5.777 0 01.737-1.027C12.199 6.71 13.395 6 14.936 6c2.514 0 4.5 2.014 4.5 4.5 0 3.45-2.438 5.86-4.739 7.642a25.175 25.175 0 01-4.244 2.582 15.247 15.247 0 01-.383.173l-.022.01-.007.003-.003.001a.75.75 0 01-.56 0l-.003-.001z\"/></svg>`+
                     `</button>`+
                     `<span class=\"js-fav-count text-xs text-zinc-500 select-none\">0</span>`+
-                    `<button data-add=\"${encodeURIComponent(id)}\" class=\"inline-flex items-center justify-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold btn-primary\">`+
+                    `<button type=\"button\" data-add=\"${encodeURIComponent(id)}\" aria-expanded=\"false\" class=\"inline-flex items-center justify-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold btn-primary\">`+
                       `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\" class=\"h-4 w-4\">`+
                         `<path d=\"M3 3h2l.4 2H21l-2 8H7L5 5H3z\"/>`+
                         `<circle cx=\"9\" cy=\"19\" r=\"2\"/>`+
@@ -483,14 +574,6 @@
               ].join('');
               track.appendChild(art);
               try { window.MaraFav && window.MaraFav.bind(art); } catch {}
-              try {
-                const add = art.querySelector('[data-add]');
-                if (add) add.addEventListener('click', (e)=>{
-                  e.preventDefault();
-                  const pid = add.getAttribute('data-add');
-                  if (pid && window.MaraCart){ window.MaraCart.addById(pid,1); }
-                });
-              } catch {}
               // Rotación en hover con cross-fade
               try{
                 const imgDiv = art.querySelector('.img-ph');
@@ -517,6 +600,7 @@
             });
             const sec = track.closest('section');
             if (sec) sec.classList.toggle('hidden', track.children.length === 0);
+            if (window.MaraCardSizePicker) window.MaraCardSizePicker.bind(track);
 
             // Navegación con flechas
             function updateArrows(){
@@ -534,154 +618,7 @@
             updateArrows();
           }catch{}
         })();
-      })();
-
-     // Me encanta (contador infinito)
-     (function(){
-       const btn = document.getElementById('loveBtn');
-       const countEl = document.getElementById('loveCount');
-       if (!btn || !countEl) return;
-       const params = new URLSearchParams(location.search);
-       const pid = params.get('id')
-         || (window.CURRENT_PRODUCT && window.CURRENT_PRODUCT.id)
-         || (Array.isArray(window.PRODUCTS) && window.PRODUCTS[0] && window.PRODUCTS[0].id)
-         || 'default';
-       const key = `mara_love_${pid}`;
-       let count = 0;
-       try {
-         const stored = localStorage.getItem(key);
-         if (stored) count = parseInt(stored, 10) || 0;
-       } catch {}
-       countEl.textContent = String(count);
-       btn.addEventListener('click', () => {
-         count++;
-         countEl.textContent = String(count);
-         try { localStorage.setItem(key, String(count)); } catch {}
-         btn.classList.add('scale-125','text-[var(--brand-primary)]');
-         setTimeout(() => { btn.classList.remove('scale-125'); }, 150);
-       });
-     })();
-
-     // Enlazar WhatsApp con link del producto (robusto y con fallback API)
-     (function () {
-       const anchor = document.getElementById('buyWhats');
-       if (!anchor) return;
-       const PHONE = '573155964247';
-       function buildMsg(){
-         const title = (document.getElementById('pTitle')?.textContent || 'este producto').trim();
-         const url = location.href;
-         return `Hola Dariela, quiero comprar ${title}. Link: ${url}`;
-       }
-       function buildHref(){
-         const msg = buildMsg();
-         const waMe = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
-         const api = `https://api.whatsapp.com/send?phone=${PHONE}&text=${encodeURIComponent(msg)}`;
-         // Móvil: wa.me; Desktop: API (más compatible)
-         return (/Mobi|Android|iPhone/i.test(navigator.userAgent)) ? waMe : api;
-       }
-       function ensure(){
-         try { anchor.setAttribute('href', buildHref()); } catch {}
-         anchor.setAttribute('target','_blank');
-         anchor.setAttribute('rel','noopener noreferrer');
-       }
-       // Inicial y en click
-       ensure();
-       anchor.addEventListener('click', (e)=>{
-         ensure();
-         // Si por alguna razn el href no qued bien, forzar navegacin directa
-         const href = anchor.getAttribute('href') || '';
-         if (!/^https?:\/\//i.test(href)) {
-           e.preventDefault();
-           location.assign(buildHref());
-         }
-       });
-       // Reforzar tras el primer pintado
-       setTimeout(ensure, 50);
-       window.addEventListener('pageshow', ensure);
-     })();
-
-     // Agregar al carrito (robusto a tiempos y sin id en URL)
-     (function(){
-       const btn = document.getElementById('addToCart');
-       if (!btn) return;
-       btn.addEventListener('click', () => {
-         const id = (window.CURRENT_PRODUCT && window.CURRENT_PRODUCT.id)
-           || new URLSearchParams(location.search).get('id')
-           || (Array.isArray(window.PRODUCTS) && window.PRODUCTS[0] && window.PRODUCTS[0].id);
-         if (!id) return;
-         if (window.MaraCart) {
-           window.MaraCart.addById(id, 1);
-         } else {
-           // Si MaraCart aún no está, intenta de nuevo en breve
-           setTimeout(() => { if (window.MaraCart) window.MaraCart.addById(id, 1); }, 120);
-         }
-         const old = btn.textContent; btn.textContent = 'Agregado'; btn.disabled = true; setTimeout(()=>{ btn.textContent = old; btn.disabled = false; }, 900);
-       });
-     })();
-
-     // Lightbox de producto: al hacer click en imagen principal
-     (function(){
-       const lbHtml = `\
-  <div id="plightbox" class="fixed inset-0 z-50 hidden" aria-hidden="true" role="dialog" aria-label="Vista ampliada de producto">\
-    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>\
-    <div class="absolute inset-0 flex items-center justify-center">\
-      <img id="plbImg" src="" alt="Producto" class="max-w-[90vw] max-h-[90vh] rounded-xl shadow-2xl" />\
-    </div>\
-    <button id="plbClose" aria-label="Cerrar" class="absolute top-4 right-4 rounded-full p-2 bg-white/10 text-white hover:bg-white/20">\
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>\
-    </button>\
-    <button id="plbPrev" aria-label="Anterior" class="absolute left-4 top-1/2 -translate-y-1/2 rounded-full p-2 bg-white/10 text-white hover:bg-white/20">\
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>\
-    </button>\
-    <button id="plbNext" aria-label="Siguiente" class="absolute right-4 top-1/2 -translate-y-1/2 rounded-full p-2 bg-white/10 text-white hover:bg-white/20">\
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>\
-    </button>\
-  </div>`;
-       document.body.insertAdjacentHTML('beforeend', lbHtml);
-       const lb = document.getElementById('plightbox');
-       const img = document.getElementById('plbImg');
-       const prev = document.getElementById('plbPrev');
-       const next = document.getElementById('plbNext');
-       const close = document.getElementById('plbClose');
-       const main = document.getElementById('pMain');
-       if (!lb || !img || !prev || !next || !close || !main) return;
-       function urls(){
-         if (window.CURRENT_PRODUCT && Array.isArray(window.CURRENT_PRODUCT.images)) {
-           return window.CURRENT_PRODUCT.images;
-         }
-         const list = window.PRODUCTS;
-         if (Array.isArray(list) && list.length) {
-           const pid = new URLSearchParams(location.search).get('id') || list[0].id;
-           const p = list.find(x => x.id === pid) || list[0];
-           return Array.isArray(p.images) ? p.images : [];
-         }
-         return [];
-       }
-       let index = 0;
-       function open(i){ index = i; update(); lb.classList.remove('hidden'); lb.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open'); close.focus(); }
-       function closeLb(){ lb.classList.add('hidden'); lb.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-open'); }
-       function update(){ const list = urls(); if (!list.length) return; if (index<0) index=0; if (index>list.length-1) index=list.length-1; img.src = list[index]; }
-       // abrir desde imagen principal según data-idx actual
-       main.addEventListener('click', () => { const i = parseInt(main.dataset.idx || '0', 10); open(isNaN(i)?0:i); });
-       // accesibilidad: abrir con Enter o Espacio cuando pMain tiene foco
-       main.addEventListener('keydown', (e) => {
-         if (e.key === 'Enter' || e.key === ' ') {
-           e.preventDefault();
-           const i = parseInt(main.dataset.idx || '0', 10);
-           open(isNaN(i)?0:i);
-         }
-       });
-       prev.addEventListener('click',()=>{ if(index>0){ index--; update(); } });
-       next.addEventListener('click',()=>{ const list = urls(); if(index<list.length-1){ index++; update(); } });
-       close.addEventListener('click', closeLb);
-       lb.addEventListener('click', (e)=>{ if (e.target === lb) closeLb(); });
-       document.addEventListener('keydown', (e)=>{
-         if (lb.classList.contains('hidden')) return;
-         if (e.key === 'Escape') closeLb();
-         if (e.key === 'ArrowLeft' && index>0) { index--; update(); }
-         if (e.key === 'ArrowRight') { const list = urls(); if(index<list.length-1){ index++; update(); } }
-       });
-     })();
+      });
   </script>
   <script src="assets/header-scroll.js" defer></script>
   <script src="assets/whatsapp.js" defer></script>
@@ -696,9 +633,14 @@
       function load(key){ try { return JSON.parse(localStorage.getItem(key)||'{}'); } catch { return {}; } }
       function save(key, map){ try { localStorage.setItem(key, JSON.stringify(map)); } catch {} }
       function getId(){
-        return (window.CURRENT_PRODUCT && window.CURRENT_PRODUCT.id)
-          || new URLSearchParams(location.search).get('id')
-          || (Array.isArray(window.PRODUCTS) && window.PRODUCTS[0] && window.PRODUCTS[0].id);
+        if (window.PRODUCT_NOT_FOUND) return null;
+        if (window.CURRENT_PRODUCT && window.CURRENT_PRODUCT.id) return window.CURRENT_PRODUCT.id;
+        const list = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
+        const pathMatch = (location && location.pathname || '').match(/\/p\/([^/]+)\.html$/i);
+        const raw = (window.STATIC_PRODUCT_ID || new URLSearchParams(location.search).get('id') || (pathMatch ? decodeURIComponent(pathMatch[1]) : '') || '').trim();
+        const norm = raw === 'camiseta-oversize-negra-4' ? 'camiseta-oversize-negra' : (window.maraIdCanonico ? window.maraIdCanonico(raw) : raw);
+        const found = norm ? list.find(p => p && p.id === norm) : null;
+        return found ? found.id : null;
       }
       function setCount(n){ const span = document.getElementById('loveCount'); if (span) span.textContent = String(Math.max(0, n|0)); }
       function setLikedUI(on){
@@ -762,58 +704,11 @@
     })();
   </script>
   <script>
-    // Captura robusta para "Agregar" que evita dobles y espera el catálogo/carrito
-    (function(){
-      const btn = document.getElementById('addToCart');
-      if (!btn || btn.dataset.cartCapture) return;
-      function getId(){
-        return (window.CURRENT_PRODUCT && window.CURRENT_PRODUCT.id)
-          || new URLSearchParams(location.search).get('id')
-          || (Array.isArray(window.PRODUCTS) && window.PRODUCTS[0] && window.PRODUCTS[0].id);
-      }
-      function onClick(e){
-        // Evita que el listener original dispare y duplique
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        const id = getId();
-        if (!id) return;
-        let tries = 0;
-        const tryAdd = () => {
-          const hasCatalog = Array.isArray(window.PRODUCTS) && window.PRODUCTS.some(p => p && p.id === id);
-          if (window.MaraCart && hasCatalog) {
-            window.MaraCart.addById(id, 1);
-            try { window.MaraCart.renderCount && window.MaraCart.renderCount(); } catch {}
-            const label = btn.querySelector('span');
-            const old = label ? label.textContent : btn.textContent;
-            if (label) label.textContent = 'Agregado'; else btn.textContent = 'Agregado';
-            btn.disabled = true;
-            setTimeout(() => {
-              if (label) label.textContent = old; else btn.textContent = old;
-              btn.disabled = false;
-              try { window.MaraCart.renderCount && window.MaraCart.renderCount(); } catch {}
-            }, 900);
-          } else if (tries < 20) {
-            tries += 1;
-            setTimeout(tryAdd, 120);
-          }
-        };
-        tryAdd();
-      }
-      btn.addEventListener('click', onClick, { capture: true });
-      btn.dataset.cartCapture = '1';
-    })();
-  </script>
-  <script>
     // Lightbox robusto: crea/rehidrata y abre con animación al hacer click en #pMain
     (function(){
       function images(){
+        if (window.PRODUCT_NOT_FOUND) return [];
         if (window.CURRENT_PRODUCT && Array.isArray(window.CURRENT_PRODUCT.images)) return window.CURRENT_PRODUCT.images;
-        const list = window.PRODUCTS;
-        if (Array.isArray(list) && list.length){
-          const pid = new URLSearchParams(location.search).get('id') || list[0].id;
-          const p = list.find(x => x && x.id === pid) || list[0];
-          return Array.isArray(p.images) ? p.images : [];
-        }
         return [];
       }
       function ensureLB(){
@@ -840,7 +735,7 @@
         }
         return document.getElementById('plightbox');
       }
-      let index = 0;
+      let index = 0, teclas = null;
       function openAt(i){
         const lb = ensureLB();
         const img = document.getElementById('plbImg');
@@ -864,12 +759,15 @@
         if (next) next.onclick = ()=>{ if (index<list.length-1){ index++; update(); } };
         if (close) close.onclick = closeLb;
         lb.onclick = (e)=>{ if (e.target === lb) closeLb(); };
-        document.addEventListener('keydown', function onKey(e){
+        // Un solo manejador de teclado: al reabrir se quita el anterior para no avanzar dos fotos
+        if (teclas) document.removeEventListener('keydown', teclas);
+        teclas = function onKey(e){
           if (lb.classList.contains('hidden')) { document.removeEventListener('keydown', onKey); return; }
           if (e.key === 'Escape') closeLb();
           if (e.key === 'ArrowLeft' && index>0) { index--; update(); }
           if (e.key === 'ArrowRight' && index<list.length-1) { index++; update(); }
-        });
+        };
+        document.addEventListener('keydown', teclas);
         // click en la imagen para avanzar (desktop/móvil)
         img.onclick = ()=>{ if (index<list.length-1){ index++; } else { index = 0; } img.src = list[index]; };
       }
@@ -888,5 +786,6 @@
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
     })();
   </script>
+  <script src="assets/producto-inventario.js" defer></script>
 </body>
 </html>
