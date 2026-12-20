@@ -127,6 +127,14 @@ export function renderPagina(p, plantilla) {
   return html;
 }
 
+// Identificadores antiguos de prendas unificadas (window.MARA_ALIAS en assets/products.js): { viejo: principal }.
+export function alias(baseDir = root) {
+  const window = {};
+  const ctx = vm.createContext({ window });
+  vm.runInContext(readFileSync(path.join(baseDir, 'assets/products.js'), 'utf8'), ctx);
+  return Object.assign({}, window.MARA_ALIAS);
+}
+
 export function generar(baseDir = root) {
   const lista = catalogo(baseDir);
   const plantilla = readFileSync(path.join(baseDir, 'producto.html'), 'utf8');
@@ -135,6 +143,15 @@ export function generar(baseDir = root) {
   const esperados = new Set();
   for (const p of lista) {
     const archivo = `${p.id}.html`;
+    esperados.add(archivo);
+    writeFileSync(path.join(outDir, archivo), renderPagina(p, plantilla), 'utf8');
+  }
+  // Los enlaces antiguos siguen abriendo: su página es la misma ficha de la prenda principal,
+  // con canonical hacia la principal para que Google no las cuente como dos prendas.
+  for (const [viejo, principal] of Object.entries(alias(baseDir))) {
+    const p = lista.find(x => x.id === principal);
+    if (!p) continue;
+    const archivo = `${viejo}.html`;
     esperados.add(archivo);
     writeFileSync(path.join(outDir, archivo), renderPagina(p, plantilla), 'utf8');
   }

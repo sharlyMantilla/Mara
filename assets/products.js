@@ -394,14 +394,46 @@ window.priceToCOP = function(n){
   catch {return `$${n}`}
 }
 
+// Prendas que quedaron registradas dos veces con identificadores distintos (mismas fotos y precio).
+// La tienda muestra solo la principal; el identificador viejo sigue valiendo en enlaces, carrito y favoritas.
+window.MARA_ALIAS = Object.freeze({ 'licra-corta-fuccia': 'licra-corta-fucsia' });
+window.maraIdCanonico = function(id){
+  const k = String(id == null ? '' : id);
+  return Object.prototype.hasOwnProperty.call(window.MARA_ALIAS, k) ? window.MARA_ALIAS[k] : k;
+};
+
 // Merge productos generados automáticamente si existen
 ;(function(){
   if (!Array.isArray(window.PRODUCTS)) window.PRODUCTS = [];
   if (Array.isArray(window.PRODUCTS_AUTO)){
     const seen = new Set(window.PRODUCTS.map(p => p && p.id));
-    const add = window.PRODUCTS_AUTO.filter(p => p && p.id && !seen.has(p.id) && p.id !== 'camiseta-oversize-negra-4');
+    const add = window.PRODUCTS_AUTO.filter(p => p && p.id && !seen.has(p.id) && p.id !== 'camiseta-oversize-negra-4' && window.maraIdCanonico(p.id) === p.id);
     window.PRODUCTS.push(...add);
   }
+})();
+
+// Favoritas y carritos guardados antes de unificar: pasan al identificador principal, una sola vez.
+;(function(){
+  try {
+    const canon = window.maraIdCanonico;
+    const liked = JSON.parse(localStorage.getItem('mara_liked_flags') || 'null');
+    if (liked && typeof liked === 'object' && !Array.isArray(liked)) {
+      let cambio = false;
+      Object.keys(liked).forEach(id => { const c = canon(id); if (c !== id) { if (liked[id]) liked[c] = 1; delete liked[id]; cambio = true; } });
+      if (cambio) localStorage.setItem('mara_liked_flags', JSON.stringify(liked));
+    }
+    const cart = JSON.parse(localStorage.getItem('mara_cart') || 'null');
+    if (Array.isArray(cart) && cart.some(x => x && canon(x.id) !== x.id)) {
+      const junto = [];
+      cart.forEach(x => {
+        if (!x) return;
+        const item = Object.assign({}, x, { id: canon(x.id) });
+        const igual = junto.find(y => y.id === item.id && (y.size || '') === (item.size || ''));
+        if (igual) igual.qty = (igual.qty || 1) + (item.qty || 1); else junto.push(item);
+      });
+      localStorage.setItem('mara_cart', JSON.stringify(junto));
+    }
+  } catch (e) {}
 })();
 
 // ---------------------------------------------------------------------------
