@@ -32,17 +32,21 @@
     const list = (window.PRODUCTS||[]);
     return list.find(p => p.id === id) || null;
   }
+  // Inventario real (assets/inventario.js): solo se agrega lo que está disponible y nunca más unidades de las que existen.
+  function inv(){ return window.MaraInventario || null; }
+  function tope(n){ const i = inv(); return i ? Math.min(n, i.maximo()) : n; }
   function addById(id, qty=1, size){
-    const talla = cleanSize(size);
+    if (inv() && catalogoListo() && !inv().disponible(id)) return false;
+    const talla = cleanSize((inv() && inv().tallaUnica(id)) || size);
     function attempt(tries){
       const p = getById(id);
       if (p) {
         const cart = load();
         const k = makeKey(p.id, talla);
         const i = cart.findIndex(x => keyOf(x) === k);
-        if (i >= 0) cart[i].qty = (cart[i].qty||0) + qty;
+        if (i >= 0) cart[i].qty = tope((cart[i].qty||0) + qty);
         else {
-          const item = { id: p.id, name: p.name, price: p.price, qty: qty };
+          const item = { id: p.id, name: p.name, price: p.price, qty: tope(qty) };
           if (talla) item.size = talla;
           cart.push(item);
         }
@@ -57,14 +61,14 @@
     const cart = load();
     const i = cart.findIndex(x => keyOf(x) === key);
     if (i < 0) return;
-    cart[i].qty = Math.max(1, parseInt(qty||1,10) || 1);
+    cart[i].qty = tope(Math.max(1, parseInt(qty||1,10) || 1));
     save(cart);
   }
   function inc(key, d){
     const cart = load();
     const i = cart.findIndex(x => keyOf(x) === key);
     if (i < 0) return;
-    cart[i].qty = Math.max(1, (cart[i].qty||1) + d);
+    cart[i].qty = tope(Math.max(1, (cart[i].qty||1) + d));
     save(cart);
   }
   // Cambia la talla de un renglón; si ya hay otro renglón con esa prenda y talla, los une.
@@ -158,7 +162,7 @@
     const color = String(enCarrito[0].id).split('-').pop().slice(0, 4);
     const out = [];
     for (const cat of orden) {
-      const libres = window.PRODUCTS.filter(p => p && categoriaDe(p) === cat && !ids.has(p.id) && typeof p.price === 'number' && p.price > 0);
+      const libres = window.PRODUCTS.filter(p => p && categoriaDe(p) === cat && !ids.has(p.id) && typeof p.price === 'number' && p.price > 0 && (!inv() || inv().disponible(p)));
       const elegido = libres.find(p => String(p.id).split('-').pop().slice(0, 4) === color) || libres[0];
       if (elegido) out.push(elegido);
       if (out.length >= tope) break;
