@@ -381,6 +381,8 @@
         if (consulta) list = list.filter(p => { const n = normalizeProduct(p); return n && coincide(n, consulta); });
         // Sin resultados de búsqueda: mensaje claro y botón para volver a ver todo.
         list = ordenarLista(list, orden);
+        // Sin orden por precio, primero lo que sí se puede comprar hoy (assets/inventario.js).
+        if (!orden && window.MaraInventario) list = window.MaraInventario.ordenar(list);
         const vacio = !!consulta && list.length === 0 && antesDeBuscar > 0;
         if (sinResultados) {
           sinResultados.classList.toggle('hidden', !vacio);
@@ -442,6 +444,25 @@
             `</div>`,
             `</div>`
           ].join('');
+          // Inventario real: etiqueta sobre la foto y, si no hay existencias, «Avísame» en lugar de «Agregar».
+          const inv = window.MaraInventario;
+          if (inv) {
+            const est = inv.estado(p);
+            const etq = document.createElement('span');
+            etq.className = 'mt-etq mt-etq-flota mt-etq--' + (est === 'disponible' ? 'unica' : est);
+            etq.textContent = inv.etiqueta(p);
+            a.querySelector('a.block').appendChild(etq);
+            if (est !== 'disponible') {
+              a.classList.add('mt-no-disp');
+              const btn = a.querySelector('[data-add]');
+              const aviso = document.createElement('a');
+              aviso.className = 'mt-btn mt-btn--linea mt-btn--chico';
+              aviso.href = inv.avisoHref(p); aviso.target = '_blank'; aviso.rel = 'noopener noreferrer';
+              aviso.setAttribute('data-avisame', id);
+              aviso.textContent = 'Avísame';
+              if (btn) btn.replaceWith(aviso);
+            }
+          }
           a.querySelectorAll('a[href^="p/"]').forEach(link => {
             link.setAttribute('href', link.getAttribute('href') + '?' + returnParams.toString());
           });
