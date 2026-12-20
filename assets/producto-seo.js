@@ -4,11 +4,13 @@
   const SITIO = 'https://marasport.netlify.app';
 
   function producto(){
+    if (window.PRODUCT_NOT_FOUND) return null;
     if (window.CURRENT_PRODUCT) return window.CURRENT_PRODUCT;
     const lista = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
     const pathMatch = (location && location.pathname || '').match(/\/p\/([^/]+)\.html$/i);
-    const id = window.STATIC_PRODUCT_ID || new URLSearchParams(location.search).get('id') || (pathMatch ? decodeURIComponent(pathMatch[1]) : '');
-    return lista.find(p => p && p.id === id) || null;
+    const raw = (window.STATIC_PRODUCT_ID || new URLSearchParams(location.search).get('id') || (pathMatch ? decodeURIComponent(pathMatch[1]) : '') || '').trim();
+    const id = raw === 'camiseta-oversize-negra-4' ? 'camiseta-oversize-negra' : raw;
+    return id ? (lista.find(p => p && p.id === id) || null) : null;
   }
   function absoluta(ruta){ return /^https?:\/\//i.test(ruta) ? ruta : SITIO + '/' + encodeURI(String(ruta).replace(/^\/+/, '')); }
   function precioCOP(n){

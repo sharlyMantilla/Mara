@@ -9,12 +9,15 @@
   let talla = '';
 
   function producto(){
+    if (window.PRODUCT_NOT_FOUND) return null;
+    if (window.CURRENT_PRODUCT) return window.CURRENT_PRODUCT;
     const list = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
     const pathMatch = (location && location.pathname || '').match(/\/p\/([^/]+)\.html$/i);
-    const id = window.STATIC_PRODUCT_ID || new URLSearchParams(location.search).get('id') || (pathMatch ? decodeURIComponent(pathMatch[1]) : '');
-    return window.CURRENT_PRODUCT || list.find(p => p && p.id === id) || list[0] || null;
+    const raw = (window.STATIC_PRODUCT_ID || new URLSearchParams(location.search).get('id') || (pathMatch ? decodeURIComponent(pathMatch[1]) : '') || '').trim();
+    const id = raw === 'camiseta-oversize-negra-4' ? 'camiseta-oversize-negra' : raw;
+    return id ? (list.find(p => p && p.id === id) || null) : null;
   }
-  function clave(){ const p = producto(); return 'mara_talla_' + (p ? p.id : 'x'); }
+  function clave(){ const p = producto(); return p ? 'mara_talla_' + p.id : ''; }
 
   function avisar(texto, falta){
     if (!hint) return;
@@ -28,8 +31,10 @@
     enlazar();
   }
   function elegir(t){
+    if (!producto()) return;
     talla = t;
-    try { sessionStorage.setItem(clave(), t); } catch {}
+    const k = clave();
+    if (k) { try { sessionStorage.setItem(k, t); } catch {} }
     pintar();
   }
   function pedirTalla(){
@@ -55,6 +60,15 @@
   }
   function enlazar(){
     if (!buy || !window.MaraCart) return;
+    const p = producto();
+    if (!p) {
+      buy.setAttribute('aria-disabled', 'true');
+      if (typeof buy.removeAttribute === 'function') buy.removeAttribute('href');
+      else buy.setAttribute('href', '');
+      return;
+    }
+    if (typeof buy.removeAttribute === 'function') buy.removeAttribute('aria-disabled');
+    else buy.setAttribute('aria-disabled', 'false');
     try { buy.setAttribute('href', href()); } catch {}
     buy.setAttribute('target', '_blank');
     buy.setAttribute('rel', 'noopener noreferrer');
@@ -63,15 +77,16 @@
   botones.forEach(b => b.addEventListener('click', () => elegir(b.getAttribute('data-size'))));
 
   if (buy) buy.addEventListener('click', (e) => {
+    if (!producto()) { e.preventDefault(); return; }
     if (!talla) { e.preventDefault(); pedirTalla(); return; }
     enlazar();
   });
 
   if (add) add.addEventListener('click', (e) => {
     e.preventDefault();
-    if (!talla) { pedirTalla(); return; }
     const p = producto();
     if (!p || !window.MaraCart) return;
+    if (!talla) { pedirTalla(); return; }
     window.MaraCart.addById(p.id, 1, talla);
     const label = add.querySelector('span');
     const old = label ? label.textContent : '';
@@ -85,7 +100,12 @@
   });
 
   function iniciar(){
-    try { const g = sessionStorage.getItem(clave()); if (g && botones.some(b => b.getAttribute('data-size') === g)) talla = g; } catch {}
+    if (!producto()) {
+      talla = '';
+      enlazar();
+      return;
+    }
+    try { const k = clave(); const g = k ? sessionStorage.getItem(k) : ''; if (g && botones.some(b => b.getAttribute('data-size') === g)) talla = g; } catch {}
     pintar();
   }
   // El catálogo y el producto actual se cargan con «defer»: esperar a que la página esté lista.
