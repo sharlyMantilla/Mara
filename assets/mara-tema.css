@@ -377,3 +377,27 @@ main > section:first-child .mt-ojo + h1 { margin-top: .7rem; }
 body.mt-sin-existencias #maraMobileOrder { display: none !important; }
 body.mt-sin-existencias #pMain { filter: saturate(.7); }
 [hidden] { display: none !important; }
+
+/* ---------- Carrito ---------- */
+/* Cada set es pieza única: no hay cantidad que cambiar. */
+[data-dec], [data-inc] { display: none !important; }
+input[data-qty] { pointer-events: none; width: auto !important; border: 0 !important; background: transparent !important; padding: 0 !important; text-align: left !important; font-size: .8rem; color: var(--tinta-suave) !important; max-width: 3.2rem; }
+.pago-box { border-color: var(--linea); background: var(--crema); border-radius: 18px; }
+.pago-titulo, .pago-nota { color: var(--tinta-suave); }
+.pago-fila strong, .pago-leyenda { color: var(--cacao); }
+.pago-copiar { border-radius: 999px; border-color: var(--linea); color: var(--cacao); }
+.pago-copiar:hover { background: var(--durazno-suave); }
+.pago-medios { color: var(--cacao-2); }
+.pago-medios input[type="radio"], input[type="checkbox"] { accent-color: var(--terracota); }
+.outfit-card { border-color: var(--linea); border-radius: 18px; }
+.outfit-foto { aspect-ratio: 3 / 4; background-color: var(--crema-2); border-radius: 12px; }
+.outfit-nombre { color: var(--cacao); } .outfit-precio { color: var(--tinta-suave); }
+.field label { color: var(--tinta-suave); }
+.field input, .field textarea, .field select { border-color: var(--linea); border-radius: 14px; color: var(--cacao); padding: .65rem .9rem; }
+.aviso-carrito button { background: var(--cacao); border-radius: 999px; }
+#btnWhatsapp, #btnNequi { border-radius: 999px !important; }
+
+/* ---------- Páginas de apoyo ---------- */
+details { border-color: var(--linea) !important; border-radius: 18px !important; background: var(--blanco); }
+details summary { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; color: var(--cacao); }
+details[open] { box-shadow: var(--sombra); }
