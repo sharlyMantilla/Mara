@@ -195,8 +195,12 @@
 
       // Estado para paginación
       const params = new URLSearchParams(location.search);
-      let currentCat = params.get('cat') === FAV ? FAV : ALL;
-      let currentPage = currentCat === FAV ? Math.max(1, parseInt(params.get('page'),10) || 1) : 1;
+      const requestedCat = slug((params.get('cat') || ALL).trim());
+      const validCat = requestedCat === FAV || catList.includes(requestedCat);
+      const requestedPage = params.get('page') || '1';
+      let currentCat = validCat ? requestedCat : ALL;
+      let currentPage = validCat && /^[1-9]\d*$/.test(requestedPage) &&
+        Number.isSafeInteger(Number(requestedPage)) ? Number(requestedPage) : 1;
       let totalPages = 1;
 
       // Normalización de rutas problemáticas (casos puntuales)
@@ -295,14 +299,17 @@
         }
         updatePager(list.length);
         const url = new URL(location.href);
-        if (favoritesOnly) {
-          url.searchParams.set('cat', FAV);
-          url.searchParams.set('page', currentPage);
-        } else if (url.searchParams.get('cat') === FAV) {
-          url.searchParams.delete('cat');
-          url.searchParams.delete('page');
-        }
+        catBtn.childNodes[0].nodeValue = cat === ALL || favoritesOnly ? 'Categorías ' : pretty(cat) + ' ';
+        if (cat === ALL) url.searchParams.delete('cat');
+        else url.searchParams.set('cat', cat);
+        if (currentPage > 1) url.searchParams.set('page', currentPage);
+        else url.searchParams.delete('page');
         if (url.href !== location.href) history.replaceState(history.state, '', url);
+        // También se conserva la selección al copiar un enlace o abrirlo en otra pestaña.
+        const returnParams = new URLSearchParams(url.search);
+        returnParams.delete('id');
+        returnParams.set('cat', cat);
+        returnParams.set('page', currentPage);
         if (pageInput) { pageInput.min = 1; pageInput.max = totalPages; pageInput.value = currentPage; }
         if (pageTotal) { pageTotal.textContent = totalPages; }
         const start = (currentPage - 1) * itemsPerPage();
@@ -342,6 +349,9 @@
             `</div>`,
             `</div>`
           ].join('');
+          a.querySelectorAll('a[href^="p/"]').forEach(link => {
+            link.setAttribute('href', link.getAttribute('href') + '?' + returnParams.toString());
+          });
           grid.appendChild(a);
           const heart = a.querySelector('[data-fav]');
           heart.setAttribute('aria-label', 'Favorita · ' + name);
@@ -405,7 +415,6 @@
       favoritesBtn.addEventListener('click', ()=>{
         currentCat = currentCat === FAV ? ALL : FAV;
         currentPage = 1;
-        catBtn.childNodes[0].nodeValue = 'Categorías ';
         closeMenu();
         render();
       });
@@ -433,7 +442,6 @@
         e.preventDefault();
         closeMenu();
         const c = btn.dataset.cat;
-        catBtn.childNodes[0].nodeValue = (c===ALL ? 'Categorías' : pretty(c) + ' ');
         currentCat = c;
         currentPage = 1;
         render(currentCat);

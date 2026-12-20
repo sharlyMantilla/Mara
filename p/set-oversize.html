@@ -402,12 +402,14 @@
         (function(){
           function buildBackHref(){
             try{
-              const saved = JSON.parse(sessionStorage.getItem('mara:lastShop') || 'null');
-              const cat = new URLSearchParams(location.search).get('cat') || (saved && saved.cat) || '';
-              const page = new URLSearchParams(location.search).get('page') || (saved && saved.page) || '';
-              const sp = new URLSearchParams();
-              if (cat) sp.set('cat', cat);
-              if (page) sp.set('page', page);
+              const sp = new URLSearchParams(location.search);
+              sp.delete('id');
+              if (!sp.has('cat') && !sp.has('page')) {
+                let saved;
+                try { saved = JSON.parse(sessionStorage.getItem('mara:lastShop')); } catch {}
+                if (saved?.cat) sp.set('cat', saved.cat);
+                if (saved?.page) sp.set('page', saved.page);
+              }
               const href = 'tienda.html' + (sp.toString() ? ('?' + sp.toString()) : '');
               document.querySelectorAll('a[href$="tienda.html"], a.js-back-shop').forEach(a => { a.setAttribute('href', href); });
             }catch{}
