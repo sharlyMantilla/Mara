@@ -31,6 +31,12 @@
   <meta name="twitter:description" content="Atención por WhatsApp e Instagram. ¡Hablemos!" />
   <meta name="twitter:image" content="https://marasport.netlify.app/assets/og-image.jpg" />
   <link rel="icon" type="image/svg+xml" href="icono.svg" />
+  <style>
+    #contactForm [aria-invalid="true"]{ border-color:#dc2626; box-shadow:0 0 0 2px rgba(220,38,38,.25); }
+    .contact-warn{ font-size:14px; font-weight:600; color:#dc2626; margin:0; }
+    .contact-warn[hidden], .contact-ready[hidden]{ display:none; }
+    .contact-ready{ display:inline-block; font-size:14px; font-weight:600; color:#18181b; text-decoration:underline; margin-left:12px; }
+  </style>
   <link rel="stylesheet" href="assets/tailwind.css" />
 </head>
 <body class="bg-[var(--brand-bg)] text-[var(--brand-text)] overflow-x-hidden">
@@ -88,20 +94,25 @@
           <a href="https://wa.me/573155964247?text=Hola%20Dariela,%20quiero%20hacer%20un%20pedido" class="inline-flex items-center justify-center rounded-xl px-6 py-3 font-semibold btn-primary">WhatsApp 315 596 4247</a>
           <p class="text-zinc-600">Instagram: <a href="https://instagram.com/marasporfit_" class="underline" target="_blank" rel="noopener">@marasporfit_</a></p>
         </div>
-        <form class="space-y-4 bg-white rounded-2xl p-6 border border-zinc-200">
+        <form id="contactForm" novalidate class="space-y-4 bg-white rounded-2xl p-6 border border-zinc-200">
           <div>
-            <label class="block text-sm text-zinc-600 mb-1">Nombre</label>
-            <input type="text" class="w-full rounded-lg border border-zinc-200 px-3 py-2" placeholder="Tu nombre" />
+            <label for="cName" class="block text-sm text-zinc-600 mb-1">Nombre</label>
+            <input id="cName" name="nombre" type="text" autocomplete="name" required class="w-full rounded-lg border border-zinc-200 px-3 py-2" placeholder="Tu nombre" />
           </div>
           <div>
-            <label class="block text-sm text-zinc-600 mb-1">Correo</label>
-            <input type="email" class="w-full rounded-lg border border-zinc-200 px-3 py-2" placeholder="tunombre@email.com" />
+            <label for="cEmail" class="block text-sm text-zinc-600 mb-1">Correo (opcional)</label>
+            <input id="cEmail" name="correo" type="email" autocomplete="email" class="w-full rounded-lg border border-zinc-200 px-3 py-2" placeholder="tunombre@email.com" />
           </div>
           <div>
-            <label class="block text-sm text-zinc-600 mb-1">Mensaje</label>
-            <textarea rows="4" class="w-full rounded-lg border border-zinc-200 px-3 py-2" placeholder="¿Cómo podemos ayudarte?"></textarea>
+            <label for="cMsg" class="block text-sm text-zinc-600 mb-1">Mensaje</label>
+            <textarea id="cMsg" name="mensaje" rows="4" required class="w-full rounded-lg border border-zinc-200 px-3 py-2" placeholder="¿Cómo podemos ayudarte?"></textarea>
           </div>
-          <button type="submit" class="inline-flex items-center justify-center rounded-xl px-6 py-3 font-semibold btn-primary">Enviar</button>
+          <p id="cWarn" class="contact-warn" hidden role="alert"></p>
+          <div>
+            <button id="cSubmit" type="submit" class="inline-flex items-center justify-center rounded-xl px-6 py-3 font-semibold btn-primary">Enviar por WhatsApp</button>
+            <a id="cReadyLink" class="contact-ready" hidden target="_blank" rel="noopener noreferrer">Abrir en WhatsApp</a>
+          </div>
+          <p class="text-xs text-zinc-500">Se abrirá WhatsApp con tu consulta redactada para enviarla directo a Mara.</p>
         </form>
       </div>
     </section>
@@ -181,6 +192,73 @@
       btn.addEventListener('click', () => { menu.classList.contains('hidden') ? openMenu() : closeMenu(); });
       menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.classList.contains('hidden')) closeMenu(); });
+    })();
+
+    // Formulario de contacto: valida nombre y mensaje, y envía la consulta armada a WhatsApp
+    (function () {
+      const PHONE = '573155964247';
+      const form = document.getElementById('contactForm');
+      const fName = document.getElementById('cName');
+      const fEmail = document.getElementById('cEmail');
+      const fMsg = document.getElementById('cMsg');
+      const warn = document.getElementById('cWarn');
+      const readyLink = document.getElementById('cReadyLink');
+      if (!form || !fName || !fEmail || !fMsg || !warn) return;
+
+      const cleanLine = s => String(s || '').trim().replace(/[\r\n]+/g, ' ');
+      const cleanMsg = s => String(s || '').trim().replace(/\r\n/g, '\n');
+
+      function validar() {
+        const nombre = cleanLine(fName.value);
+        const correo = cleanLine(fEmail.value);
+        const mensaje = cleanMsg(fMsg.value);
+        const faltan = [];
+        if (!nombre) faltan.push([fName, 'nombre']);
+        if (correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) faltan.push([fEmail, 'correo válido']);
+        if (!mensaje) faltan.push([fMsg, 'mensaje']);
+        return { nombre, correo, mensaje, faltan };
+      }
+
+      function pintarAviso(faltan, enfocar) {
+        [fName, fEmail, fMsg].forEach(el => el.removeAttribute('aria-invalid'));
+        faltan.forEach(([el]) => el.setAttribute('aria-invalid', 'true'));
+        warn.textContent = faltan.length ? 'Completa: ' + faltan.map(([, txt]) => txt).join(', ') + '.' : '';
+        warn.hidden = !faltan.length;
+        if (enfocar && faltan.length) { try { faltan[0][0].focus(); } catch {} }
+      }
+
+      function armarHref({ nombre, correo, mensaje }) {
+        const lineas = [
+          'Hola Dariela, te escribo desde Contacto de Mara:',
+          'Nombre: ' + nombre,
+        ];
+        if (correo) lineas.push('Correo: ' + correo);
+        lineas.push('Mensaje: ' + mensaje);
+        lineas.push('Origen: Contacto');
+        return 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(lineas.join('\n'));
+      }
+
+      [fName, fEmail, fMsg].forEach(el => el.addEventListener('input', () => {
+        if (!warn.hidden) pintarAviso(validar().faltan, false);
+        if (readyLink) readyLink.hidden = true;
+      }));
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const estado = validar();
+        if (estado.faltan.length) {
+          pintarAviso(estado.faltan, true);
+          if (readyLink) readyLink.hidden = true;
+          return;
+        }
+        pintarAviso([], false);
+        const href = armarHref(estado);
+        if (readyLink) {
+          readyLink.setAttribute('href', href);
+          readyLink.hidden = false;
+        }
+        try { window.open(href, '_blank', 'noopener,noreferrer'); } catch {}
+      });
     })();
   </script>
   <script src="assets/header-scroll.js" defer></script>
