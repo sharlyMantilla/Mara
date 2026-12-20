@@ -14,6 +14,7 @@
   <script src="assets/products.js" defer></script>
   <script src="assets/cart.js" defer></script>
   <script src="assets/producto-pedido.js" defer></script>
+  <script src="assets/producto-barra-movil.js" defer></script>
   <script src="assets/card-size-picker.js" defer></script>
   <script src="assets/producto-seo.js" defer></script>
   <script src="assets/producto-ficha.js" defer></script>
@@ -72,6 +73,15 @@
     .guia-pasos{margin:0;padding-left:20px;list-style:decimal;display:grid;gap:4px;font-size:14px;color:#3f3f46}
     .guia-nota{font-size:13px;color:#52525b;margin:14px 0}
     .guia-wa{display:block;text-align:center;background:var(--brand-primary);color:#0b0b0c;font-weight:700;border-radius:12px;padding:13px 16px;text-decoration:none}
+    .not-found-wrap{max-width:80rem;margin:0 auto;padding:24px 24px 64px}
+    .not-found-wrap[hidden]{display:none}
+    .not-found-box{max-width:560px;margin:0 auto;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);border-radius:20px;padding:28px 24px;text-align:center}
+    .not-found-box h1{font-size:24px;font-weight:800;margin:0 0 10px;color:#fff}
+    .not-found-box p{font-size:15px;line-height:1.5;color:#d4d4d8;margin:0 0 22px}
+    .not-found-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+    .not-found-btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:12px 20px;font-weight:700;text-decoration:none}
+    .not-found-btn-sec{border:1px solid rgba(255,255,255,.22);color:#fff;background:transparent}
+    .not-found-btn-sec:hover{background:rgba(255,255,255,.08)}
   </style>
   <link rel="stylesheet" href="assets/tailwind.css" />
 </head>
@@ -122,7 +132,18 @@
       <span class="text-zinc-200">Producto</span>
     </nav>
 
-    <section class="max-w-7xl mx-auto px-4 md:px-6 pb-16 grid gap-8 md:grid-cols-2 md:items-stretch">
+    <div id="productNotFound" class="not-found-wrap" hidden role="region" aria-label="Prenda no disponible" aria-live="polite">
+      <div class="not-found-box">
+        <h1>Esta prenda no está disponible</h1>
+        <p>El enlace puede estar incompleto o corresponder a una referencia que ya no figura en el catálogo. Explora la tienda para ver las prendas actuales o escríbenos por WhatsApp y te ayudamos.</p>
+        <div class="not-found-actions">
+          <a id="notFoundShop" href="tienda.html" class="not-found-btn btn-primary">Volver a la tienda</a>
+          <a id="notFoundWhats" href="https://wa.me/573155964247?text=Hola%20Dariela%2C%20entr%C3%A9%20a%20un%20enlace%20de%20prenda%20que%20no%20est%C3%A1%20disponible%20y%20quiero%20consultar%20opciones%20en%20Mara." target="_blank" rel="noopener noreferrer" class="not-found-btn not-found-btn-sec">Consultar por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="productDetail" class="max-w-7xl mx-auto px-4 md:px-6 pb-16 grid gap-8 md:grid-cols-2 md:items-stretch">
       <div class="space-y-3">
         <div id="pMain" class="w-full overflow-hidden aspect-[4/3] rounded-2xl border border-zinc-200 img-ph shine cursor-zoom-in" style="background:url('productos/camiseta oversize - blanca 1.webp') center/cover" role="button" tabindex="0" aria-label="Ampliar imagen del producto"></div>
         <div id="pThumbs" class="grid grid-cols-4 gap-3"></div>
@@ -224,7 +245,7 @@
     </section>
 
     <!-- Productos relacionados (Carrusel) -->
-    <section class="max-w-7xl mx-auto px-4 md:px-6 pb-20">
+    <section id="relatedSection" class="max-w-7xl mx-auto px-4 md:px-6 pb-20">
       <div class="flex items-center justify-between mb-3">
         <h2 class="text-xl md:text-2xl font-bold">Productos relacionados</h2>
         <div class="flex gap-2">
@@ -404,7 +425,8 @@
 
        const params = new URLSearchParams(location.search);
        const pathIdMatch = (location.pathname || '').match(/\/p\/([^/]+)\.html$/i);
-       const id = window.STATIC_PRODUCT_ID || params.get('id') || (pathIdMatch ? decodeURIComponent(pathIdMatch[1]) : '') || 'set-oversize';
+       const rawId = (window.STATIC_PRODUCT_ID || params.get('id') || (pathIdMatch ? decodeURIComponent(pathIdMatch[1]) : '') || '').trim();
+       const id = rawId === 'camiseta-oversize-negra-4' ? 'camiseta-oversize-negra' : rawId;
        const list = window.PRODUCTS || [];
        // Normalizar rutas problemáticas puntuales
        function normalizeProduct(p){
@@ -420,11 +442,33 @@
          }
          return p;
        }
-       let product = normalizeProduct(list.find(p => p.id === id) || list[0]);
-       if (!product || product.id === 'camiseta-oversize-negra-4') {
-         product = normalizeProduct(list.find(p => p.id === 'camiseta-oversize-negra') || list[0]);
+       const found = id ? list.find(p => p && p.id === id) : null;
+       let product = found ? normalizeProduct(found) : null;
+       if (!product) {
+         window.CURRENT_PRODUCT = null;
+         window.PRODUCT_NOT_FOUND = true;
+         document.title = 'Prenda no disponible | Mara';
+         const detail = document.getElementById('productDetail');
+         const relatedSec = document.getElementById('relatedSection');
+         const notFound = document.getElementById('productNotFound');
+         if (detail) detail.classList.add('hidden');
+         if (relatedSec) relatedSec.classList.add('hidden');
+         if (notFound) notFound.hidden = false;
+         const mainEl = document.getElementById('pMain');
+         if (mainEl) mainEl.style.background = '';
+         const titleEl = document.getElementById('pTitle');
+         if (titleEl) titleEl.textContent = 'Prenda no disponible';
+         const priceEl = document.getElementById('pPrice');
+         if (priceEl) priceEl.textContent = '';
+         const buyEl = document.getElementById('buyWhats');
+         if (buyEl) { buyEl.hidden = true; buyEl.setAttribute('aria-disabled', 'true'); buyEl.removeAttribute('href'); }
+         const addEl = document.getElementById('addToCart');
+         if (addEl) addEl.disabled = true;
+         const loveEl = document.getElementById('loveBtn');
+         if (loveEl) loveEl.disabled = true;
+         return;
        }
-       if (!product) return;
+       window.PRODUCT_NOT_FOUND = false;
        window.CURRENT_PRODUCT = product; // disponible para otras funciones
        document.title = `${product.name} | Mara`;
        const $ = (s) => document.querySelector(s);
@@ -544,98 +588,7 @@
             updateArrows();
           }catch{}
         })();
-      })();
-
-     // Me encanta (contador infinito)
-     (function(){
-       const btn = document.getElementById('loveBtn');
-       const countEl = document.getElementById('loveCount');
-       if (!btn || !countEl) return;
-       const params = new URLSearchParams(location.search);
-       const pid = window.STATIC_PRODUCT_ID
-         || (window.CURRENT_PRODUCT && window.CURRENT_PRODUCT.id)
-         || params.get('id')
-         || (Array.isArray(window.PRODUCTS) && window.PRODUCTS[0] && window.PRODUCTS[0].id)
-         || 'default';
-       const key = `mara_love_${pid}`;
-       let count = 0;
-       try {
-         const stored = localStorage.getItem(key);
-         if (stored) count = parseInt(stored, 10) || 0;
-       } catch {}
-       countEl.textContent = String(count);
-       btn.addEventListener('click', () => {
-         count++;
-         countEl.textContent = String(count);
-         try { localStorage.setItem(key, String(count)); } catch {}
-         btn.classList.add('scale-125','text-[var(--brand-primary)]');
-         setTimeout(() => { btn.classList.remove('scale-125'); }, 150);
-       });
-     })();
-
-     // Lightbox de producto: al hacer click en imagen principal
-     (function(){
-       const lbHtml = `\
-  <div id="plightbox" class="fixed inset-0 z-50 hidden" aria-hidden="true" role="dialog" aria-label="Vista ampliada de producto">\
-    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>\
-    <div class="absolute inset-0 flex items-center justify-center">\
-      <img id="plbImg" src="" alt="Producto" class="max-w-[90vw] max-h-[90vh] rounded-xl shadow-2xl" />\
-    </div>\
-    <button id="plbClose" aria-label="Cerrar" class="absolute top-4 right-4 rounded-full p-2 bg-white/10 text-white hover:bg-white/20">\
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>\
-    </button>\
-    <button id="plbPrev" aria-label="Anterior" class="absolute left-4 top-1/2 -translate-y-1/2 rounded-full p-2 bg-white/10 text-white hover:bg-white/20">\
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>\
-    </button>\
-    <button id="plbNext" aria-label="Siguiente" class="absolute right-4 top-1/2 -translate-y-1/2 rounded-full p-2 bg-white/10 text-white hover:bg-white/20">\
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>\
-    </button>\
-  </div>`;
-       document.body.insertAdjacentHTML('beforeend', lbHtml);
-       const lb = document.getElementById('plightbox');
-       const img = document.getElementById('plbImg');
-       const prev = document.getElementById('plbPrev');
-       const next = document.getElementById('plbNext');
-       const close = document.getElementById('plbClose');
-       const main = document.getElementById('pMain');
-       if (!lb || !img || !prev || !next || !close || !main) return;
-       function urls(){
-         if (window.CURRENT_PRODUCT && Array.isArray(window.CURRENT_PRODUCT.images)) {
-           return window.CURRENT_PRODUCT.images;
-         }
-         const list = window.PRODUCTS;
-         if (Array.isArray(list) && list.length) {
-           const pid = new URLSearchParams(location.search).get('id') || list[0].id;
-           const p = list.find(x => x.id === pid) || list[0];
-           return Array.isArray(p.images) ? p.images : [];
-         }
-         return [];
-       }
-       let index = 0;
-       function open(i){ index = i; update(); lb.classList.remove('hidden'); lb.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open'); close.focus(); }
-       function closeLb(){ lb.classList.add('hidden'); lb.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-open'); }
-       function update(){ const list = urls(); if (!list.length) return; if (index<0) index=0; if (index>list.length-1) index=list.length-1; img.src = list[index]; }
-       // abrir desde imagen principal según data-idx actual
-       main.addEventListener('click', () => { const i = parseInt(main.dataset.idx || '0', 10); open(isNaN(i)?0:i); });
-       // accesibilidad: abrir con Enter o Espacio cuando pMain tiene foco
-       main.addEventListener('keydown', (e) => {
-         if (e.key === 'Enter' || e.key === ' ') {
-           e.preventDefault();
-           const i = parseInt(main.dataset.idx || '0', 10);
-           open(isNaN(i)?0:i);
-         }
-       });
-       prev.addEventListener('click',()=>{ if(index>0){ index--; update(); } });
-       next.addEventListener('click',()=>{ const list = urls(); if(index<list.length-1){ index++; update(); } });
-       close.addEventListener('click', closeLb);
-       lb.addEventListener('click', (e)=>{ if (e.target === lb) closeLb(); });
-       document.addEventListener('keydown', (e)=>{
-         if (lb.classList.contains('hidden')) return;
-         if (e.key === 'Escape') closeLb();
-         if (e.key === 'ArrowLeft' && index>0) { index--; update(); }
-         if (e.key === 'ArrowRight') { const list = urls(); if(index<list.length-1){ index++; update(); } }
-       });
-     })();
+      });
   </script>
   <script src="assets/header-scroll.js" defer></script>
   <script src="assets/whatsapp.js" defer></script>
@@ -650,9 +603,14 @@
       function load(key){ try { return JSON.parse(localStorage.getItem(key)||'{}'); } catch { return {}; } }
       function save(key, map){ try { localStorage.setItem(key, JSON.stringify(map)); } catch {} }
       function getId(){
-        return (window.CURRENT_PRODUCT && window.CURRENT_PRODUCT.id)
-          || new URLSearchParams(location.search).get('id')
-          || (Array.isArray(window.PRODUCTS) && window.PRODUCTS[0] && window.PRODUCTS[0].id);
+        if (window.PRODUCT_NOT_FOUND) return null;
+        if (window.CURRENT_PRODUCT && window.CURRENT_PRODUCT.id) return window.CURRENT_PRODUCT.id;
+        const list = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
+        const pathMatch = (location && location.pathname || '').match(/\/p\/([^/]+)\.html$/i);
+        const raw = (window.STATIC_PRODUCT_ID || new URLSearchParams(location.search).get('id') || (pathMatch ? decodeURIComponent(pathMatch[1]) : '') || '').trim();
+        const norm = raw === 'camiseta-oversize-negra-4' ? 'camiseta-oversize-negra' : raw;
+        const found = norm ? list.find(p => p && p.id === norm) : null;
+        return found ? found.id : null;
       }
       function setCount(n){ const span = document.getElementById('loveCount'); if (span) span.textContent = String(Math.max(0, n|0)); }
       function setLikedUI(on){
@@ -719,13 +677,8 @@
     // Lightbox robusto: crea/rehidrata y abre con animación al hacer click en #pMain
     (function(){
       function images(){
+        if (window.PRODUCT_NOT_FOUND) return [];
         if (window.CURRENT_PRODUCT && Array.isArray(window.CURRENT_PRODUCT.images)) return window.CURRENT_PRODUCT.images;
-        const list = window.PRODUCTS;
-        if (Array.isArray(list) && list.length){
-          const pid = new URLSearchParams(location.search).get('id') || list[0].id;
-          const p = list.find(x => x && x.id === pid) || list[0];
-          return Array.isArray(p.images) ? p.images : [];
-        }
         return [];
       }
       function ensureLB(){
@@ -752,7 +705,7 @@
         }
         return document.getElementById('plightbox');
       }
-      let index = 0;
+      let index = 0, teclas = null;
       function openAt(i){
         const lb = ensureLB();
         const img = document.getElementById('plbImg');
@@ -776,12 +729,15 @@
         if (next) next.onclick = ()=>{ if (index<list.length-1){ index++; update(); } };
         if (close) close.onclick = closeLb;
         lb.onclick = (e)=>{ if (e.target === lb) closeLb(); };
-        document.addEventListener('keydown', function onKey(e){
+        // Un solo manejador de teclado: al reabrir se quita el anterior para no avanzar dos fotos
+        if (teclas) document.removeEventListener('keydown', teclas);
+        teclas = function onKey(e){
           if (lb.classList.contains('hidden')) { document.removeEventListener('keydown', onKey); return; }
           if (e.key === 'Escape') closeLb();
           if (e.key === 'ArrowLeft' && index>0) { index--; update(); }
           if (e.key === 'ArrowRight' && index<list.length-1) { index++; update(); }
-        });
+        };
+        document.addEventListener('keydown', teclas);
         // click en la imagen para avanzar (desktop/móvil)
         img.onclick = ()=>{ if (index<list.length-1){ index++; } else { index = 0; } img.src = list[index]; };
       }

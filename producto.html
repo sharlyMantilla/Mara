@@ -586,89 +586,7 @@
             updateArrows();
           }catch{}
         })();
-      })();
-
-     // Me encanta (contador infinito)
-     (function(){
-       const btn = document.getElementById('loveBtn');
-       const countEl = document.getElementById('loveCount');
-       if (!btn || !countEl) return;
-       if (window.PRODUCT_NOT_FOUND || !window.CURRENT_PRODUCT || !window.CURRENT_PRODUCT.id) return;
-       const pid = window.CURRENT_PRODUCT.id;
-       const key = `mara_love_${pid}`;
-       let count = 0;
-       try {
-         const stored = localStorage.getItem(key);
-         if (stored) count = parseInt(stored, 10) || 0;
-       } catch {}
-       countEl.textContent = String(count);
-       btn.addEventListener('click', () => {
-         count++;
-         countEl.textContent = String(count);
-         try { localStorage.setItem(key, String(count)); } catch {}
-         btn.classList.add('scale-125','text-[var(--brand-primary)]');
-         setTimeout(() => { btn.classList.remove('scale-125'); }, 150);
-       });
-     })();
-
-     // Lightbox de producto: al hacer click en imagen principal
-     (function(){
-       const lbHtml = `\
-  <div id="plightbox" class="fixed inset-0 z-50 hidden" aria-hidden="true" role="dialog" aria-label="Vista ampliada de producto">\
-    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>\
-    <div class="absolute inset-0 flex items-center justify-center">\
-      <img id="plbImg" src="" alt="Producto" class="max-w-[90vw] max-h-[90vh] rounded-xl shadow-2xl" />\
-    </div>\
-    <button id="plbClose" aria-label="Cerrar" class="absolute top-4 right-4 rounded-full p-2 bg-white/10 text-white hover:bg-white/20">\
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>\
-    </button>\
-    <button id="plbPrev" aria-label="Anterior" class="absolute left-4 top-1/2 -translate-y-1/2 rounded-full p-2 bg-white/10 text-white hover:bg-white/20">\
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>\
-    </button>\
-    <button id="plbNext" aria-label="Siguiente" class="absolute right-4 top-1/2 -translate-y-1/2 rounded-full p-2 bg-white/10 text-white hover:bg-white/20">\
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>\
-    </button>\
-  </div>`;
-       document.body.insertAdjacentHTML('beforeend', lbHtml);
-       const lb = document.getElementById('plightbox');
-       const img = document.getElementById('plbImg');
-       const prev = document.getElementById('plbPrev');
-       const next = document.getElementById('plbNext');
-       const close = document.getElementById('plbClose');
-       const main = document.getElementById('pMain');
-       if (!lb || !img || !prev || !next || !close || !main) return;
-       function urls(){
-         if (window.PRODUCT_NOT_FOUND) return [];
-         if (window.CURRENT_PRODUCT && Array.isArray(window.CURRENT_PRODUCT.images)) {
-           return window.CURRENT_PRODUCT.images;
-         }
-         return [];
-       }
-       let index = 0;
-       function open(i){ index = i; update(); lb.classList.remove('hidden'); lb.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open'); close.focus(); }
-       function closeLb(){ lb.classList.add('hidden'); lb.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-open'); }
-       function update(){ const list = urls(); if (!list.length) return; if (index<0) index=0; if (index>list.length-1) index=list.length-1; img.src = list[index]; }
-       // abrir desde imagen principal según data-idx actual
-       main.addEventListener('click', () => { const i = parseInt(main.dataset.idx || '0', 10); open(isNaN(i)?0:i); });
-       // accesibilidad: abrir con Enter o Espacio cuando pMain tiene foco
-       main.addEventListener('keydown', (e) => {
-         if (e.key === 'Enter' || e.key === ' ') {
-           e.preventDefault();
-           const i = parseInt(main.dataset.idx || '0', 10);
-           open(isNaN(i)?0:i);
-         }
-       });
-       prev.addEventListener('click',()=>{ if(index>0){ index--; update(); } });
-       next.addEventListener('click',()=>{ const list = urls(); if(index<list.length-1){ index++; update(); } });
-       close.addEventListener('click', closeLb);
-       lb.addEventListener('click', (e)=>{ if (e.target === lb) closeLb(); });
-       document.addEventListener('keydown', (e)=>{
-         if (lb.classList.contains('hidden')) return;
-         if (e.key === 'Escape') closeLb();
-         if (e.key === 'ArrowLeft' && index>0) { index--; update(); }
-         if (e.key === 'ArrowRight') { const list = urls(); if(index<list.length-1){ index++; update(); } }
-       });
-     })();
+      });
   </script>
   <script src="assets/header-scroll.js" defer></script>
   <script src="assets/whatsapp.js" defer></script>
@@ -785,7 +703,7 @@
         }
         return document.getElementById('plightbox');
       }
-      let index = 0;
+      let index = 0, teclas = null;
       function openAt(i){
         const lb = ensureLB();
         const img = document.getElementById('plbImg');
@@ -809,12 +727,15 @@
         if (next) next.onclick = ()=>{ if (index<list.length-1){ index++; update(); } };
         if (close) close.onclick = closeLb;
         lb.onclick = (e)=>{ if (e.target === lb) closeLb(); };
-        document.addEventListener('keydown', function onKey(e){
+        // Un solo manejador de teclado: al reabrir se quita el anterior para no avanzar dos fotos
+        if (teclas) document.removeEventListener('keydown', teclas);
+        teclas = function onKey(e){
           if (lb.classList.contains('hidden')) { document.removeEventListener('keydown', onKey); return; }
           if (e.key === 'Escape') closeLb();
           if (e.key === 'ArrowLeft' && index>0) { index--; update(); }
           if (e.key === 'ArrowRight' && index<list.length-1) { index++; update(); }
-        });
+        };
+        document.addEventListener('keydown', teclas);
         // click en la imagen para avanzar (desktop/móvil)
         img.onclick = ()=>{ if (index<list.length-1){ index++; } else { index = 0; } img.src = list[index]; };
       }
