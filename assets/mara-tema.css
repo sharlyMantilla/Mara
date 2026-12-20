@@ -311,3 +311,8 @@ article [data-add] { border-radius: 999px !important; font-size: .9rem; }
 /* Páginas interiores: encabezado de página */
 main > section:first-child h1 { font-size: clamp(2.2rem, 1.5rem + 3vw, 3.6rem); line-height: 1; letter-spacing: -.04em; }
 main section.bg-white { background: var(--crema); }
+
+/* Aparición al bajar: más corta y discreta */
+.reveal { transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+.reveal.in { transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal, .slide-in-left, .slide-in-right { opacity: 1 !important; transform: none !important; transition: none !important; } }
