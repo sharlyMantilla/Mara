@@ -11,6 +11,8 @@
 window.MARA_INVENTARIO = {
   categoriasConExistencias: ['sets'],
   vendidos: [],
+  // Sets que hoy no están en inventario: se muestran como «Próximamente». Borra uno de aquí cuando vuelva a haber.
+  porLlegar: ['set-oversize', 'set-short-top', 'set-arequipe', 'set-azul-oscuro', 'set-bage', 'set-licra-larga-celeste', 'set-rojo', 'set-rosado'],
   tallas: {},
   unidadesPorPrenda: 1
 };
@@ -32,6 +34,7 @@ window.MARA_INVENTARIO = {
     var con = (c.categoriasConExistencias || []).map(norm);
     var tiene = (p.cats || []).some(function(k){ return con.indexOf(norm(k)) >= 0; });
     if (!tiene) return 'pronto';
+    if ((c.porLlegar || []).indexOf(p.id) >= 0) return 'pronto';
     return (c.vendidos || []).indexOf(p.id) >= 0 ? 'vendido' : 'disponible';
   }
   function disponible(x){ return estado(x) === 'disponible'; }

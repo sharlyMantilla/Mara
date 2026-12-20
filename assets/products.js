@@ -10,6 +10,277 @@ window.MARA_PRICES = Object.freeze({
 // Catálogo básico (extensible) utilizado por tienda e producto
 // id: slug único; price: número en COP; images: [principal, ...thumbs]
 window.PRODUCTS = [
+  // --- Sets del banco de fotos (inventario real: una unidad de cada uno). Precios del catálogo de mayo. ---
+  {
+    id: 'set-camiseta-gris-licra-negra',
+    name: 'Set camiseta gris + licra negra',
+    price: 95000,
+    cats: ['sets'],
+    tipo: 'licra larga',
+    images: [
+      'productos/banco/look-01-1.webp'
+    ]
+  },
+  {
+    id: 'set-camiseta-naranja-licra-negra',
+    name: 'Set camiseta naranja + licra negra',
+    price: 95000,
+    cats: ['sets'],
+    tipo: 'licra larga',
+    images: [
+      'productos/banco/look-02-1.webp'
+    ]
+  },
+  {
+    id: 'set-gym-mode-licra-negra',
+    name: 'Set Gym Mode + licra negra',
+    price: 95000,
+    cats: ['sets'],
+    tipo: 'licra larga',
+    images: [
+      'productos/banco/look-03-1.webp',
+      'productos/banco/look-03-2.webp'
+    ]
+  },
+  {
+    id: 'set-new-york-falda-short-roja',
+    name: 'Set New York + falda short roja',
+    price: 85000,
+    cats: ['sets'],
+    tipo: 'falda deportiva',
+    images: [
+      'productos/banco/look-04-1.webp'
+    ]
+  },
+  {
+    id: 'set-gym-rat-licra-tie-dye-morada',
+    name: 'Set Gym Rat + licra tie-dye morada',
+    price: 95000,
+    cats: ['sets'],
+    tipo: 'licra larga',
+    images: [
+      'productos/banco/look-05-1.webp',
+      'productos/banco/look-05-2.webp',
+      'productos/banco/look-05-3.webp',
+      'productos/banco/look-05-4.webp',
+      'productos/banco/look-05-5.webp',
+      'productos/banco/look-05-6.webp'
+    ]
+  },
+  {
+    id: 'set-camiseta-blanca-falda-short-negra',
+    name: 'Set camiseta blanca + falda short negra',
+    price: 85000,
+    cats: ['sets'],
+    tipo: 'falda deportiva',
+    images: [
+      'productos/banco/look-06-1.webp'
+    ]
+  },
+  {
+    id: 'set-new-york-falda-short-negra',
+    name: 'Set New York + falda short negra',
+    price: 85000,
+    cats: ['sets'],
+    tipo: 'falda deportiva',
+    images: [
+      'productos/banco/look-07-1.webp'
+    ]
+  },
+  {
+    id: 'set-gym-mode-falda-short-negra',
+    name: 'Set Gym Mode + falda short negra',
+    price: 85000,
+    cats: ['sets'],
+    tipo: 'falda deportiva',
+    images: [
+      'productos/banco/look-08-1.webp',
+      'productos/banco/look-08-2.webp'
+    ]
+  },
+  {
+    id: 'enterizo-azul-manga-corta',
+    name: 'Enterizo azul manga corta',
+    price: 75000,
+    cats: ['sets'],
+    tipo: 'enterizo',
+    images: [
+      'productos/banco/look-09-1.webp'
+    ]
+  },
+  {
+    id: 'set-camiseta-blanca-falda-short-gris-gorra',
+    name: 'Set camiseta blanca + falda short gris + gorra',
+    price: 95000,
+    cats: ['sets'],
+    tipo: 'falda deportiva',
+    images: [
+      'productos/banco/look-10-1.webp',
+      'productos/banco/look-10-2.webp'
+    ]
+  },
+  {
+    id: 'set-top-short-azul-turquesa',
+    name: 'Set top + short azul turquesa',
+    price: 85000,
+    cats: ['sets'],
+    tipo: 'top y short',
+    images: [
+      'productos/banco/look-11-1.webp'
+    ]
+  },
+  {
+    id: 'set-camiseta-gris-licra-verde-oliva',
+    name: 'Set camiseta gris + licra verde oliva',
+    price: 95000,
+    cats: ['sets'],
+    tipo: 'licra larga',
+    images: [
+      'productos/banco/look-12-1.webp',
+      'productos/banco/look-12-2.webp'
+    ]
+  },
+  {
+    id: 'set-camiseta-gris-short-tie-dye-rojo',
+    name: 'Set camiseta gris + short tie-dye rojo',
+    price: 85000,
+    cats: ['sets'],
+    tipo: 'licra corta',
+    images: [
+      'productos/banco/look-13-1.webp',
+      'productos/banco/look-13-2.webp',
+      'productos/banco/look-13-3.webp'
+    ]
+  },
+  {
+    id: 'set-camiseta-negra-falda-short-fucsia',
+    name: 'Set camiseta negra + falda short fucsia',
+    price: 85000,
+    cats: ['sets'],
+    tipo: 'falda deportiva',
+    images: [
+      'productos/banco/look-14-1.webp'
+    ]
+  },
+  {
+    id: 'set-chaqueta-negra-licra-rosa',
+    name: 'Set chaqueta negra + licra rosa',
+    price: 95000,
+    cats: ['sets'],
+    tipo: 'licra larga',
+    images: [
+      'productos/banco/look-15-1.webp',
+      'productos/banco/look-15-2.webp',
+      'productos/banco/look-15-3.webp'
+    ]
+  },
+  {
+    id: 'set-camiseta-amarilla-licra-tie-dye-blanca',
+    name: 'Set camiseta amarilla + licra tie-dye blanca',
+    price: 95000,
+    cats: ['sets'],
+    tipo: 'licra larga',
+    images: [
+      'productos/banco/look-16-1.webp',
+      'productos/banco/look-16-2.webp'
+    ]
+  },
+  {
+    id: 'set-camiseta-beige-licra-tie-dye-vinotinto',
+    name: 'Set camiseta beige + licra tie-dye vinotinto',
+    price: 95000,
+    cats: ['sets'],
+    tipo: 'licra larga',
+    images: [
+      'productos/banco/look-17-1.webp'
+    ]
+  },
+  {
+    id: 'set-camiseta-blanca-ojos-falda-short-negra',
+    name: 'Set camiseta blanca «ojos» + falda short negra',
+    price: 85000,
+    cats: ['sets'],
+    tipo: 'falda deportiva',
+    images: [
+      'productos/banco/look-18-1.webp',
+      'productos/banco/look-18-2.webp',
+      'productos/banco/look-18-3.webp'
+    ]
+  },
+  {
+    id: 'set-camiseta-negra-falda-short-blanca',
+    name: 'Set camiseta negra + falda short blanca',
+    price: 85000,
+    cats: ['sets'],
+    tipo: 'falda deportiva',
+    images: [
+      'productos/banco/look-19-1.webp'
+    ]
+  },
+  {
+    id: 'set-camiseta-blanca-falda-short-verde-oscuro-gorra',
+    name: 'Set camiseta blanca + falda short verde oscuro + gorra',
+    price: 95000,
+    cats: ['sets'],
+    tipo: 'falda deportiva',
+    images: [
+      'productos/banco/look-20-1.webp'
+    ]
+  },
+  {
+    id: 'enterizo-rosa-palo-manga-larga',
+    name: 'Enterizo rosa palo manga larga',
+    price: 85000,
+    cats: ['sets'],
+    tipo: 'enterizo',
+    images: [
+      'productos/banco/look-21-1.webp',
+      'productos/banco/look-21-2.webp',
+      'productos/banco/look-21-3.webp',
+      'productos/banco/look-21-4.webp'
+    ]
+  },
+  {
+    id: 'set-camiseta-naranja-short-tie-dye-blanco',
+    name: 'Set camiseta naranja + short tie-dye blanco',
+    price: 85000,
+    cats: ['sets'],
+    tipo: 'licra corta',
+    images: [
+      'productos/banco/look-22-1.webp'
+    ]
+  },
+  {
+    id: 'enterizo-blanco',
+    name: 'Enterizo blanco',
+    price: 75000,
+    cats: ['sets'],
+    tipo: 'enterizo',
+    images: [
+      'productos/banco/look-23-1.webp'
+    ]
+  },
+  {
+    id: 'set-camiseta-negra-short-celeste',
+    name: 'Set camiseta negra + short celeste',
+    price: 85000,
+    cats: ['sets'],
+    tipo: 'licra corta',
+    images: [
+      'productos/banco/look-24-1.webp'
+    ]
+  },
+  {
+    id: 'set-camiseta-blanca-short-cafe',
+    name: 'Set camiseta blanca + short café',
+    price: 85000,
+    cats: ['sets'],
+    tipo: 'licra corta',
+    images: [
+      'productos/banco/look-25-1.webp'
+    ]
+  },
+  // --- Sets anteriores (hoy sin existencias; ver assets/inventario.js) ---
   {
     id: 'set-oversize',
     name: 'Set Oversize + Push Up + Medias',
