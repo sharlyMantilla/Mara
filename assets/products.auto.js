@@ -45,7 +45,7 @@ window.PRODUCTS_AUTO = [
   },
   {
     "id": "camiseta-oversize-fuccia",
-    "name": "Camiseta Oversize - Fuccia",
+    "name": "Camiseta Oversize - Fucsia",
     "price": 40000,
     "cats": [
       "camisetas oversize",
@@ -141,7 +141,7 @@ window.PRODUCTS_AUTO = [
   },
   {
     "id": "licra-corta-fuccia",
-    "name": "Licra Corta - Fuccia",
+    "name": "Licra Corta - Fucsia",
     "price": 40000,
     "cats": [
       "licras cortas"
@@ -248,7 +248,7 @@ window.PRODUCTS_AUTO = [
   },
   {
     "id": "licra-corta-purpura-malva",
-    "name": "Licra Corta - Purpura Malva",
+    "name": "Licra Corta - Púrpura Malva",
     "price": 40000,
     "cats": [
       "licras cortas"
@@ -280,7 +280,7 @@ window.PRODUCTS_AUTO = [
   },
   {
     "id": "licra-corta-rosa-fuccia",
-    "name": "Licra Corta - Rosa Fuccia",
+    "name": "Licra Corta - Rosa Fucsia",
     "price": 40000,
     "cats": [
       "licras cortas"
@@ -357,7 +357,7 @@ window.PRODUCTS_AUTO = [
   },
   {
     "id": "licra-larga-fuccia",
-    "name": "Licra Larga - Fuccia",
+    "name": "Licra Larga - Fucsia",
     "price": 60000,
     "cats": [
       "licras largas"
@@ -592,7 +592,7 @@ window.PRODUCTS_AUTO = [
   },
   {
     "id": "set-bage",
-    "name": "Set Bage",
+    "name": "Set Beige",
     "price": 60000,
     "cats": [
       "sets"

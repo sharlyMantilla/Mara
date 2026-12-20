@@ -95,6 +95,10 @@ async function main() {
       .replace(/Licra Larga/i, 'Licra Larga')
       .replace(/Camiseta Oversize/i, 'Camiseta Oversize')
       .replace(/Marron/i, 'Marrón')
+      // Corregir solo el texto visible. El ID y las rutas se derivan de la base original.
+      .replace(/\bFuccia\b/gi, 'Fucsia')
+      .replace(/\bPurpura\b/gi, 'Púrpura')
+      .replace(/\bBage\b/gi, 'Beige')
       .replace(/ Mas /g, ' + ');
 
     // Canonical IDs for sets to avoid duplicates
