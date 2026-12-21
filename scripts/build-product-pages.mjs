@@ -91,6 +91,8 @@ export function renderPagina(p, plantilla) {
     '  <!-- SEO / Social (generado por scripts/build-product-pages.mjs) -->',
     `  <meta name="description" content="${esc(descripcion)}" />`,
     `  <link rel="canonical" href="${esc(canonical)}" />`,
+    // La foto principal es un fondo CSS: se anuncia aquí para que el navegador la pida de inmediato.
+    ...(fotoHero ? [`  <link rel="preload" as="image" href="${esc(encodeURI(fotoHero))}" fetchpriority="high" />`] : []),
     '  <meta property="og:locale" content="es_CO" />',
     '  <meta property="og:site_name" content="Mara" />',
     `  <meta property="og:title" content="${esc(titulo)}" />`,

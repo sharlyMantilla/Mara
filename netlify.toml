@@ -20,3 +20,9 @@ command = "node scripts/build-product-pages.mjs"
 # El sitio no es una SPA: no hay regla comodín. Los archivos reales (páginas, robots.txt,
 # sitemap.xml, fotos) se sirven tal cual y una dirección que no existe responde 404
 # con la página 404.html, que Netlify usa de forma automática.
+
+# Las fotos de producto casi nunca cambian: el navegador las guarda una semana y no las vuelve a pedir.
+[[headers]]
+  for = "/productos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
