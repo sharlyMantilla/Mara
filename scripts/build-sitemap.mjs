@@ -10,6 +10,11 @@ const SITIO = 'https://marasport.netlify.app';
 const PAGINAS = [
   ['/', '1.0'],
   ['/tienda.html', '0.9'],
+  ['/sets-deportivos-mujer-bucaramanga.html', '0.9'],
+  ['/enterizos-deportivos-mujer.html', '0.9'],
+  ['/conjuntos-deportivos-falda-short.html', '0.9'],
+  ['/conjuntos-deportivos-licra-larga.html', '0.9'],
+  ['/conjuntos-deportivos-short.html', '0.9'],
   ['/preguntas.html', '0.5'],
   ['/sobre.html', '0.5'],
   ['/contacto.html', '0.5'],
